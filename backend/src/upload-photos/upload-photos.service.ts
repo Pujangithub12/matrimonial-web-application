@@ -11,34 +11,37 @@ export class UploadPhotosService {
     private readonly cloudinaryService: CloudinaryService,
   ) {}
 
-  async create(createUploadPhotoDto: CreateUploadPhotoDto, file: Express.Multer.File) {
-    const { userId } = createUploadPhotoDto;
+  async create(createUploadPhotoDto: CreateUploadPhotoDto) {
+    const { userId, image_url } = createUploadPhotoDto;
 
-    const user = await this.prismaService.user.findUnique({ where: { id: userId } });
+    console.log('Received userId:', userId);
+    console.log('Received image_url:', image_url);
+
+    const user = await this.prismaService.user.findUnique({
+      where: { id: userId },
+    });
     if (!user) {
       throw new NotFoundException(`User with ID ${userId} not found`);
     }
 
-    const uploadResult = await this.cloudinaryService.uploadImage(file).catch(()=>{
-      throw new NotFoundException('Failed to upload image');
-    })
-    if(createUploadPhotoDto.image_url){
-      try{
-        const result = await this.cloudinaryService.uploadBase64(userId, [createUploadPhotoDto.image_url], 'profile');
-                  createUploadPhotoDto.image_url = result.secure_url;
-      }
-      catch(error){
-        throw new Error(`Failed to upload image to Cloudinary: ${error.message}`);
-      }
-      const {image_url,...rest} = createUploadPhotoDto;
+    const uploadResult = await this.cloudinaryService.uploadSingleBase64(
+      userId,
+      image_url,
+    );
 
-    return this.prismaService.uploadPhoto.create({
-      data:
-        createUploadPhotoDto
+    console.log('Cloudinary Upload Result:', uploadResult); // Debugging
 
+    const uploadPhotoRecord = await this.prismaService.uploadPhoto.create({
+      data: {
+        userId,
+        image_url: uploadResult.image_url,
+      },
     });
+
+    console.log('Upload Photo Record:', uploadPhotoRecord); // Debugging
+
+    return uploadPhotoRecord;
   }
-}
 
   findAll() {
     return this.prismaService.uploadPhoto.findMany({
@@ -60,7 +63,9 @@ export class UploadPhotosService {
   }
 
   async update(id: number, updateUploadPhotoDto: UpdateUploadPhotoDto) {
-    const uploadPhoto = await this.prismaService.uploadPhoto.findUnique({ where: { id } });
+    const uploadPhoto = await this.prismaService.uploadPhoto.findUnique({
+      where: { id },
+    });
 
     if (!uploadPhoto) {
       throw new NotFoundException(`UploadPhoto with ID ${id} not found`);
@@ -73,7 +78,9 @@ export class UploadPhotosService {
   }
 
   async remove(id: number) {
-    const uploadPhoto = await this.prismaService.uploadPhoto.findUnique({ where: { id } });
+    const uploadPhoto = await this.prismaService.uploadPhoto.findUnique({
+      where: { id },
+    });
 
     if (!uploadPhoto) {
       throw new NotFoundException(`UploadPhoto with ID ${id} not found`);

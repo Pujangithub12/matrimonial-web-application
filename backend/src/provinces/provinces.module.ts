@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
-import { ProvincesService } from './provinces.service';
-import { ProvincesController } from './provinces.controller';
+
 import { PrismaService } from 'src/prisma/prisma.service';
+import { ProvinceService } from './provinces.service';
+import { ProvinceController } from './provinces.controller';
 
 @Module({
-  controllers: [ProvincesController],
-  providers: [ProvincesService,PrismaService],
+  controllers: [ProvinceController],
+  providers: [ProvinceService,PrismaService],
 })
 export class ProvincesModule {}

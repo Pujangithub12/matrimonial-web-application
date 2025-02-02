@@ -25,17 +25,23 @@ export class DemographicDetailsService {
     // Create demographic details
     return this.prismaService.demographicDetails.create({
       data: {
-        userId: createDemographicDetailsDto.userId,
         maritalStatus: createDemographicDetailsDto.maritalStatus,
         residentialStatus: createDemographicDetailsDto.residentialStatus,
-        districtId: createDemographicDetailsDto.districtId,
-        provinceId: createDemographicDetailsDto.provinceId,
         educationLevel: createDemographicDetailsDto.educationLevel,
         employmentStatus: createDemographicDetailsDto.employmentStatus,
         dietPreference: createDemographicDetailsDto.dietPreference,
         height: createDemographicDetailsDto.height,
         incomeRange: createDemographicDetailsDto.incomeRange,
         motherTongue: createDemographicDetailsDto.motherTongue,
+        user:{
+          connect: { id: createDemographicDetailsDto.userId },
+        },
+        province: {
+          connect: { id: createDemographicDetailsDto.provinceId },
+        },
+        district: {
+          connect: { id: createDemographicDetailsDto.districtId },
+        },
         
       },
     });

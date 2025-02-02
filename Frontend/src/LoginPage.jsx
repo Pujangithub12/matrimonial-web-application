@@ -105,7 +105,7 @@ const LoginPage = () => {
               Forgot Password?
             </span>
           </div>
-          <div className="relative flex mt-10 space-x-4">
+          <div className="relative flex mt-10 pl-50 space-x-4">
             {/* Login Button */}
             <button
               className="w-1/2 bg-[#F24822] rounded-lg h-10 text-white font-semibold hover:bg-white hover:text-rose-950 hover:border-2 hover:border-rose-950"
@@ -114,18 +114,6 @@ const LoginPage = () => {
               Log In
             </button>
             {/* Google Login Button */}
-            <button
-              className="w-1/2 flex items-center justify-center bg-white border-2 border-red-300 rounded-lg h-10 text-gray-600 font-semibold hover:bg-gray-100"
-              type="button"
-              onClick={handleGoogleLogin}
-            >
-              <img
-                className="w-5 h-5 mr-2"
-                src={googlelogo}
-                alt="Google logo"
-              />
-              Continue with Google
-            </button>
           </div>
           <p className="mt-5 text-center text-gray-600">
             New member?

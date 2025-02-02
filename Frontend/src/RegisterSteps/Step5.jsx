@@ -6,59 +6,56 @@ import EmptyPhotoComp from "./EmptyPhotoComp";
 import { useNavigate } from "react-router-dom";
 
 const Step5 = () => {
-  const [imageBase64Array, setImageBase64Array] = useState([]);
+  const [imageBase64, setImageBase64] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleImageUpload = (base64Image) => {
-    console.log({base64Image})
-    // Remove the "data:image/jpeg;base64," prefix as backend adds it
-    const cleanBase64 = base64Image.split(",")[1];
-    console.log({cleanBase64})
-    setImageBase64Array((prevImages) => [...prevImages, base64Image]);
+    setImageBase64(base64Image); // Set single image
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log({imageBase64Array})
-
-    if (imageBase64Array.length < 3) {
-      alert("Please upload at least 3 images!");
+  
+    if (!imageBase64) {
+      alert("Please upload an image!");
       return;
     }
-
+  
     const userId = localStorage.getItem("userId");
     if (!userId) {
       alert("User ID not found. Please login again.");
       navigate("/login");
       return;
     }
-
+  
     setIsLoading(true);
-
+  
     try {
+      const payload = {
+        userId: parseInt(userId, 10),
+        image_url: imageBase64, // Send single image
+      };
+  
       const response = await fetch("http://localhost:3000/upload-photos", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          userId: parseInt(userId, 10),
-          base64Images: imageBase64Array,
-        }),
+        body: JSON.stringify(payload),
       });
-
+  
       if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.message || "Upload failed");
       }
-
+  
       const data = await response.json();
-      console.log("Server Response:", data);
+      console.log("Server Response:", data); // Debugging
       navigate("/dashboard");
     } catch (error) {
-      console.error("Error uploading images:", error);
-      alert("Failed to upload images. Please try again.");
+      console.error("Error uploading image:", error);
+      alert("Failed to upload image. Please try again.");
     } finally {
       setIsLoading(false);
     }

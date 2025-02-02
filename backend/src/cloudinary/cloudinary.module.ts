@@ -4,7 +4,7 @@ import { CloudinaryService } from './cloudinary.service';
 import { PrismaService } from 'src/prisma/prisma.service';
 
 @Module({
-  providers: [CloudinaryProvider, CloudinaryService,PrismaService],
+  providers: [CloudinaryService, CloudinaryProvider,PrismaService],
   exports: [CloudinaryProvider, CloudinaryService],
 })
 export class CloudinaryModule {}
