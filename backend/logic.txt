@@ -1,0 +1,105 @@
+{Demographic Detail,
+Family Detail,
+Personal Preferences,
+Interests} = profile
+
+
+profile ko laagi
+
+Personal Preferences{
+
+Maritial Status{single:1, widowed:2, divorced:3}
+Age Range
+Diet Preferences{Veg:1
+  NonVeg:2
+  Eggiterian:3
+  Vegan:4
+  NoPreference:5}
+Religion{ hinduism
+  buddhism
+  islam
+  christianity
+  others}
+Ethnicity{Brahmin
+  Chhetri
+  Newar
+  Gurung
+  Magar
+  Rai
+  Limbu
+  Tamang
+  Sherpa
+  Thakuri
+  Dalit
+  Madhesi
+  Janajati
+  Others}
+Family Class{MiddleClass
+  UpperClass
+  LowerClass}
+Education Level{PrimaryLevel
+  SecondaryLevel
+  HigherSecondaryLevel
+  Bachelor
+  Masters
+  PhD
+  Diploma}
+Employment Status{  Employed
+  SelfEmployed
+  Student
+  Unemployed
+  Retired}
+Residental Status{NepaliCitizen
+  PRHolder
+  NRN}
+Family Values{Traditional
+  Modern
+  Liberal}
+
+
+}
+
+
+Demographic Detail{
+Maritial Status{}
+Residental Status{}
+Education Level{}
+Employement Status{}
+Diet Preferences{}
+
+}
+
+Family Detail{
+Religion{}
+Ethnicity{}
+Gotra : Kaudinya
+
+}
+Interests{
+Animals:1,
+Travel:2,
+Food:3,
+Sports:4,
+Art:5,
+Movie:6,
+Music:7,
+Dancing:8,
+Singing:9,
+Comedy:10,
+Beauty:11,
+Science:12,
+Reading:13,
+Technology:14,
+Cooking:15,
+Fitness:16,
+Shopping:17,
+Writing:18,
+Business:19,
+Others:20
+
+
+}
+
+aba sabaiko enum lai value set garne!!
+
+
