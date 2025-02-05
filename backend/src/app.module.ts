@@ -23,6 +23,7 @@ import { DistrictsModule } from './districts/districts.module';
 import { NotificationsModule } from './notifications/notifications.module';
 
 
+
 @Module({
   imports: [
     CloudinaryModule,
@@ -46,7 +47,9 @@ import { NotificationsModule } from './notifications/notifications.module';
     DemographicDetailsModule,
     ProvincesModule,
     DistrictsModule,
-    NotificationsModule
+    NotificationsModule,
+   
+  
   ],
   controllers: [AppController],
   providers: [AppService],
