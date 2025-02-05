@@ -12,9 +12,15 @@ const Navbar = () => {
 
   return (
     <div className="flex items-center justify-between p-4">
-      <img src={logo} className="w-20 pl-3" alt="logo" />
+      {/* Clicking logo will reload the page and navigate to home */}
+      <img
+        src={logo}
+        className="w-20 pl-3 cursor-pointer"
+        alt="logo"
+        onClick={() => (window.location.href = "/")}
+      />
       <div className="flex items-center justify-end">
-        <ul className="flex space-x-12 text-[#333333] font-bold mr-12 ">
+        <ul className="flex space-x-12 text-[#333333] font-bold mr-12">
           <li className="cursor-pointer hover:underline">
             <Link to="about" smooth={true} offset={-50} duration={500}>
               About
