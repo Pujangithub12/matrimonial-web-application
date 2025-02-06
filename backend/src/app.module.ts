@@ -21,6 +21,9 @@ import { DemographicDetailsModule } from './demographic-details/demographic-deta
 import { ProvincesModule } from './provinces/provinces.module';
 import { DistrictsModule } from './districts/districts.module';
 import { NotificationsModule } from './notifications/notifications.module';
+import { MatchingModule } from './matching/matching.module';
+
+
 
 
 
@@ -48,6 +51,7 @@ import { NotificationsModule } from './notifications/notifications.module';
     ProvincesModule,
     DistrictsModule,
     NotificationsModule,
+    MatchingModule,
    
   
   ],
