@@ -11,12 +11,12 @@ import Step2 from "./RegisterSteps/Step2";
 import Step3 from "./RegisterSteps/Step3";
 import Step4 from "./RegisterSteps/Step4";
 import Step5 from "./RegisterSteps/Step5";
-import AdminDashboard from "./admin/AdminDashboard";
 import { useAuth } from "./context/authContext";
 import Otp from "./RegisterSteps/Otp";
 import ForgotPassword from "./forgotPassword/forgotPassword";
-import EditDashboard from "./editProfile/EditDashboard";
-import ViewProfile from "./userDashboard/popupBoxes/ViewProfile";
+import AdminLogin from "./components/adminDashboard/adminLogin";
+import AdminDashboard from "./components/adminDashboard/adminDashboard";
+
 
 
 const ProtectedRoutes = () => {
@@ -29,6 +29,8 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      {/* <Route path="/admin" element={< AdminLogin/>} />
+      <Route path="/adminlogin" element={<AdminDashboard />} /> */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ForgotPassword />} />
@@ -42,9 +44,9 @@ function App() {
       {/* <Route path="/" element={<ProtectedRoutes />}> */}
         <Route path="/dashboard" element={<UserDashboard />} />
       {/* </Route> */}
-      <Route path="/profile/edit" element={<EditDashboard/>}/>
-      <Route path="/admin" element={<AdminDashboard />} />
-    <Route path="/profile/view" element={<ViewProfile/>}/>
+      <Route path="/admin" element={< AdminLogin/>} />
+      <Route path="/admindashboard"element={<AdminDashboard/>} />
+
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

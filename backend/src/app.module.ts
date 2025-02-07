@@ -21,6 +21,10 @@ import { DemographicDetailsModule } from './demographic-details/demographic-deta
 import { ProvincesModule } from './provinces/provinces.module';
 import { DistrictsModule } from './districts/districts.module';
 import { NotificationsModule } from './notifications/notifications.module';
+import { MatchingModule } from './matching/matching.module';
+
+
+
 
 
 @Module({
@@ -46,7 +50,10 @@ import { NotificationsModule } from './notifications/notifications.module';
     DemographicDetailsModule,
     ProvincesModule,
     DistrictsModule,
-    NotificationsModule
+    NotificationsModule,
+    MatchingModule,
+   
+  
   ],
   controllers: [AppController],
   providers: [AppService],

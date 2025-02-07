@@ -25,12 +25,14 @@ enum Religion {
   islam
   christianity
   others
+  NoPreference
 }
 
 enum MaritalStatus {
   single
   widowed
   divorced
+  NoPreference
 }
 
 enum DietPreference {
@@ -49,6 +51,7 @@ enum EducationLevel {
   Masters
   PhD
   Diploma
+  NoPreference
 }
 
 enum EmploymentStatus {
@@ -57,6 +60,7 @@ enum EmploymentStatus {
   Student
   Unemployed
   Retired
+  NoPreference
 }
 
 enum FamilyType {
@@ -69,12 +73,14 @@ enum ResidentialStatus {
   NepaliCitizen
   PRHolder
   NRN
+  NoPreference
 }
 
 enum FamilyClass {
   MiddleClass
   UpperClass
   LowerClass
+  NoPreference
 }
 
 enum Ethnicity {
@@ -92,12 +98,14 @@ enum Ethnicity {
   Madhesi
   Janajati
   Others
+  NoPreference
 }
 
 enum FamilyValue {
   Traditional
   Modern
   Liberal
+  NoPreference
 }
 
 enum MotherTongue {
