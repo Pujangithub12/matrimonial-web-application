@@ -24,6 +24,7 @@ export class MatchingService {
                 gender: genderFilter,
             },
             include:{
+            
                 PartnerPreference: true,
                 DemographicDetails: true,
                 FamilyDetails: true,
@@ -55,6 +56,7 @@ export class MatchingService {
         return(prefScoreAB+ prefScoreBA)/2*0.7+ interestSimilarity*0.3;
     }
     private calculatePreferenceScore(preferences: any, profile:any){
+        
         const attributes= [
             {pref: preferences.maritalStatus, profile: profile.DemographicDetails.maritalStatus},
             {pref: preferences.dietPreferences, profile: profile.DemographicDetails.dietPreferences},
@@ -66,7 +68,8 @@ export class MatchingService {
             {pref:preferences.employmentstatus, profile: profile.DemographicDetails.employmentstatus},
             {pref:preferences.educationlevel, profile: profile.DemographicDetails.educationlevel},
 
-            {ageMatch: this.checkAgeMatch(preferences.ageRange, profile.user.dob)},
+            {ageMatch: this.checkAgeMatch(preferences.ageRange, profile.dob)},
+            
 
         ];
 

@@ -40,7 +40,7 @@ const Step3 = () => {
     { value: "hinduism", label: "Hindu" },
     { value: "islam", label: "Muslim" },
     { value: "buddhism", label: "Buddhist" },
-    { value: "christainity", label: "Christain" },
+    { value: "christianity", label: "Christian" },
     { value: "others", label: "Others" },
     { value: "no-peference", label: "No Preference" },
   ];
@@ -63,12 +63,20 @@ const Step3 = () => {
   ];
 
   const optionsAge = [
-    { value: 20, label: "18-28" },
-    { value: 30, label: "29-44" },
-    { value: 40, label: "25-60" },
-    { value: 50, label: "60 above" },
+    { value: 25, label: "20-28" },
+    { value: 38, label: "29-44" },
+    { value: 55, label: "45-60" },
+    { value: 65, label: "60 above" },
     { value: 0, label: "No Preference" },
   ];
+  // const optionsAge = [
+  //   { value: [18, 28], label: "18-28" },
+  //   { value: [29, 44], label: "29-44" },
+  //   { value: [45, 60], label: "45-60" },
+  //   { value: [61, 100], label: "60 above" },
+  //   { value: [18, 100], label: "No Preference" },
+  // ];
+  
 
   const optionsResidential = [
     { value: "NepaliCitizen", label: "NepaliCitizen" },
