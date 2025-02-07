@@ -52,6 +52,7 @@ const Step5 = () => {
   
       const data = await response.json();
       console.log("Server Response:", data); // Debugging
+      console.log("hello")
       navigate("/dashboard");
     } catch (error) {
       console.error("Error uploading image:", error);

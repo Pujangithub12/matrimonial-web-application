@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import mainLogo from "../assets/main-logo.png";
 import wedding from "../assets/wedding.jpeg";
 import { RiHeartsFill } from "react-icons/ri";
@@ -24,11 +24,14 @@ import PopupMatchbox from "./popupBoxes/popupMatchbox";
 import PopupLikes from "./popupBoxes/PopupLikes";
 import Notification from "./popupBoxes/Notification";
 import ReportPopup from "./popupBoxes/ReportPopup";
+import axios from "axios";
 
 const UserDashboard = () => {
   const [activeComponent, setActiveComponent] = useState(null); // Tracks the active component
 
   const [isBoxVisible, setIsBoxVisible] = useState(false);
+
+  let userId= localStorage.getItem("userId")
 
   const user = json.find((user) => user.id === 1);
 
@@ -39,6 +42,18 @@ const UserDashboard = () => {
   const handleClick = (component) => {
     setActiveComponent((prev) => (prev === component ? null : component)); // Toggle the same component or activate a new one
   };
+  useEffect(()=>{
+    const fetchProfile= async()=>{
+    try {
+        const response = await axios.get(`http://localhost:3000/auth/profile/${userId}`);
+        console.log(response.data)
+      
+    } catch (error) {
+      console.log(error)
+      
+    }
+  };fetchProfile()
+  },[])
 
   return (
     <div className="flex flex-col h-screen font-outfit" id="dashboard">
