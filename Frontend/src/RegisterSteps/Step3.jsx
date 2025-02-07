@@ -42,7 +42,7 @@ const Step3 = () => {
     { value: "buddhism", label: "Buddhist" },
     { value: "christainity", label: "Christain" },
     { value: "others", label: "Others" },
-    { value: "no-peference", label: "No Preference" },
+    { value: "NoPreference", label: "No Preference" },
   ];
 
   const optionsEmployment = [

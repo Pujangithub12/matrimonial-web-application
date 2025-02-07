@@ -66,18 +66,21 @@ export class AuthService {
   async login(loginDto: LoginDto) {
     const user = await this.prismaService.user.findFirst({
       where: {
-        OR: [
-          {
-            email: loginDto.email,
-          },
-          {
-            password: loginDto.password,
-          },
-        ],
+        email: loginDto.email,
+
+      
       },
     });
     if (!user) {
       throw new NotFoundException('Unable to find the user');
+    }
+
+    const isPasswordValid = await this.comparePasswords(
+      loginDto.password,
+      user.password,
+    );
+    if (!isPasswordValid) {
+      throw new UnauthorizedException('Invalid credentials');
     }
 
     const token = await this.jwtService.signAsync(user);
@@ -85,6 +88,13 @@ export class AuthService {
       token,
     };
   }
+  private async comparePasswords(
+    plainPassword: string,
+    hashedPassword: string,
+  ): Promise<boolean> {
+    return await bcrypt.compare(plainPassword, hashedPassword);
+  }
+
   async register(registerDto: RegisterUserDto) {
     const userService = new UsersService(this.prismaService);
     const user = await userService.create(registerDto);
@@ -94,8 +104,9 @@ export class AuthService {
     };
   }
   async getProfile(userId: number) {
-    const user = await this.prismaService.user.findFirst({
+    const user = await this.prismaService.user.findMany({
       where: { id: userId },
+      // orderBy: { createdAt: 'desc' },
       include: {
         DemographicDetails: true,
         FamilyDetails: true,
@@ -103,11 +114,28 @@ export class AuthService {
         UploadPhoto: true,
       },
     });
+    console.log(user);
 
     if (!user) throw new NotFoundException();
 
     return user;
   }
+  async getOneProfile(userId:number){
+    const user=await this.prismaService.user.findUnique({
+      where: { id: userId },
+      include:{
+        DemographicDetails:true,
+        FamilyDetails:true,
+        Interest:true,
+        UploadPhoto:true
+      },
+    })
+    console.log(user)
+    if (!user) throw new NotFoundException();
+
+    return user;
+  }
+
   async validateGoogleUser(googleUser: CreateUserDto) {
     const existingUser = await this.prismaService.user.findUnique({
       where: { email: googleUser.email },

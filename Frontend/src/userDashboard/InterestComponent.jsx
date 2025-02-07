@@ -3,7 +3,7 @@ import React from 'react'
 const InterestComponent = (props) => {
   return (
     <div>
-        <div className='border-gray-500 text-gray-700 inline py-1 px-8 text-sm font-medium border-2 rounded-full '>
+        <div className='inline px-8 py-1 text-sm font-medium text-gray-700 border-2 border-gray-400 rounded-full '>
             {props.name}
         </div>
     </div>

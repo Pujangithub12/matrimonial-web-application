@@ -15,6 +15,8 @@ import AdminDashboard from "./admin/AdminDashboard";
 import { useAuth } from "./context/authContext";
 import Otp from "./RegisterSteps/Otp";
 import ForgotPassword from "./forgotPassword/forgotPassword";
+import EditDashboard from "./editProfile/EditDashboard";
+import ViewProfile from "./userDashboard/popupBoxes/ViewProfile";
 
 
 const ProtectedRoutes = () => {
@@ -40,8 +42,9 @@ function App() {
       {/* <Route path="/" element={<ProtectedRoutes />}> */}
         <Route path="/dashboard" element={<UserDashboard />} />
       {/* </Route> */}
+      <Route path="/profile/edit" element={<EditDashboard/>}/>
       <Route path="/admin" element={<AdminDashboard />} />
-
+    <Route path="/profile/view" element={<ViewProfile/>}/>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
