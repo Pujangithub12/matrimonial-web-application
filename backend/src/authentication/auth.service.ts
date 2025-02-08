@@ -116,6 +116,7 @@ export class AuthService {
       include: {
         DemographicDetails:{ include:{district:true}},
         FamilyDetails: true,
+        PartnerPreference: true,
         Interest: true,
         UploadPhoto: true,
       },
