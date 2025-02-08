@@ -31,17 +31,17 @@ const Step3 = () => {
   };
 
   const optionsMarital = [
-    { value: "single", label: "Single" },
-    { value: "divorced", label: "Divorced" },
-    { value: "widowed", label: "Widowed" },
+    { value: "Single", label: "Single" },
+    { value: "Divorced", label: "Divorced" },
+    { value: "Widowed", label: "Widowed" },
   ];
 
   const optionsReligion = [
-    { value: "hinduism", label: "Hindu" },
-    { value: "islam", label: "Muslim" },
-    { value: "buddhism", label: "Buddhist" },
-    { value: "christianity", label: "Christian" },
-    { value: "others", label: "Others" },
+    { value: "Hinduism", label: "Hindu" },
+    { value: "Islam", label: "Muslim" },
+    { value: "Buddhism", label: "Buddhist" },
+    { value: "Christainity", label: "Christain" },
+    { value: "Others", label: "Others" },
     { value: "NoPreference", label: "No Preference" },
   ];
 

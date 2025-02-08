@@ -25,13 +25,13 @@ import PopupLikes from "./popupBoxes/PopupLikes";
 import Notification from "./popupBoxes/Notification";
 import ReportPopup from "./popupBoxes/ReportPopup";
 import axios from "axios";
+import { GoDotFill } from "react-icons/go";
 
 const UserDashboard = () => {
   const [activeComponent, setActiveComponent] = useState(null); // Tracks the active component
+  const [userData, setUserData]= useState(null)
 
   const [isBoxVisible, setIsBoxVisible] = useState(false);
-
-  let userId= localStorage.getItem("userId")
 
   const user = json.find((user) => user.id === 1);
 
@@ -45,14 +45,17 @@ const UserDashboard = () => {
   useEffect(()=>{
     const fetchProfile= async()=>{
     try {
-        const response = await axios.get(`http://localhost:3000/auth/profile/${userId}`);
+        const response = await axios.get(`http://localhost:3000/auth/profile`);
+        setUserData(response.data)
         console.log(response.data)
       
     } catch (error) {
       console.log(error)
       
     }
-  };fetchProfile()
+  };
+  fetchProfile()
+
   },[])
 
   return (
@@ -116,7 +119,7 @@ const UserDashboard = () => {
 
       <div className="absolute flex justify-around items-center bg-transparent left-44 top-[16%] w-[80%] h-[32em]  ">
         <div className=" bg-white w-[25%] rounded-3xl h-full">
-          <MySection />
+          <MySection data={userData}/>
         </div>
         {/* Dashboard with picture  */}
 
@@ -139,7 +142,7 @@ const UserDashboard = () => {
             </div>
             {/* name  */}
             <h1 className="text-3xl text-[#F24822] font-semibold text-center">
-              {user.name}{" "}
+              {userData?.fullname}{" "}
               <span className="text-3xl font-semibold text-black">
                 {"- "}
                 {user.age}
@@ -153,11 +156,11 @@ const UserDashboard = () => {
               <InterestComponent name={user.interest[4]} />
             </div>
             <div className="flex justify-center text-gray-700 gap-x-6 ">
-              <PersonalIdentity icon=<FaUserGraduate /> name="Student" />
-              <PersonalIdentity icon=<FaUser /> name="Single" />
-              <PersonalIdentity icon="ॐ " name="Hindu" />
-              <PersonalIdentity icon=<PiBowlFoodFill /> name="Non-Veg" />
-              <PersonalIdentity icon=<FaSmoking /> name="Smoker" />
+              <PersonalIdentity icon=<GoDotFill /> name="Student" />
+              <PersonalIdentity icon=<GoDotFill /> name="Single" />
+              <PersonalIdentity icon=<GoDotFill /> name="Hindu" />
+              <PersonalIdentity icon=<GoDotFill /> name="Non-Veg" />
+              <PersonalIdentity icon=<GoDotFill /> name="Smoker" />
             </div>
           </div>
         </div>

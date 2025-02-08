@@ -5,39 +5,74 @@ import { GiBodyHeight } from 'react-icons/gi';
 import { FaLocationDot, FaSmoking, FaUser, FaUserGraduate } from 'react-icons/fa6';
 import { PiBowlFoodFill } from 'react-icons/pi';
 import { useNavigate } from 'react-router-dom';
+import { GoDotFill } from "react-icons/go";
 
-const MySection = () => {
+const MySection = ({data}) => {
   const navigate= useNavigate()
   const handleLogout=()=>{navigate('/')}
+  const calculateAge = (dob) => {
+    const birthDate = new Date(dob);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (
+      monthDiff < 0 ||
+      (monthDiff === 0 && today.getDate() < birthDate.getDate())
+    ) {
+      age--;
+    }
+    return age;
+  };
   return (
     <div>
       <img className="w-16 mx-auto mt-8" src={myPhoto} alt="" />
-      <h1 className="text-xl font-semibold text-center">Hi Samrashyan!</h1>
-      <div className="w-full px-10 mt-2 space-y-2">
-        <div className="flex justify-between w-full">
-          <div className="text-gray-800" id="username">
-            @samra123
+      <div className='flex flex-col justify-start mt-2 px-14'>
+        <h1 className="text-xl font-semibold">
+          Hi {data?.fullname}!
+        </h1>
+        <div className="w-full space-y-2">
+          <div className="flex justify-start w-full ">
+            
+            <div className="text-gray-500 ">
+              Age - {data?.dob ? calculateAge(data?.dob) : ""}
+            </div>
           </div>
-          <div className="text-gray-500">Age - 22</div>
-        </div>
-        <p className="text-[#F24822] font-semibold border-b-2 border-gray-400 pb-2">
-          Edit Profile
-        </p>
+          <p className="text-[#F24822] font-semibold border-b-2 border-gray-400 pb-2">
+            Edit Profile
+          </p>
       </div>
-      <div className="flex flex-col items-start w-full px-12 py-3 leading-7 text-gray-500">
+      </div>
+      <div className="flex flex-col items-start w-full px-12 py-3 leading-10 text-gray-500">
         <PersonalIdentity icon=<FaLocationDot /> name="Morang" />
-        <PersonalIdentity icon=<GiBodyHeight /> name="5'7" />
-        <PersonalIdentity icon=<FaUserGraduate /> name="Student" />
-        <PersonalIdentity icon=<FaUser /> name="Never Married" />
-        <PersonalIdentity icon="ॐ " name="Hindu" />
-        <PersonalIdentity icon=<PiBowlFoodFill /> name="Non-Veg" />
-        <PersonalIdentity icon=<FaSmoking /> name="Smoker" />
+        <PersonalIdentity
+          icon=<GoDotFill />
+          name={data?.DemographicDetails?.[0]?.height}
+        />
+        <PersonalIdentity
+          icon=<GoDotFill />
+          name={data?.DemographicDetails?.[0]?.educationLevel}
+        />
+        <PersonalIdentity
+          icon=<GoDotFill />
+          name={data?.DemographicDetails?.[0]?.maritalStatus}
+        />
+        <PersonalIdentity
+          icon=<GoDotFill />
+          name={data?.FamilyDetails?.[0]?.religion}
+        />
+        <PersonalIdentity
+          icon=<GoDotFill />
+          name={data?.DemographicDetails?.[0]?.dietPreference}
+        />
       </div>
-          <button className="ml-20 border-[#F24822] border-2 text-[#F24822] font-extrabold rounded-lg py-1 text px-6"
-          onClick={handleLogout}>
-            Logout
-          </button>
-      
+      <div className='flex justify-center'>
+        <button
+          className=" border-[#F24822] border-2 text-[#F24822] font-extrabold rounded-lg py-1 px-6"
+          onClick={handleLogout}
+        >
+          Logout
+        </button>
+      </div>
     </div>
   );
 }

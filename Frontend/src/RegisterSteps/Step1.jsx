@@ -203,9 +203,9 @@ const Step1 = () => {
 
   // Dropdown options
   const optionsMarital = [
-    { value: "single", label: "Single" },
-    { value: "divorced", label: "Divorced" },
-    { value: "widowed", label: "Widowed" },
+    { value: "Single", label: "Single" },
+    { value: "Divorced", label: "Divorced" },
+    { value: "Widowed", label: "Widowed" },
   ];
 
   const optionsResidential = [
@@ -265,10 +265,14 @@ const Step1 = () => {
   ];
 
   const optionsHeight = [
-    { value: 150, label: "Below 5'2" },
-    { value: 160, label: "5'3 to 5'6" },
-    { value: 170, label: "5'7 to 5'10" },
-    { value: 180, label: "5'11 and above" },
+    { value: "Below 5'4", label: "Below 5'4" },
+    { value: "5'5", label: "5'5" },
+    { value: "5'6", label: "5'6" },
+    { value: "5'7", label: "5'7" },
+    { value: "5'8", label: "5'8" },
+    { value: "5'9", label: "5'9" },
+    { value: "5'10", label: "5'10" },
+    { value: "5'11 Above", label: "5'11 Above" },
   ];
 
   return (
