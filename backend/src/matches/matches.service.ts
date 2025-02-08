@@ -10,23 +10,19 @@ export class MatchesService {
   async create(createMatchDto: CreateMatchDto) {
     const { userOneId, userTwoId } = createMatchDto;
 
-    // Check if userOne exists
-    const userOne = await this.prismaService.user.findUnique({
-      where: { id: userOneId },
-    });
+    const [userOne, userTwo] = await Promise.all([
+      this.prismaService.user.findUnique({ where: { id: userOneId } }),
+      this.prismaService.user.findUnique({ where: { id: userTwoId } }),
+    ]);
+
     if (!userOne) {
       throw new BadRequestException(`User with ID ${userOneId} does not exist`);
     }
 
-    // Check if userTwo exists
-    const userTwo = await this.prismaService.user.findUnique({
-      where: { id: userTwoId },
-    });
     if (!userTwo) {
       throw new BadRequestException(`User with ID ${userTwoId} does not exist`);
     }
 
-    // Create the match if both users exist
     return await this.prismaService.match.create({
       data: {
         userOneId,
@@ -37,7 +33,6 @@ export class MatchesService {
   }
 
   async findAll() {
-    // Fetch all matches with related user details
     return await this.prismaService.match.findMany({
       include: {
         userOne: true,
@@ -46,10 +41,9 @@ export class MatchesService {
     });
   }
 
-  async findOne(userOneId: number, userTwoId: number) {
-    // Find match by composite ID
+  async findOne(id: number) {
     const match = await this.prismaService.match.findUnique({
-      where: { userOneId_userTwoId: { userOneId, userTwoId } },
+      where: { id },
       include: {
         userOne: true,
         userTwo: true,
@@ -57,48 +51,32 @@ export class MatchesService {
     });
 
     if (!match) {
-      throw new BadRequestException(
-        `Match between users ${userOneId} and ${userTwoId} not found`
-      );
+      throw new BadRequestException(`Match with ID ${id} not found`);
     }
 
     return match;
   }
 
-  async update(userOneId: number, userTwoId: number, updateMatchDto: UpdateMatchDto) {
-    // Check if the match exists
-    const match = await this.prismaService.match.findUnique({
-      where: { userOneId_userTwoId: { userOneId, userTwoId } },
-    });
+  async update(id: number, updateMatchDto: UpdateMatchDto) {
+    const match = await this.prismaService.match.findUnique({ where: { id } });
 
     if (!match) {
-      throw new BadRequestException(
-        `Match between users ${userOneId} and ${userTwoId} not found`
-      );
+      throw new BadRequestException(`Match with ID ${id} not found`);
     }
 
-    // Update the match
     return await this.prismaService.match.update({
-      where: { userOneId_userTwoId: { userOneId, userTwoId } },
+      where: { id },
       data: updateMatchDto,
     });
   }
 
-  async remove(userOneId: number, userTwoId: number) {
-    // Check if the match exists
-    const match = await this.prismaService.match.findUnique({
-      where: { userOneId_userTwoId: { userOneId, userTwoId } },
-    });
+  async remove(id: number) {
+    const match = await this.prismaService.match.findUnique({ where: { id } });
 
     if (!match) {
-      throw new BadRequestException(
-        `Match between users ${userOneId} and ${userTwoId} not found`
-      );
+      throw new BadRequestException(`Match with ID ${id} not found`);
     }
 
-    // Delete the match
-    return await this.prismaService.match.delete({
-      where: { userOneId_userTwoId: { userOneId, userTwoId } },
-    });
+    return await this.prismaService.match.delete({ where: { id } });
   }
 }
