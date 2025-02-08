@@ -67,8 +67,12 @@ export class AuthService {
     const user = await this.prismaService.user.findFirst({
       where: {
         email: loginDto.email,
-
-      
+      },
+      include: {
+        DemographicDetails: { include: { district: true } },
+        FamilyDetails: true,
+        Interest: true,
+        UploadPhoto: true,
       },
     });
     if (!user) {
@@ -83,9 +87,11 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
 
+    const payload = { id: user.id, email: user.email };
     const token = await this.jwtService.signAsync(user);
     return {
       token,
+      user
     };
   }
   private async comparePasswords(
@@ -108,7 +114,7 @@ export class AuthService {
       where: { id: userId },
       orderBy: { createdAt: 'desc' },
       include: {
-        DemographicDetails: true,
+        DemographicDetails:{ include:{district:true}},
         FamilyDetails: true,
         Interest: true,
         UploadPhoto: true,

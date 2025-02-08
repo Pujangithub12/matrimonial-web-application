@@ -5,9 +5,6 @@ import { RiHeartsFill } from "react-icons/ri";
 import json from "../data.json";
 import {
   FaBell,
-  FaSmoking,
-  FaUser,
-  FaUserGraduate,
   FaUserGroup,
 } from "react-icons/fa6";
 import { BiMessageRoundedDetail } from "react-icons/bi";
@@ -42,21 +39,49 @@ const UserDashboard = () => {
   const handleClick = (component) => {
     setActiveComponent((prev) => (prev === component ? null : component)); // Toggle the same component or activate a new one
   };
-  useEffect(()=>{
-    const fetchProfile= async()=>{
-    try {
-        const response = await axios.get(`http://localhost:3000/auth/profile`);
-        setUserData(response.data)
-        console.log(response.data)
-      
-    } catch (error) {
-      console.log(error)
-      
-    }
-  };
-  fetchProfile()
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const storedUser = JSON.parse(localStorage.getItem("user"));
+        if (storedUser) {
+          setUserData(storedUser);
+          return;
+        }
 
-  },[])
+        const token = localStorage.getItem("token");
+        if (!token) {
+          navigate("/login"); // Redirect if no token
+          return;
+        }
+
+        const response = await axios.get(`http://localhost:3000/auth/profile`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        setUserData(response.data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
+  // useEffect(()=>{
+  //   const fetchProfile= async()=>{
+  //   try {
+  //       const response = await axios.get(`http://localhost:3000/auth/profile`);
+  //       setUserData(response.data)
+  //       console.log(response.data)
+      
+  //   } catch (error) {
+  //     console.log(error)
+      
+  //   }
+  // };
+  // fetchProfile()
+
+  // },[])
 
   return (
     <div className="flex flex-col h-screen font-outfit" id="dashboard">

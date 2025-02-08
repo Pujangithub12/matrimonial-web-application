@@ -36,7 +36,6 @@ export class CreateDemographicDetailsDto {
 
   @IsNotEmpty()
   @IsString()
-  
   height: string;
 
   @IsString()

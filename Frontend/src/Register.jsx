@@ -1,152 +1,3 @@
-// import React, { useState } from "react";
-// import Select from "react-select";
-// import { useNavigate } from "react-router-dom";
-// import axios from "axios";
-
-// const Register = () => {
-//   const navigate = useNavigate();
-
-//   const genderOptions = [
-//     { value: "Male", label: "Male" },
-//     { value: "Female", label: "Female" },
-//     { value: "NonBinary", label: "Other" },
-//   ];
-
-//   const [formData, setFormData] = useState({
-//     fullname: "",
-//     email: "",
-//     dob: "",
-//     gender: "",
-//     password: "",
-//   });
-
-//   const [isTermsChecked, setIsTermsChecked] = useState(false);
-
-  
-//   const handleChange = (e) => {
-//     const { name, value } = e.target;
-//     setFormData({ ...formData, [name]: value });
-//   };
-
-  
-//   const handleGenderChange = (selectedOption) => {
-//     setFormData({ ...formData, gender: selectedOption?.value || "" });
-//   };
-
-  
-//   const handleTermsChange = (e) => {
-//     setIsTermsChecked(e.target.checked);
-//   };
-
-  
-//   const handleSubmit = async (e) => {
-//     e.preventDefault();
-
-    
-//     if (!isTermsChecked) {
-//       alert("Please agree to the terms and conditions.");
-//       return;
-//     }
-
-//     // Validate gender selection
-//     if (!formData.gender) {
-//       alert("Please select a gender.");
-//       return;
-//     }
-//     const formattedDob = new Date(formData.dob).toISOString().split("T")[0]; // "YYYY-MM-DD"
-
-//     try {
-//       // Send form data to the `users` API
-//       const userResponse = await axios.post("http://localhost:3000/users", {
-//         ...formData,
-//         dob: formattedDob,
-//       });
-
-//       console.log("User created successfully:", userResponse.data);
-
-//       localStorage.setItem("userId", userResponse.data.id);
-
-//       // Send OTP to the email
-//       const otpResponse = await axios.post(
-//         "http://localhost:3000/auth/send-otp",
-//         {
-//           email: formData.email,
-//         }
-//       );
-
-//       console.log("OTP sent successfully:", otpResponse.data);
-
-//       if (otpResponse.data.success) {
-//         // Navigate to OTP page
-//         navigate("/register/otp", { state: { email: formData.email } });
-//       } else {
-//         alert(otpResponse.data.message || "Something went wrong!");
-//       }
-//     } catch (error) {
-//       console.error(
-//         "Error occurred:",
-//         error.response?.data?.message || error.message
-//       );
-//       alert("An error occurred while processing your request.");
-//     }
-//   };
-
-//   return (
-//     <form onSubmit={handleSubmit}>
-//       <input
-//         type="text"
-//         placeholder="Full Name"
-//         name="fullname"
-//         value={formData.fullname}
-//         onChange={handleChange}
-//         required
-//       />
-//       <input
-//         type="email"
-//         name="email"
-//         placeholder="Email"
-//         value={formData.email}
-//         onChange={handleChange}
-//         required
-//       />
-//       <input
-//         type="date"
-//         name="dob"
-//         value={formData.dob}
-//         onChange={handleChange}
-//         required
-//       />
-//       <Select
-//         placeholder="Gender"
-//         options={genderOptions}
-//         onChange={handleGenderChange}
-//         value={genderOptions.find((option) => option.value === formData.gender)}
-//       />
-//       <input
-//         type="password"
-//         placeholder="Password"
-//         name="password"
-//         value={formData.password}
-//         onChange={handleChange}
-//         required
-//       />
-//       <div>
-//         <input
-//           type="checkbox"
-//           id="terms"
-//           checked={isTermsChecked}
-//           onChange={handleTermsChange}
-//         />
-//         <label htmlFor="terms">I agree to the terms and conditions</label>
-//       </div>
-//       <button type="submit">Submit</button>
-//     </form>
-//   );
-// };
-
-// export default Register;
-
-
 
 import React, { useState } from "react";
 import mainLogo from "./assets/main-logo.png";
@@ -154,6 +5,7 @@ import wedding from "./assets/wedding.jpeg";
 import Select from "react-select";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios"
+import {api} from '../src/api/index'
 
 const Register = () => {
   const navigate = useNavigate();
@@ -205,7 +57,7 @@ const Register = () => {
     
         try {
           // Send form data to the `users` API
-          const userResponse = await axios.post("http://localhost:3000/users", {
+          const userResponse = await api.post("http://localhost:3000/users", {
             ...formData,
             dob: formattedDob,
           });

@@ -35,17 +35,18 @@ function App() {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ForgotPassword />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/register/otp" element={<Otp/>} />
+      <Route path="/register/otp" element={<Otp />} />
       <Route path="/register/step1" element={<Step1 />} />
       <Route path="/register/step2" element={<Step2 />} />
       <Route path="/register/step3" element={<Step3 />} />
       <Route path="/register/step4" element={<Step4 />} />
       <Route path="/register/step5" element={<Step5 />} />
-      {/* <Route path="/" element={<ProtectedRoutes />}> */}
+
+      <Route path="/" element={<ProtectedRoutes />}>
         <Route path="/dashboard" element={<UserDashboard />} />
-      {/* </Route> */}
-      <Route path="/admin" element={< AdminLogin/>} />
-      <Route path="/admindashboard"element={<AdminDashboard/>} />
+      </Route>
+      <Route path="/admin" element={<AdminLogin />} />
+      <Route path="/admindashboard" element={<AdminDashboard />} />
 
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
