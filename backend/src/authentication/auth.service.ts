@@ -110,6 +110,7 @@ export class AuthService {
       include: {
         DemographicDetails: true,
         FamilyDetails: true,
+        PartnerPreference: true,
         Interest: true,
         UploadPhoto: true,
       },
