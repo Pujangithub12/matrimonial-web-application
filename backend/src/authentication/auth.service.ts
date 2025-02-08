@@ -104,9 +104,9 @@ export class AuthService {
     };
   }
   async getProfile(userId: number) {
-    const user = await this.prismaService.user.findMany({
+    const user = await this.prismaService.user.findFirst({
       where: { id: userId },
-      // orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: 'desc' },
       include: {
         DemographicDetails: true,
         FamilyDetails: true,
@@ -120,21 +120,7 @@ export class AuthService {
 
     return user;
   }
-  async getOneProfile(userId:number){
-    const user=await this.prismaService.user.findUnique({
-      where: { id: userId },
-      include:{
-        DemographicDetails:true,
-        FamilyDetails:true,
-        Interest:true,
-        UploadPhoto:true
-      },
-    })
-    console.log(user)
-    if (!user) throw new NotFoundException();
-
-    return user;
-  }
+  
 
   async validateGoogleUser(googleUser: CreateUserDto) {
     const existingUser = await this.prismaService.user.findUnique({

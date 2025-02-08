@@ -35,9 +35,9 @@ export class CreateDemographicDetailsDto {
   dietPreference: DietPreference;
 
   @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  height: number;
+  @IsString()
+  
+  height: string;
 
   @IsString()
   @IsNotEmpty()

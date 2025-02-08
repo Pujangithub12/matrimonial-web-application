@@ -20,18 +20,18 @@ enum Gender {
 }
 
 enum Religion {
-  hinduism
-  buddhism
-  islam
-  christianity
-  others
+  Hinduism
+  Buddhism
+  Islam
+  Christianity
+  Others
   NoPreference
 }
 
 enum MaritalStatus {
-  single
-  widowed
-  divorced
+  Single
+  Widowed
+  Divorced
   NoPreference
 }
 
@@ -205,7 +205,7 @@ model DemographicDetails {
   educationLevel    EducationLevel
   employmentStatus  EmploymentStatus
   dietPreference    DietPreference
-  height            Float
+  height            String
   incomeRange       String
   motherTongue      MotherTongue
   province          Province          @relation(fields: [provinceId], references: [id])

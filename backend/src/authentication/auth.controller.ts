@@ -52,11 +52,6 @@ export class AuthController {
     return this.authService.getProfile(userId);
   }
 
-  @Get('/profile/:id')
-  async getOneProfile(@Req() request:AuthRequest){
-    const userId = request.payload?.id;
-    return this.authService.getOneProfile(userId)
-  }
 
   @Get('google/login')
   @UseGuards(GoogleAuthGuard)
