@@ -41,6 +41,7 @@ function App() {
       <Route path="/reset-password" element={<ForgotPassword />} />
       <Route path="/register" element={<Register />} />
       <Route path="/register/otp" element={<Otp />} />
+      <Route path="/register/otp" element={<Otp />} />
       <Route path="/register/step1" element={<Step1 />} />
       <Route path="/register/step2" element={<Step2 />} />
       <Route path="/register/step3" element={<Step3 />} />

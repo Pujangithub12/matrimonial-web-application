@@ -40,7 +40,7 @@ const Step3 = () => {
     { value: "Hinduism", label: "Hindu" },
     { value: "Islam", label: "Muslim" },
     { value: "Buddhism", label: "Buddhist" },
-    { value: "Christainity", label: "Christain" },
+    { value: "Christianity", label: "Christain" },
     { value: "Others", label: "Others" },
     { value: "NoPreference", label: "No Preference" },
   ];

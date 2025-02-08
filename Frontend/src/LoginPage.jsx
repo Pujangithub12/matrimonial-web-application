@@ -11,6 +11,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { api } from "./api/index";
 import { useAuth } from "./context/authContext";
 import { useEffect } from "react";
+import axios from "axios";
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -28,26 +29,31 @@ const LoginPage = () => {
 
     try {
       const response = await api.post("/auth/login", { email, password });
+      const { token, user } = response.data;
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
+
       console.log(response);
+
+      login(token);
       navigate("/dashboard");
-      login(response.data.token);
     } catch (error) {
       console.error(error);
       setError(error.response.data.message);
     }
   };
 
-  const handleGoogleLogin = () => {
-    window.location.href = "http://localhost:3000/auth/google/login";
-  };
-  useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const token = urlParams.get("token");
-    if (token) {
-      localStorage.setItem("token", token);
-      navigate("/dashboard");
-    }
-  }, []);
+  // const handleGoogleLogin = () => {
+  //   window.location.href = "http://localhost:3000/auth/google/login";
+  // };
+  // useEffect(() => {
+  //   const urlParams = new URLSearchParams(window.location.search);
+  //   const token = urlParams.get("token");
+  //   if (token) {
+  //     localStorage.setItem("token", token);
+  //     navigate("/dashboard");
+  //   }
+  // }, []);
 
   return (
     <div

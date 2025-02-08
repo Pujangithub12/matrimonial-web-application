@@ -25,14 +25,17 @@ const MySection = ({data}) => {
   };
   return (
     <div>
-      <img className="w-16 mx-auto mt-8" src={myPhoto} alt="" />
-      <div className='flex flex-col justify-start mt-2 px-14'>
-        <h1 className="text-xl font-semibold">
-          Hi {data?.fullname}!
-        </h1>
+      <div className="border-2 border-[#F24822] rounded-full w-16 h-16 mx-auto mt-4">
+        <img
+          className="w-24 mx-auto rounded-full "
+          src={data?.UploadPhoto?.[0]?.image_url}
+          alt=""
+        />
+      </div>
+      <div className="flex flex-col justify-start mt-2 px-14">
+        <h1 className="text-xl font-semibold">Hi {data?.fullname}!</h1>
         <div className="w-full space-y-2">
           <div className="flex justify-start w-full ">
-            
             <div className="text-gray-500 ">
               Age - {data?.dob ? calculateAge(data?.dob) : ""}
             </div>
@@ -40,12 +43,12 @@ const MySection = ({data}) => {
           <p className="text-[#F24822] font-semibold border-b-2 border-gray-400 pb-2">
             Edit Profile
           </p>
+        </div>
       </div>
-      </div>
-      <div className="flex flex-col items-start w-full px-12 py-3 leading-10 text-gray-500">
-        <PersonalIdentity icon=<FaLocationDot /> name="Morang" />
+      <div className="flex flex-col items-start w-full px-12 py-3 leading-9 text-gray-500">
+        <PersonalIdentity icon=<FaLocationDot /> name={data?.DemographicDetails?.[0]?.district?.name} />
         <PersonalIdentity
-          icon=<GoDotFill />
+          icon=<GiBodyHeight />
           name={data?.DemographicDetails?.[0]?.height}
         />
         <PersonalIdentity
@@ -65,7 +68,7 @@ const MySection = ({data}) => {
           name={data?.DemographicDetails?.[0]?.dietPreference}
         />
       </div>
-      <div className='flex justify-center'>
+      <div className="flex justify-center">
         <button
           className=" border-[#F24822] border-2 text-[#F24822] font-extrabold rounded-lg py-1 px-6"
           onClick={handleLogout}
