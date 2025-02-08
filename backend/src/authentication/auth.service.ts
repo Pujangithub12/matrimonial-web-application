@@ -31,8 +31,8 @@ export class AuthService {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: 'merobihee@gmail.com',
-        pass: 'nols vueo jnog ngiz',
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS,
       },
     });
 
@@ -67,8 +67,6 @@ export class AuthService {
     const user = await this.prismaService.user.findFirst({
       where: {
         email: loginDto.email,
-
-      
       },
     });
     if (!user) {
@@ -120,7 +118,6 @@ export class AuthService {
 
     return user;
   }
-  
 
   async validateGoogleUser(googleUser: CreateUserDto) {
     const existingUser = await this.prismaService.user.findUnique({

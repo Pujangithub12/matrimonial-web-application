@@ -1,7 +1,11 @@
-
 import "./App.css";
 import HomePage from "./homePage/HomePage";
-import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Route,
+  Routes,
+  Navigate,
+} from "react-router-dom";
 import LoginPage from "./LoginPage";
 import NotFoundPage from "./NotFoundPage";
 import Register from "./Register";
@@ -16,8 +20,9 @@ import Otp from "./RegisterSteps/Otp";
 import ForgotPassword from "./forgotPassword/forgotPassword";
 import AdminLogin from "./components/adminDashboard/adminLogin";
 import AdminDashboard from "./components/adminDashboard/adminDashboard";
-
-
+import AdminUser from "./components/adminDashboard/pages/AdminUser";
+import ReportedUser from "./components/adminDashboard/pages/ReportedUser";
+import BlockedUser from "./components/adminDashboard/pages/BlockedUser";
 
 const ProtectedRoutes = () => {
   const { token } = useAuth();
@@ -35,19 +40,20 @@ function App() {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ForgotPassword />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/register/otp" element={<Otp/>} />
+      <Route path="/register/otp" element={<Otp />} />
       <Route path="/register/step1" element={<Step1 />} />
       <Route path="/register/step2" element={<Step2 />} />
       <Route path="/register/step3" element={<Step3 />} />
       <Route path="/register/step4" element={<Step4 />} />
       <Route path="/register/step5" element={<Step5 />} />
       {/* <Route path="/" element={<ProtectedRoutes />}> */}
-        <Route path="/dashboard" element={<UserDashboard />} />
+      <Route path="/dashboard" element={<UserDashboard />} />
       {/* </Route> */}
-      <Route path="/admin" element={< AdminLogin/>} />
-      <Route path="/admindashboard"element={<AdminDashboard/>} />
-
-      <Route path="*" element={<NotFoundPage />} />
+      <Route path="/admin" element={<AdminLogin />} />
+      <Route path="/admindashboard" element={<AdminDashboard />} />
+      <Route path="/admindashboard/users" element={<AdminUser />} />
+      <Route path="/admindashboard/reports" element={<ReportedUser />} />
+      <Route path="/admindashboard/blocks" element={<BlockedUser />} />
     </Routes>
   );
 }
