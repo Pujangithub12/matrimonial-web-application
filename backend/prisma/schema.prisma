@@ -163,19 +163,19 @@ model Role {
 }
 
 model User {
-  id               Int            @id @default(autoincrement())
+  id               Int       @id @default(autoincrement())
   fullname         String
-  email            String         @unique
+  email            String    @unique
   dob              String
   password         String
   gender           Gender
-  googleId         String?        @unique
-  createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @default(now())
-  messagesSent     Message[]      @relation("SenderMessages")
-  messagesReceived Message[]      @relation("ReceiverMessages")
-  matchesAsUserOne Match[]        @relation("UserOneMatches")
-  matchesAsUserTwo Match[]        @relation("UserTwoMatches")
+  googleId         String?   @unique
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @default(now())
+  messagesSent     Message[] @relation("SenderMessages")
+  messagesReceived Message[] @relation("ReceiverMessages")
+  matchesAsUserOne Match[]   @relation("UserOneMatches")
+  matchesAsUserTwo Match[]   @relation("UserTwoMatches")
 
   Like Like[] @relation("UserLikes")
 
@@ -200,8 +200,8 @@ model DemographicDetails {
   user              User              @relation(fields: [userId], references: [id])
   maritalStatus     MaritalStatus
   residentialStatus ResidentialStatus
-  districtId        Int 
-  provinceId        Int 
+  districtId        Int
+  provinceId        Int
   educationLevel    EducationLevel
   employmentStatus  EmploymentStatus
   dietPreference    DietPreference
@@ -224,22 +224,19 @@ model Message {
 }
 
 model Match {
-  id Int @id @default(autoincrement())
+  id        Int      @id @default(autoincrement())
   userOneId Int
   userOne   User     @relation("UserOneMatches", fields: [userOneId], references: [id])
   userTwoId Int
   userTwo   User     @relation("UserTwoMatches", fields: [userTwoId], references: [id])
   matchDate DateTime @default(now())
-
- 
 }
 
 model Interest {
-  id       Int            @id @default(autoincrement())
-  userId   Int            
+  id       Int       @id @default(autoincrement())
+  userId   Int
   interest Interests
-  user     User           @relation(fields: [userId], references: [id])
-  
+  user     User      @relation(fields: [userId], references: [id])
 }
 
 model Province {
@@ -256,7 +253,6 @@ model District {
   name               String
   demographicDetails DemographicDetails[]
 }
-
 
 model FamilyDetails {
   id           Int         @id @default(autoincrement())
