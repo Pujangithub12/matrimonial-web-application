@@ -110,7 +110,7 @@ export class AuthService {
     };
   }
   async getProfile(userId: number) {
-    const user = await this.prismaService.user.findFirst({
+    const user = await this.prismaService.user.findMany({
       where: { id: userId },
       orderBy: { createdAt: 'desc' },
       include: {

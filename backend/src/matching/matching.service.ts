@@ -10,9 +10,13 @@ export class MatchingService {
             where:{id: userId},
             include:{
                 PartnerPreference: true,
-                DemographicDetails: true,
+                DemographicDetails: {
+                    include: {
+                        district:true,
+                }},
                 FamilyDetails: true,
                 Interest: true,
+                UploadPhoto:true
             },
         });
         if(!currentUser) throw new Error('User not found');
@@ -26,9 +30,14 @@ export class MatchingService {
             include:{
             
                 PartnerPreference: true,
-                DemographicDetails: true,
+                DemographicDetails: {
+                    include:{
+                        district:true,
+                    }
+                },
                 FamilyDetails: true,
                 Interest: true,
+                UploadPhoto:true
             },
         });
         //calculate score for each candidate

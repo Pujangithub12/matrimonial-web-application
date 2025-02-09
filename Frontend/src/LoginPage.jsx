@@ -63,7 +63,7 @@ const LoginPage = () => {
     >
       <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-red-500 to-orange-400 opacity-70"></div>
       <div className="absolute flex items-center justify-center w-full space-x-10">
-        <div className="p-5 h-96 bg-white w-[20%] rounded-3xl">
+        <div className="p-5 h-[25em] bg-white w-[20%] rounded-3xl">
           <img className="w-16 mx-auto mb-6" src={mainLogo} alt="" />
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-5 w-full p-[5%]">
             <img className="w-20" src={vertical_img} alt="" />
@@ -73,15 +73,15 @@ const LoginPage = () => {
           </div>
         </div>
         <form
-          className="px-[8%] h-96 bg-white w-[65%] rounded-3xl"
+          className="px-[8%] h-[25em] bg-white w-[50%] rounded-3xl"
           onSubmit={handleLogin}
         >
           <h2 className="text-[#FF6347] text-center text-3xl font-semibold mt-6 mb-10">
             Welcome to meroBihe
           </h2>
-          <div className="relative flex items-center">
+          <div className="relative flex items-center ">
             <input
-              className="w-full p-2 pl-5 shadow-md focus:outline-none"
+              className="w-full mb-4 p-2 pl-5 shadow-md focus:outline-none"
               type="email"
               placeholder="Email Address *"
               value={email}
@@ -100,21 +100,21 @@ const LoginPage = () => {
             <IoMdLock className="text-2xl text-[#FF4822] absolute right-2" />
           </div>
           <div className="mt-5 space-x-8 text-center">
-            <label className="ml-2 text-gray-600" htmlFor="remember">
+            {/* <label className="ml-2 text-gray-600" htmlFor="remember">
               <input type="checkbox" id="remember" name="remember" />
               Remember me
-            </label>
-            <span
+            </label> */}
+            {/* <span
               className="underline text-[#F24822] cursor-pointer"
               onClick={() => navigate("/forgot-password")}
             >
               Forgot Password?
-            </span>
+            </span> */}
           </div>
-          <div className="relative flex mt-10 pl-50 space-x-4">
+          <div className="relative flex mt-16 pl-50 space-x-4">
             {/* Login Button */}
             <button
-              className="w-1/2 bg-[#F24822] rounded-lg h-10 text-white font-semibold hover:bg-white hover:text-rose-950 hover:border-2 hover:border-rose-950"
+              className="w-80 mx-auto bg-[#F24822] rounded-lg h-10 text-white font-semibold hover:bg-white hover:text-rose-950 hover:border-2 hover:border-rose-950"
               type="submit"
             >
               Log In

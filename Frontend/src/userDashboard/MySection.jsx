@@ -1,15 +1,22 @@
-import React from 'react'
-import myPhoto from '../assets/Ellipse 4.png'
-import PersonalIdentity from './PersonalIdentity';
-import { GiBodyHeight } from 'react-icons/gi';
-import { FaLocationDot, FaSmoking, FaUser, FaUserGraduate } from 'react-icons/fa6';
-import { PiBowlFoodFill } from 'react-icons/pi';
-import { useNavigate } from 'react-router-dom';
+import React from "react";
+import myPhoto from "../assets/Ellipse 4.png";
+import PersonalIdentity from "./PersonalIdentity";
+import { GiBodyHeight } from "react-icons/gi";
+import {
+  FaLocationDot,
+  FaSmoking,
+  FaUser,
+  FaUserGraduate,
+} from "react-icons/fa6";
+import { PiBowlFoodFill } from "react-icons/pi";
+import { useNavigate } from "react-router-dom";
 import { GoDotFill } from "react-icons/go";
 
-const MySection = ({data}) => {
-  const navigate= useNavigate()
-  const handleLogout=()=>{navigate('/')}
+const MySection = ({ data }) => {
+  const navigate = useNavigate();
+  const handleLogout = () => {
+    navigate("/");
+  };
   const calculateAge = (dob) => {
     const birthDate = new Date(dob);
     const today = new Date();
@@ -25,9 +32,9 @@ const MySection = ({data}) => {
   };
   return (
     <div>
-      <div className="border-2 border-[#F24822] rounded-full w-16 h-16 mx-auto mt-4">
+      <div className="border-2 border-[#F24822] rounded-full w-16 h-16 mx-auto mt-4 overflow-hidden">
         <img
-          className="w-24 mx-auto rounded-full "
+          className="object-cover w-full h-full rounded-full"
           src={data?.UploadPhoto?.[0]?.image_url}
           alt=""
         />
@@ -46,7 +53,10 @@ const MySection = ({data}) => {
         </div>
       </div>
       <div className="flex flex-col items-start w-full px-12 py-3 leading-9 text-gray-500">
-        <PersonalIdentity icon=<FaLocationDot /> name={data?.DemographicDetails?.[0]?.district?.name} />
+        <PersonalIdentity
+          icon=<FaLocationDot />
+          name={data?.DemographicDetails?.[0]?.district?.name}
+        />
         <PersonalIdentity
           icon=<GiBodyHeight />
           name={data?.DemographicDetails?.[0]?.height}
@@ -78,6 +88,6 @@ const MySection = ({data}) => {
       </div>
     </div>
   );
-}
+};
 
-export default MySection
+export default MySection;

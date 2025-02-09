@@ -1,78 +1,3 @@
-// import React, { useEffect, useState } from 'react';
-// import axios from 'axios';
-// import Select from 'react-select';
-
-// const ProvinceDistrictForm = () => {
-//   const [provinces, setProvinces] = useState([]);
-//   const [districts, setDistricts] = useState([]);
-//   const [selectedProvince, setSelectedProvince] = useState(null);
-//   const [selectedDistrict, setSelectedDistrict] = useState(null);
-
-//   // Fetch all provinces on mount
-//   useEffect(() => {
-//     const fetchProvinces = async () => {
-//       try {
-//         const response = await axios.get('http://localhost:3000/provinces');
-//         console.log('Provinces response:', response);
-//         const provinceOptions = response.data.map((province) => ({
-//           value: province.id,
-//           label: province.provinceName,
-//         }));
-//         setProvinces(provinceOptions);
-//       } catch (error) {
-//         console.error("Error fetching provinces", error);
-//       }
-//     };
-//     fetchProvinces();
-//   }, []);
-
-//   // Fetch districts when province is selected
-//   const handleProvinceChange = async (selectedOption) => {
-//     setSelectedProvince(selectedOption);
-//     setSelectedDistrict(null);  // Reset selected district when province changes
-//     try {
-//       const response = await axios.get(`http://localhost:3000/provinces/${selectedOption.value}/districts`);
-//       const districtOptions = response.data.map((district) => ({
-//         value: district.id,
-//         label: district.name,
-//       }));
-//       setDistricts(districtOptions);
-//     } catch (error) {
-//       console.error("Error fetching districts", error);
-//     }
-//   };
-
-//   return (
-//     <div>
-//       <h1>Province and District Form</h1>
-//       <form>
-//         <div>
-//           <label>Province</label>
-//           <Select
-//             options={provinces}
-//             onChange={handleProvinceChange}
-//             value={selectedProvince}
-//             placeholder="Select Province"
-//           />
-//         </div>
-
-//         <div>
-//           <label>District</label>
-//           <Select
-//             options={districts}
-//             onChange={setSelectedDistrict}
-//             value={selectedDistrict}
-//             placeholder="Select District"
-//             isDisabled={!selectedProvince}
-//           />
-//         </div>
-//       </form>
-//     </div>
-//   );
-// };
-
-// export default ProvinceDistrictForm;
-
 
 import React, { useEffect, useState } from "react";
 import wedding from "../assets/wedding.jpeg";
@@ -126,13 +51,13 @@ const Step1 = () => {
   // Fetch districts based on selected province
   const handleProvinceChange = async (selectedOption) => {
     setSelectedProvince(selectedOption);
-    setSelectedDistrict(null); // Reset selected district when province changes
+    setSelectedDistrict(null); 
 
     // Update formData directly
     setFormData((prevData) => ({
       ...prevData,
       province: selectedOption ? selectedOption.value : null,
-      district: null, // Reset district when province changes
+      district: null, 
     }));
 
     try {
@@ -179,8 +104,8 @@ const Step1 = () => {
     // Prepare the data to be sent to the backend
     const payload = {
       ...formData,
-      provinceId: formData.province, // Ensure this is the correct field name
-      districtId: formData.district, // Ensure this is the correct field name
+      provinceId: formData.province, 
+      districtId: formData.district, 
     };
   
     // Send the form data to the backend
@@ -290,6 +215,9 @@ const Step1 = () => {
           src={mainLogo}
           alt="Logo"
         />
+        <p className="mt-16 mb-2 text-lg font-light text-center text-gray-600">
+          Setting up your profile
+        </p>
         <h2 className="text-[#FF6347] font-semibold text-center text-2xl mb-8">
           Step 1: Demographic Details
         </h2>
@@ -358,7 +286,7 @@ const Step1 = () => {
             onChange={(value) => handleSelectChange(value, "motherTongue")}
           />
         </div>
-        <div className="flex justify-center mt-14">
+        <div className="flex justify-center mt-10">
           <button
             className="w-96 mx-auto bg-[#F24822] rounded-lg h-10 text-white font-semibold  hover:bg-white hover:text-rose-950 hover:border-2 hover:border-rose-950"
             type="submit"
