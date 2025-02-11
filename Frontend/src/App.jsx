@@ -23,6 +23,8 @@ import AdminDashboard from "./components/adminDashboard/adminDashboard";
 import AdminUser from "./components/adminDashboard/pages/AdminUser";
 import ReportedUser from "./components/adminDashboard/pages/ReportedUser";
 import BlockedUser from "./components/adminDashboard/pages/BlockedUser";
+// import PrivacyPolicy from "./policy/PrivacyPolicy";
+// import TermsandConditions from "./policy/TermsandConditions";
 
 const ProtectedRoutes = () => {
   const { token } = useAuth();
@@ -34,8 +36,6 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      {/* <Route path="/admin" element={< AdminLogin/>} />
-      <Route path="/adminlogin" element={<AdminDashboard />} /> */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ForgotPassword />} />
@@ -47,9 +47,11 @@ function App() {
       <Route path="/register/step3" element={<Step3 />} />
       <Route path="/register/step4" element={<Step4 />} />
       <Route path="/register/step5" element={<Step5 />} />
-      {/* <Route path="/" element={<ProtectedRoutes />}> */}
-      <Route path="/dashboard" element={<UserDashboard />} />
-      {/* </Route> */}
+      {/* <Route path="/privacypolicy" element={<PrivacyPolicy />} /> */}
+      {/* <Route path="/termsandconditions" element={<TermsandConditions />} /> */}
+      <Route path="/" element={<ProtectedRoutes />}>
+        <Route path="/dashboard" element={<UserDashboard />} />
+      </Route>
       <Route path="/admin" element={<AdminLogin />} />
       <Route path="/admindashboard" element={<AdminDashboard />} />
       <Route path="/admindashboard/users" element={<AdminUser />} />

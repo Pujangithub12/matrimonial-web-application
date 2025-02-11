@@ -1,11 +1,11 @@
+// src/notifications/notifications.module.ts
 import { Module } from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
 import { NotificationsService } from './notifications.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { NotificationsGateway } from './notifications.gateway';
-import { NotificationsController } from './notifications.controller';
 
 @Module({
-  providers: [NotificationsService, PrismaService, NotificationsGateway],
-  controllers: [NotificationsController],
+  providers: [NotificationsService, PrismaService,NotificationsGateway],
+  exports: [NotificationsService,NotificationsGateway], // Export the service so other modules can use it
 })
 export class NotificationsModule {}

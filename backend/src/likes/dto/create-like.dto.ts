@@ -1,7 +1,9 @@
-import { IsInt, IsNotEmpty } from "class-validator";
+import { IsInt } from 'class-validator';
 
 export class CreateLikeDto {
-    @IsInt()
-    @IsNotEmpty()
-    userId: number;
+  @IsInt()
+  userId: number;
+
+  @IsInt()
+  likedId: number;
 }

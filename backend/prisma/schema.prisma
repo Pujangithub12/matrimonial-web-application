@@ -174,10 +174,10 @@ model User {
   updatedAt        DateTime  @default(now())
   messagesSent     Message[] @relation("SenderMessages")
   messagesReceived Message[] @relation("ReceiverMessages")
-  matchesAsUserOne Match[]   @relation("UserOneMatches")
-  matchesAsUserTwo Match[]   @relation("UserTwoMatches")
+  matches Match[] @relation("user1")
+  matchesBy Match[] @relation("user2")
 
-  Like Like[] @relation("UserLikes")
+  likes Like[] @relation("likedBy")
 
   Report Report[]
 
@@ -192,6 +192,9 @@ model User {
   Interest Interest[]
 
   Notification Notification[]
+
+
+  likedBy Like[] @relation("liked")
 }
 
 model DemographicDetails {
@@ -224,14 +227,12 @@ model Message {
 }
 
 model Match {
-  id        Int      @id @default(autoincrement())
-  userOneId Int
-  userOne   User     @relation("UserOneMatches", fields: [userOneId], references: [id])
-  userTwoId Int
-  userTwo   User     @relation("UserTwoMatches", fields: [userTwoId], references: [id])
-  matchDate DateTime @default(now())
+  id      Int  @id @default(autoincrement())
+  user1Id Int
+  user2Id Int
+  user1   User @relation("user1", fields: [user1Id], references: [id])
+  user2   User @relation("user2", fields: [user2Id], references: [id])
 }
-
 model Interest {
   id       Int       @id @default(autoincrement())
   userId   Int
@@ -266,11 +267,11 @@ model FamilyDetails {
 }
 
 model Like {
-  id     Int  @default(autoincrement())
+  id     Int @id @default(autoincrement())
   userId Int
-  user   User @relation("UserLikes", fields: [userId], references: [id])
-
-  @@id([userId])
+  likedId Int
+  user   User @relation("likedBy", fields: [userId], references: [id])
+  liked  User @relation("liked", fields: [likedId], references: [id])
 }
 
 model Report {
@@ -307,9 +308,10 @@ model PartnerPreference {
 }
 
 model Notification {
-  id        Int      @id @default(autoincrement())
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  message   String
-  createdAt DateTime @default(now())
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  message     String
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id])
 }

@@ -3,10 +3,10 @@ import { NotificationsService } from './notifications.service';
 
 @Controller('notifications')
 export class NotificationsController {
-  constructor(private readonly notificationsService: NotificationsService) {}
+  constructor(private notificationService: NotificationsService) {}
 
   @Get(':userId')
-  async getUserNotifications(@Param('userId') userId: string) {
-    return this.notificationsService.getUserNotifications(Number(userId));
+  async getNotifications(@Param('userId') userId: number) {
+    return this.notificationService.createNotifications(userId, 'New notification');
   }
 }

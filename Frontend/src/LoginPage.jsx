@@ -21,7 +21,7 @@ const LoginPage = () => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  console.log("callback here!!")
+  console.log("callback here!!");
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -64,7 +64,12 @@ const LoginPage = () => {
       <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-red-500 to-orange-400 opacity-70"></div>
       <div className="absolute flex items-center justify-center w-full space-x-10">
         <div className="p-5 h-[25em] bg-white w-[20%] rounded-3xl">
-          <img className="w-16 mx-auto mb-6" src={mainLogo} alt="" />
+          <img
+            className="w-16 mx-auto mb-6 cursor-pointer"
+            src={mainLogo}
+            alt=""
+            onClick={() => (window.location.href = "/")}
+          />
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-5 w-full p-[5%]">
             <img className="w-20" src={vertical_img} alt="" />
             <img className="w-20 h-20" src={img2} alt="" />
@@ -104,14 +109,14 @@ const LoginPage = () => {
               <input type="checkbox" id="remember" name="remember" />
               Remember me
             </label> */}
-            {/* <span
+            <span
               className="underline text-[#F24822] cursor-pointer"
               onClick={() => navigate("/forgot-password")}
             >
               Forgot Password?
-            </span> */}
+            </span>
           </div>
-          <div className="relative flex mt-16 pl-50 space-x-4">
+          <div className="relative flex mt-12 pl-50 space-x-4">
             {/* Login Button */}
             <button
               className="w-80 mx-auto bg-[#F24822] rounded-lg h-10 text-white font-semibold hover:bg-white hover:text-rose-950 hover:border-2 hover:border-rose-950"

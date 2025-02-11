@@ -1,44 +1,28 @@
 import { Injectable } from '@nestjs/common';
-import { CreateLikeDto } from './dto/create-like.dto';
-import { UpdateLikeDto } from './dto/update-like.dto';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { PrismaService } from '../prisma/prisma.service';
+import { NotificationsService } from '../notifications/notifications.service';
 
 @Injectable()
 export class LikesService {
-  constructor(private readonly prismaService: PrismaService){}
+  constructor(
+    private prisma: PrismaService,
+    private notificationService: NotificationsService,
+  ) {}
 
-  async create(createLikeDto: CreateLikeDto) {
-
-    const {userId}= createLikeDto;
-    return await this.prismaService.like.upsert({
-      where: {
+  async likeUser(userId: number, likedId: number) {
+    const like = await this.prisma.like.create({
+      data: {
         userId,
+        likedId,
       },
-      update:{},
-      create:{userId},
     });
-  }
 
-  async findAll() {
-    return await this.prismaService.like.findMany();
-  }
+    // Trigger notification for the liked user
+    await this.notificationService.createNotifications(
+      likedId,
+      `Someone liked you!`,
+    );
 
-  async findOne(userId: number) {
-    return await this.prismaService.like.findUnique({
-      where :{ userId},
-    });
-  }
-
-  async update(userId: number, updateLikeDto: UpdateLikeDto) {
-    return await this.prismaService.like.update({
-      where:{userId},
-      data: updateLikeDto,
-    });
-  }
-
-  async remove(userId: number) {
-    return await this.prismaService.like.delete({
-      where: {userId},
-    });
+    return like;
   }
 }

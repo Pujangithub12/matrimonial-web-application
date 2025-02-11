@@ -1,5 +1,5 @@
 import React from "react";
-import person from "../assets/Exclude.png";
+import simple from "../assets/simple .png";
 import component from "../assets/Component.png";
 import chat from "../assets/fluent_chat-48-filled.png";
 
@@ -18,13 +18,13 @@ const Features = () => {
       </p>
       <div className="flex justify-evenly mt-[5%]">
         <div className="w-[18%] shadow-xl shadow-gray-300 rounded-3xl h-96">
-          <img className="w-[45%] mx-auto mt-8" src={person} alt="" />
+          <img className="w-[30%] mx-auto mt-16" src={simple} alt="" />
           <h3 className="text-[#FF6347] font-semibold text-2xl text-center">
-            Secure & Private
+            Simple User Interface
           </h3>
           <p className="p-5 text-center text-[#333333]">
-            Our platform ensures your privacy, with top-notch security to
-            protect your data and keep your matchmaking journey confidential.
+           Designed to be user-friendly and easy to navigate and browse profiles, connect, and interact effortlessly
+           for a smooth experience.
           </p>
         </div>
         <div className="w-[18%] shadow-xl shadow-gray-300 rounded-3xl h-96">

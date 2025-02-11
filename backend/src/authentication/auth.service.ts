@@ -91,7 +91,7 @@ export class AuthService {
     const token = await this.jwtService.signAsync(user);
     return {
       token,
-      user
+      user,
     };
   }
   private async comparePasswords(
@@ -114,7 +114,7 @@ export class AuthService {
       where: { id: userId },
       orderBy: { createdAt: 'desc' },
       include: {
-        DemographicDetails:{ include:{district:true}},
+        DemographicDetails: { include: { district: true } },
         FamilyDetails: true,
         PartnerPreference: true,
         Interest: true,

@@ -1,82 +1,33 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
-import { CreateMatchDto } from './dto/create-match.dto';
-import { UpdateMatchDto } from './dto/update-match.dto';
-import { PrismaService } from 'src/prisma/prisma.service';
+// src/match/matches.service.ts
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import { NotificationsService } from '../notifications/notifications.service';
 
 @Injectable()
 export class MatchesService {
-  constructor(private readonly prismaService: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private notificationsService: NotificationsService, // Inject the service
+  ) {}
 
-  async create(createMatchDto: CreateMatchDto) {
-    const { userOneId, userTwoId } = createMatchDto;
-
-    const [userOne, userTwo] = await Promise.all([
-      this.prismaService.user.findUnique({ where: { id: userOneId } }),
-      this.prismaService.user.findUnique({ where: { id: userTwoId } }),
-    ]);
-
-    if (!userOne) {
-      throw new BadRequestException(`User with ID ${userOneId} does not exist`);
-    }
-
-    if (!userTwo) {
-      throw new BadRequestException(`User with ID ${userTwoId} does not exist`);
-    }
-
-    return await this.prismaService.match.create({
+  async createMatch(user1Id: number, user2Id: number) {
+    const match = await this.prisma.match.create({
       data: {
-        userOneId,
-        userTwoId,
-        matchDate: createMatchDto.matchDate || new Date(),
-      },
-    });
-  }
-
-  async findAll() {
-    return await this.prismaService.match.findMany({
-      include: {
-        userOne: true,
-        userTwo: true,
-      },
-    });
-  }
-
-  async findOne(id: number) {
-    const match = await this.prismaService.match.findUnique({
-      where: { id },
-      include: {
-        userOne: true,
-        userTwo: true,
+        user1Id,
+        user2Id,
       },
     });
 
-    if (!match) {
-      throw new BadRequestException(`Match with ID ${id} not found`);
-    }
+    // Trigger notifications for both users
+    await this.notificationsService.createNotifications(
+      user1Id,
+      `You matched with user ${user2Id}!`,
+    );
+    await this.notificationsService.createNotifications(
+      user2Id,
+      `You matched with user ${user1Id}!`,
+    );
 
     return match;
-  }
-
-  async update(id: number, updateMatchDto: UpdateMatchDto) {
-    const match = await this.prismaService.match.findUnique({ where: { id } });
-
-    if (!match) {
-      throw new BadRequestException(`Match with ID ${id} not found`);
-    }
-
-    return await this.prismaService.match.update({
-      where: { id },
-      data: updateMatchDto,
-    });
-  }
-
-  async remove(id: number) {
-    const match = await this.prismaService.match.findUnique({ where: { id } });
-
-    if (!match) {
-      throw new BadRequestException(`Match with ID ${id} not found`);
-    }
-
-    return await this.prismaService.match.delete({ where: { id } });
   }
 }

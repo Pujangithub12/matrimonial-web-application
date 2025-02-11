@@ -113,7 +113,8 @@ const UserDashboard = () => {
   return (
     <div className="flex flex-col h-screen font-outfit" id="dashboard">
       <nav className="z-10 bg-white w-full flex items-center justify-center h-[12%]">
-        <img src={mainLogo} className="w-20 pl-3" alt="logo" />
+        <img src={mainLogo} className="w-20 pl-3 cursor-pointer" alt="logo" 
+        onClick={() => (window.location.href = "/dashboard")}/>
 
         <div className="flex items-center justify-end pr-8 gap-x-12 w-[85%]">
           <div className="relative">

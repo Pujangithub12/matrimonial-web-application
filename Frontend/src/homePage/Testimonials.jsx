@@ -11,11 +11,8 @@ const Testimonials = () => {
         Testimonials
       </h2>
       <p className="ml-[5%] mr-[5%] text-[20px] mt-20 text-[#333333]">
-        We understand that finding a life partner is a deeply personal journey.
-        At MeroBihe, we bring together individuals with shared values and
-        aspirations, focusing on meaningful connections and a smooth experience.
-        Join us today to explore a supportive, transparent, and privacy-centric
-        platform that empowers you in your journey toward marriage.
+      Discover how MeroBihe has helped users find meaningful connections and lifelong partners 
+      through a simple, personalized, and seamless experience
       </p>
       <div className="flex justify-evenly mt-[5%]">
         <div className="relative w-[18%] shadow-xl shadow-gray-300 rounded-3xl h-96 p-[1%]">
@@ -32,20 +29,20 @@ const Testimonials = () => {
           <img className="absolute top-[6%] w-8" src={comment} alt="" />
           <img className="w-[50%] mx-auto mt-[6%]" src={pic2} alt="" />
           <h3 className="mt-[6%] mb-[6%] text-[#FF6347] font-semibold text-2xl text-center">
-            Sibham Karki
+            Sushila Karki
           </h3>
           <p className="p-5 h-[46%] text-center text-[#333333] border-2 border-[#FF6347] rounded-3xl">
-            Wowowowowowo just wow
+          100% partner finder.. wow...Congratulation to all...
           </p>
         </div>
         <div className="relative w-[18%] shadow-xl shadow-gray-300 rounded-3xl h-96 p-[1%]">
           <img className="absolute top-[6%] w-8" src={comment} alt="" />
           <img className="w-[50%] mx-auto mt-[6%]" src={pic3} alt="" />
           <h3 className="mt-[6%] mb-[6%] text-[#FF6347] font-semibold text-2xl text-center">
-            Shibu Sharma
+            Sita Sharma
           </h3>
           <p className="p-5 h-[46%] text-center text-[#333333] border-2 border-[#FF6347] rounded-3xl">
-            Lovely..❤
+             100% partner finder.. wow...Congratulation to all...
           </p>
         </div>
       </div>

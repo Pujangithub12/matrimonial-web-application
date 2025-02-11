@@ -1,16 +1,9 @@
-import { IsInt, IsOptional } from 'class-validator';
-import { Type } from 'class-transformer';
+import { IsInt } from 'class-validator';
 
 export class CreateMatchDto {
   @IsInt()
-  @Type(() => Number)
-  userOneId: number;
+  user1Id: number;
 
   @IsInt()
-  @Type(() => Number)
-  userTwoId: number;
-
-  @IsOptional()
-  @Type(() => Date)
-  matchDate?: Date;
+  user2Id: number;
 }

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
   Bell,
@@ -12,6 +12,30 @@ import {
 
 function AdminDashboard() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [totalUsers, setTotalUsers] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    // Fetch the list of users from the backend
+    const fetchUsers = async () => {
+      try {
+        const response = await fetch("http://localhost:3000/users"); // Replace with your backend URL
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        const data = await response.json();
+        setTotalUsers(data.users.length); // Count the number of users
+      } catch (error) {
+        console.error("Error fetching users:", error);
+        setError(error.message); // Set error message
+      } finally {
+        setLoading(false); // Stop loading
+      }
+    };
+
+    fetchUsers();
+  }, []);
 
   const handleLogout = () => {
     window.location.href = "/";
@@ -87,20 +111,19 @@ function AdminDashboard() {
             {/* Total Users Card */}
             <div className="bg-gradient-to-r from-blue-500 to-blue-700 text-white p-6 rounded-lg shadow-lg transform hover:scale-105 transition">
               <h3 className="text-lg font-semibold">Total Users</h3>
-              <p className="text-3xl font-bold">10,234</p>
+              <p className="text-3xl font-bold">{totalUsers}</p>
             </div>
 
             {/* Total Matches Card */}
             <div className="bg-gradient-to-r from-green-500 to-green-700 text-white p-6 rounded-lg shadow-lg transform hover:scale-105 transition">
               <h3 className="text-lg font-semibold">Total Matches</h3>
-              <p className="text-3xl font-bold">1,234</p>
+              <p className="text-3xl font-bold">000</p>
             </div>
 
             {/* Reported Profiles Card */}
             <div className="bg-gradient-to-r from-red-500 to-red-700 text-white p-6 rounded-lg shadow-lg transform hover:scale-105 transition">
               <h3 className="text-lg font-semibold">Reported Profiles</h3>
-              <p className="text-3xl font-bold">56</p>
-              <p className="text-sm opacity-80">Pending review</p>
+              <p className="text-3xl font-bold">000</p>
             </div>
           </div>
         </main>

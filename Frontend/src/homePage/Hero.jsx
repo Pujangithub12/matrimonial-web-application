@@ -27,9 +27,8 @@ const Hero = () => {
         </span>
       </h2>
       <p className="absolute top-[40%] left-[5%] font-outfit font-[400] text-[28px] text-white">
-        Your trusted partner in finding the perfect match. <br /> We provide a
-        secure, private, and personalized matchmaking <br /> experience for
-        those ready to take the next step in life.
+        Your perfect platform in finding the perfect match. <br />We offer a fun and personalized matchmaking 
+       <br/> experience for those ready to find perfect partner.
       </p>
 
       <button

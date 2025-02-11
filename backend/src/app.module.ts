@@ -7,7 +7,7 @@ import { UsersModule } from './users/users.module';
 // import { ProfilesModule } from './profiles/profiles.module';
 
 import { MessagesModule } from './messages/messages.module';
-import { MatchesModule } from './matches/matches.module';
+import { MatchModule } from './matches/matches.module';
 import { InterestsModule } from './interests/interests.module';
 import { ReportsModule } from './reports/reports.module';
 import { LikesModule } from './likes/likes.module';
@@ -34,12 +34,11 @@ import { MatchingModule } from './matching/matching.module';
     UsersModule,
     AuthModule,
    DemographicDetailsModule,
-    // ProfilesModule,
 
    ProvincesModule,
    DistrictsModule,
     MessagesModule,
-    MatchesModule,
+    MatchModule,
     InterestsModule,
     ReportsModule,
     LikesModule,

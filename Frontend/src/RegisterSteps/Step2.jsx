@@ -95,7 +95,7 @@ const Step2 = () => {
 
   const optionsReligion = [
     { value: "Hinduism", label: "Hindu" },
-    { value: "Islam", label: "Muslim" },
+    { value: "Islam", label: "Islam" },
     { value: "Buddhism", label: "Buddhist" },
     { value: "Christianity", label: "Christian" },
     { value: "Others", label: "Others" },
