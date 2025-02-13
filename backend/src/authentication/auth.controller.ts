@@ -15,6 +15,7 @@ import { GoogleAuthGuard } from './utils/Guards';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { User } from '@prisma/client';
+import { AuthGuard } from './auth.guard';
 interface AuthRequest extends Request {
   payload: User;
 }
@@ -47,6 +48,7 @@ export class AuthController {
   }
 
   @Get('/profile')
+  @UseGuards(AuthGuard)
   async getProfile(@Req() request: AuthRequest) {
     const userId = request.payload?.id;
     return this.authService.getProfile(userId);

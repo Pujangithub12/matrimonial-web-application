@@ -1,17 +1,23 @@
-
-
 import React, { useState } from "react";
 import mainLogo from "./assets/main-logo.png";
 import wedding from "./assets/wedding.jpeg";
 import Select from "react-select";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { api } from "../src/api/index";
+import { FaEye } from "react-icons/fa6";
 
 const Register = () => {
   const navigate = useNavigate();
   const [isTermsChecked, setIsTermsChecked] = useState(false);
   const [error, setError] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  const [showPassword, setShowPassword] = useState(false);
+  
+    const togglePasswordVisibility = () => {
+      setShowPassword((prev) => !prev);
+    };
 
   const [formData, setFormData] = useState({
     fullname: "",
@@ -64,12 +70,12 @@ const Register = () => {
       alert("Please select a gender.");
       return;
     }
-    
+
     if (!validateAge(formData.dob)) {
       setError("User must be 20 years or older to register.");
       return;
     }
-    // if (formData.password !== formData.confirmPassword) {
+    // if (formData.password !== confirmPassword) {
     //   setError("Passwords do not match.");
     //   return;
     // }
@@ -147,7 +153,7 @@ const Register = () => {
           Register Now!
         </h2>
         <img
-          className="absolute w-16 top-5 left-16 cursor-pointer"
+          className="absolute w-16 cursor-pointer top-5 left-16"
           src={mainLogo}
           alt=""
           onClick={() => (window.location.href = "/")}
@@ -172,7 +178,6 @@ const Register = () => {
             required
           />
           <div className="relative flex space-x-10">
-            
             <input
               className="w-full p-2 pl-5 text-gray-400 shadow-md focus:outline-none"
               type="date"
@@ -182,9 +187,9 @@ const Register = () => {
               onChange={handleChange}
               required
             />
-             <span className="absolute top-3.5 left-20 text-gray-400 text-sm">
-                (AD)
-              </span>
+            <span className="absolute top-3.5 left-20 text-gray-400 text-sm">
+              (AD)
+            </span>
             <Select
               className="w-full"
               styles={customStyles}
@@ -196,35 +201,49 @@ const Register = () => {
               )}
             />
           </div>
+          <div className="relative">
+            <input
+              className="w-full p-2 pl-5 shadow-md focus:outline-none"
+              type={showPassword ? "text" : "password"}
+              placeholder="Password *"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+            <FaEye
+              onClick={togglePasswordVisibility}
+              className="text-2xl text-[#FF4822] absolute top-2 left-[90%]"
+            />
+          </div>
           <input
             className="w-full p-2 pl-5 shadow-md focus:outline-none"
-            type="password"
-            placeholder="Password *"
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
-          <input
-            className="w-full p-2 pl-5 shadow-md focus:outline-none"
-            type="password"
+            type={showPassword ? "text" : "password"}
+            // value={confirmPassword}
             placeholder="Confirm Password *"
+            // onChange={(e)=>setConfirmPassword(e.target.value)}
             required
           />
-
           <label
             className="ml-2 text-sm text-center text-gray-600"
             htmlFor="remember"
           >
-            {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+            {error && (
+              <p className="text-sm text-center text-red-500">{error}</p>
+            )}
             <input
               type="checkbox"
               id="terms"
               checked={isTermsChecked}
               onChange={handleTermsChange}
             />{" "}
-            I've read and agree to the Terms and Conditions and Privacy Policy.
+            I've read and agree to the{" "}
+            <Link className="text-[#F24822]" to={"/termsandconditions"}>
+              Terms and Conditions
+            </Link>{" "}
+            and <Link to={"/privacypolicy"}>Privacy Policy</Link>.
           </label>
+
           <button
             type="submit"
             className={`w-96 mx-auto bg-[#F24822] rounded-lg h-10 text-white font-semibold ${
@@ -249,5 +268,3 @@ const Register = () => {
 };
 
 export default Register;
-
-

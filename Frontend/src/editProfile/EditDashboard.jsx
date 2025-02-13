@@ -1,13 +1,66 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import wedding from "../assets/wedding.jpeg";
 import mainLogo from "../assets/main-logo.png";
 import SelectComponent from "./SelectComponent";
 import TableComponent from "./TableComponent";
 import { data } from "./maindata.js";
+import axios from "axios";
+import { useNavigate } from "react-router";
+import Personal from "./editcomponent/Personal.jsx";
+import AccountSetting from "./editcomponent/AccountSetting.jsx";
+import Photo from "./editcomponent/Photo.jsx";
+import Peference from "./editcomponent/Peference.jsx";
+import Matchmaking from "./editcomponent/Matchmaking.jsx";
+import Demographic from "./editcomponent/Demographic.jsx";
 
 const EditDashboard = () => {
   // State to track the selected category
   const [selectedCategory, setSelectedCategory] = useState("personalInfo");
+  const [profileData, setProfileData] = useState({}); // Store fetched data
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        if (!token) {
+          console.error("No token found, please log in.");
+          return;
+        }
+        const response = await axios.get("http://localhost:3000/auth/profile",{
+          headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+        setProfileData(response.data?.[0]); 
+        console.log(response.data?.[0])
+      } catch (error) {
+        console.error("Error fetching profile:", error);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
+  const renderComponent = () => {
+    switch (selectedCategory) {
+      case "personalInfo":
+        return <Personal />;
+      case "demographicDetails":
+        return <Demographic profileData={profileData} />;
+      case "matchmakingDetails":
+        return <Matchmaking profileData={profileData} />;
+      case "preferences":
+        return <Peference profileData={profileData} />;
+      case "photos":
+        return <Photo />;
+      case "accountSetting":
+        return <AccountSetting />;
+      default:
+        return <Personal />; // Default component
+    }
+  };
+
 
   return (
     <div className="flex flex-col h-screen font-outfit" id="dashboard">
@@ -41,7 +94,7 @@ const EditDashboard = () => {
             <button onClick={() => setSelectedCategory("preferences")}>
               <SelectComponent name="Preferences" />
             </button>
-            <button>
+            <button onClick={() => setSelectedCategory("photos")}>
               <SelectComponent name="Photos" />
             </button>
             <button>
@@ -58,7 +111,8 @@ const EditDashboard = () => {
         {/* Large white box with table */}
 
         <div className="relative bg-white w-[50em] rounded-3xl h-full flex justify-center items-center">
-          <TableComponent data={data[selectedCategory]} />
+          {/* <TableComponent data={profileData[selectedCategory] || []} /> */}
+          {renderComponent()}
         </div>
       </div>
     </div>

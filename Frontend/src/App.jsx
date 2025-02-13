@@ -5,6 +5,7 @@ import {
   Route,
   Routes,
   Navigate,
+  Outlet,
 } from "react-router-dom";
 import LoginPage from "./LoginPage";
 import NotFoundPage from "./NotFoundPage";
@@ -23,13 +24,14 @@ import AdminDashboard from "./components/adminDashboard/adminDashboard";
 import AdminUser from "./components/adminDashboard/pages/AdminUser";
 import ReportedUser from "./components/adminDashboard/pages/ReportedUser";
 import BlockedUser from "./components/adminDashboard/pages/BlockedUser";
-// import PrivacyPolicy from "./policy/PrivacyPolicy";
-// import TermsandConditions from "./policy/TermsandConditions";
+// import PrivacyPolicy from "./policy/PrivacyPolicy.jsx";
+import TermsandConditions from "./policy/TermsandConditions";
+import EditDashboard from "./editProfile/EditDashboard";
 
 const ProtectedRoutes = () => {
-  const { token } = useAuth();
-  console.log({ token });
-  return token ? <UserDashboard /> : <Navigate to="/login" />;
+  const token  = localStorage.getItem("token")
+  console.log( token );
+  return token ? <Outlet /> : <Navigate to="/login" />;
 };
 
 function App() {
@@ -48,7 +50,8 @@ function App() {
       <Route path="/register/step4" element={<Step4 />} />
       <Route path="/register/step5" element={<Step5 />} />
       {/* <Route path="/privacypolicy" element={<PrivacyPolicy />} /> */}
-      {/* <Route path="/termsandconditions" element={<TermsandConditions />} /> */}
+      <Route path="/termsandconditions" element={<TermsandConditions />} />
+      <Route path="/profile/edit" element={<EditDashboard/>}/>
       <Route path="/" element={<ProtectedRoutes />}>
         <Route path="/dashboard" element={<UserDashboard />} />
       </Route>

@@ -1,7 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FaEdit } from "react-icons/fa";
 
 const TableComponent = ({data}) => {
+
+  
   return (
     <div>
       <table className="w-[34em]">

@@ -14,9 +14,12 @@ import { GoDotFill } from "react-icons/go";
 
 const MySection = ({ data }) => {
   const navigate = useNavigate();
+  
   const handleLogout = () => {
-    navigate("/");
-  };
+  localStorage.removeItem("token"); 
+  navigate("/login"); 
+};
+
   const calculateAge = (dob) => {
     const birthDate = new Date(dob);
     const today = new Date();

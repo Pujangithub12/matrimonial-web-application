@@ -6,29 +6,36 @@ import img2 from "./assets/Rectangle 79.png";
 import img3 from "./assets/Rectangle 80.png";
 import img4 from "./assets/Rectangle 81.png";
 import googlelogo from "./assets/image.png";
-import { IoMdLock, IoMdMail } from "react-icons/io";
+import { IoMdMail } from "react-icons/io";
 import { Link, useNavigate } from "react-router-dom";
-import { api } from "./api/index";
 import { useAuth } from "./context/authContext";
 import { useEffect } from "react";
 import axios from "axios";
+import { FaEye } from "react-icons/fa6";
 
 const LoginPage = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
 
+  const [showPassword, setShowPassword] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword((prev) => !prev);
+  };
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  console.log("callback here!!");
+
 
   const handleLogin = async (e) => {
     e.preventDefault();
     console.log(email, password);
+    setError("");
 
     try {
-      const response = await api.post("/auth/login", { email, password });
+      const response = await axios.post("http://localhost:3000/auth/login", { email, password });
       const { token, user } = response.data;
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
@@ -39,21 +46,9 @@ const LoginPage = () => {
       navigate("/dashboard");
     } catch (error) {
       console.error(error);
-      setError(error.response.data.message);
+      setError(error.response?.data?.message || "*Something went wrong. Please enter proper data");
     }
   };
-
-  // const handleGoogleLogin = () => {
-  //   window.location.href = "http://localhost:3000/auth/google/login";
-  // };
-  // useEffect(() => {
-  //   const urlParams = new URLSearchParams(window.location.search);
-  //   const token = urlParams.get("token");
-  //   if (token) {
-  //     localStorage.setItem("token", token);
-  //     navigate("/dashboard");
-  //   }
-  // }, []);
 
   return (
     <div
@@ -86,7 +81,7 @@ const LoginPage = () => {
           </h2>
           <div className="relative flex items-center ">
             <input
-              className="w-full mb-4 p-2 pl-5 shadow-md focus:outline-none"
+              className="w-full p-2 pl-5 mb-4 shadow-md focus:outline-none"
               type="email"
               placeholder="Email Address *"
               value={email}
@@ -97,12 +92,15 @@ const LoginPage = () => {
           <div className="relative flex items-center mt-4">
             <input
               className="w-full p-2 pl-5 shadow-md focus:outline-none"
-              type="password"
+              type={showPassword ? "text" : "password"}
               placeholder="Password *"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <IoMdLock className="text-2xl text-[#FF4822] absolute right-2" />
+            <FaEye
+              onClick={togglePasswordVisibility}
+              className="text-2xl text-[#FF4822] absolute right-2"
+            />
           </div>
           <div className="mt-5 space-x-8 text-center">
             {/* <label className="ml-2 text-gray-600" htmlFor="remember">
@@ -116,7 +114,7 @@ const LoginPage = () => {
               Forgot Password?
             </span>
           </div>
-          <div className="relative flex mt-12 pl-50 space-x-4">
+          <div className="relative flex mt-12 space-x-4 pl-50">
             {/* Login Button */}
             <button
               className="w-80 mx-auto bg-[#F24822] rounded-lg h-10 text-white font-semibold hover:bg-white hover:text-rose-950 hover:border-2 hover:border-rose-950"
@@ -124,7 +122,7 @@ const LoginPage = () => {
             >
               Log In
             </button>
-            {/* Google Login Button */}
+            {error && <p className="absolute text-red-600 -mt-9 left-10">{error}</p>}
           </div>
           <p className="mt-5 text-center text-gray-600">
             New member?
