@@ -4,6 +4,7 @@ import mainLogo from "../assets/main-logo.png";
 import Select from "react-select";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { optionsEthnicity, optionsFamily, optionsFamilyClass, optionsFamilyValues, optionsReligion } from "./options/option";
 
 
 const Step2 = () => {
@@ -58,48 +59,9 @@ const Step2 = () => {
     }
   };
 
-  const optionsFamilyValues = [
-    { value: "Traditional", label: "Traditional" },
-    { value: "Modern", label: "Modern" },
-    { value: "Liberal", label: "Liberal" },
-  ];
+  
 
-  const optionsFamilyClass = [
-    { value: "MiddleClass", label: "Middle Class" },
-    { value: "UpperClass", label: "Upper Class" },
-    { value: "LowerClass", label: "Lower Class" },
-  ];
-
-  const optionsFamily = [
-      { value: "Nuclear", label: "Nuclear" },
-      { value: "Joint", label: "Joint" },
-      { value: "Extended", label: "Extended" },
-    ];
-
-  const optionsEthnicity = [
-    { value: "Brahmin", label: "Brahmin" },
-    { value: "Chhetri", label: "Chhetri" },
-    { value: "Newar", label: "Newar" },
-    { value: "Gurung", label: "Gurung" },
-    { value: "Magar", label: "Magar" },
-    { value: "Rai", label: "Rai" },
-    { value: "Limbu", label: "Limbu" },
-    { value: "Tamang", label: "Tamang" },
-    { value: "Sherpa", label: "Sherpa" },
-    { value: "Thakuri", label: "Thakuri" },
-    { value: "Dalit", label: "Dalit" },
-    { value: "Madhesi", label: "Madhesi" },
-    { value: "Janajati", label: "Janajati" },
-    { value: "Others", label: "Others" },
-  ];
-
-  const optionsReligion = [
-    { value: "Hinduism", label: "Hindu" },
-    { value: "Islam", label: "Islam" },
-    { value: "Buddhism", label: "Buddhist" },
-    { value: "Christianity", label: "Christian" },
-    { value: "Others", label: "Others" },
-  ];
+  
 
   return (
     <div
