@@ -7,7 +7,7 @@ import { UsersModule } from './users/users.module';
 // import { ProfilesModule } from './profiles/profiles.module';
 
 import { MessagesModule } from './messages/messages.module';
-import { MatchModule } from './matches/matches.module';
+import { MatchesModule } from './matches/matches.module';
 import { InterestsModule } from './interests/interests.module';
 import { ReportsModule } from './reports/reports.module';
 import { LikesModule } from './likes/likes.module';
@@ -22,6 +22,7 @@ import { ProvincesModule } from './provinces/provinces.module';
 import { DistrictsModule } from './districts/districts.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { MatchingModule } from './matching/matching.module';
+import { BlocksModule } from './blocks/blocks.module';
 
 
 
@@ -38,7 +39,7 @@ import { MatchingModule } from './matching/matching.module';
    ProvincesModule,
    DistrictsModule,
     MessagesModule,
-    MatchModule,
+    MatchesModule,
     InterestsModule,
     ReportsModule,
     LikesModule,
@@ -51,6 +52,7 @@ import { MatchingModule } from './matching/matching.module';
     DistrictsModule,
     NotificationsModule,
     MatchingModule,
+    BlocksModule,
    
   
   ],

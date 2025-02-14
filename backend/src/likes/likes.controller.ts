@@ -1,12 +1,14 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Body, Controller, Post, UsePipes, ValidationPipe } from '@nestjs/common';
 import { LikesService } from './likes.service';
+import { LikeDto } from './dto/create-like.dto';
 
 @Controller('likes')
 export class LikesController {
-  constructor(private likeService: LikesService) {}
+  constructor(private readonly likesService: LikesService) {}
 
   @Post()
-  async likeUser(@Body('userId') userId: number, @Body('likedId') likedId: number) {
-    return this.likeService.likeUser(userId, likedId);
+  @UsePipes(new ValidationPipe({ transform: true }))
+  async likeUser(@Body() likeDto: LikeDto) {
+    return this.likesService.likeUser(likeDto.userId, likeDto.likedId);
   }
 }

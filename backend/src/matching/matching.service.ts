@@ -1,140 +1,202 @@
 import { Injectable } from '@nestjs/common';
+import { Religion } from '@prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
 
 @Injectable()
 export class MatchingService {
-    constructor(private readonly prismaService:PrismaService){}
+  constructor(private readonly prismaService: PrismaService) {}
 
-    async findMatches(userId: number){
-        const currentUser= await this.prismaService.user.findUnique({
-            where:{id: userId},
-            include:{
-                PartnerPreference: true,
-                DemographicDetails: {
-                    include: {
-                        district:true,
-                }},
-                FamilyDetails: true,
-                Interest: true,
-                UploadPhoto:true
-            },
-        });
-        if(!currentUser) throw new Error('User not found');
+  async findMatches(userId: number) {
+    const currentUser = await this.prismaService.user.findUnique({
+      where: { id: userId },
+      include: {
+        PartnerPreference: true,
+        DemographicDetails: {
+          include: {
+            district: true,
+          },
+        },
+        FamilyDetails: true,
+        Interest: true,
+        UploadPhoto: true,
+      },
+    });
+    if (!currentUser) throw new Error('User not found');
 
-        const genderFilter= this.getGenderFilter(currentUser.gender);
-        const candidates= await this.prismaService.user.findMany({
-            where:{
-                id:{not: userId},
-                gender: genderFilter,
-            },
-            include:{
-            
-                PartnerPreference: true,
-                DemographicDetails: {
-                    include:{
-                        district:true,
-                    }
-                },
-                FamilyDetails: true,
-                Interest: true,
-                UploadPhoto:true
-            },
-        });
-        //calculate score for each candidate
+    const PartnerPreference = currentUser.PartnerPreference[0];
 
-        const matches= candidates.map(candidate=>({...candidate, score: this.calculateTotalScore(currentUser, candidate),
+    const genderFilter = this.getGenderFilter(currentUser.gender);
+    const religionFilter =
+      PartnerPreference?.religion !== 'NoPreference'
+        ? PartnerPreference?.religion
+        : undefined;
 
-        }));
+    const candidates = await this.prismaService.user.findMany({
+      where: {
+        id: { not: userId },
+        gender: genderFilter,
+        FamilyDetails: {
+          some: {
+            religion: religionFilter,
+          },
+        },
+      },
+      include: {
+        PartnerPreference: true,
 
-        //sort by score descending
+        DemographicDetails: {
+          include: {
+            district: true,
+          },
+        },
 
-        return matches.sort((a,b)=>b.score-a.score);
+        FamilyDetails: true,
+        Interest: true,
+        UploadPhoto: true,
+      },
+    });
+    //calculate score for each candidate
+
+    const matches = candidates.map((candidate) => ({
+      ...candidate,
+      score: this.calculateTotalScore(currentUser, candidate),
+    }));
+
+    //sort by score descending
+
+    return matches.sort((a, b) => b.score - a.score);
+  }
+  private getGenderFilter(userGender: string) {
+    switch (userGender) {
+      case 'Male':
+        return 'Female';
+      case 'Female':
+        return 'Male';
+      default:
+        return undefined;
     }
-    private getGenderFilter(userGender:string){
-        switch(userGender){
-            case 'Male': return 'Female';
-            case 'Female': return 'Male';
-            default: return undefined;
-        }
-    }
-    private calculateTotalScore(currentUser: any, candidate: any){
-        const prefScoreAB= this.calculatePreferenceScore(currentUser.PartnerPreference, candidate);
-        const prefScoreBA=this.calculatePreferenceScore(candidate.PartnerPreference, currentUser);
-        const interestSimilarity= this.calculateInterestSimilarity(currentUser.Interest, candidate.Interest);
+  }
 
-        return(prefScoreAB+ prefScoreBA)/2*0.7+ interestSimilarity*0.3;
-    }
-    private calculatePreferenceScore(preferences: any, profile:any){
-        
-        const attributes= [
-            {pref: preferences.maritalStatus, profile: profile.DemographicDetails.maritalStatus},
-            {pref: preferences.dietPreferences, profile: profile.DemographicDetails.dietPreferences},
-            {pref: preferences.religion, profile: profile.FamilyDetails.religion},
-            {pref:preferences.familyValues, profile: profile.FamilyDetails.familyValues},
-            {pref: preferences.ethnicity, profile: profile.FamilyDetails.ethnicity},
-            {pref: preferences.familyclass, profile: profile.FamilyDetails.familyclass},
-            {pref:preferences.residantalstatus, profile: profile.DemographicDetails.residantalstatus},
-            {pref:preferences.employmentstatus, profile: profile.DemographicDetails.employmentstatus},
-            {pref:preferences.educationlevel, profile: profile.DemographicDetails.educationlevel},
+  private calculateTotalScore(currentUser: any, candidate: any) {
+    const prefScoreAB = this.calculatePreferenceScore(
+      currentUser.PartnerPreference[0],
+      candidate,
+    );
 
-            {ageMatch: this.checkAgeMatch(preferences.ageRange, profile.dob)},
-            
+    // const prefScoreC= this.calculatePreferenceScore(currentUser.PartnerPreference.religion, candidate.PartnerPreference.religion);  //pref and pre
 
-        ];
+    const prefScoreBA = this.calculatePreferenceScore(
+      candidate.PartnerPreference[0],
+      currentUser,
+    );
 
-        const matches= attributes.filter(attr=>attr.ageMatch? attr.ageMatch : attr.pref===attr.profile).length;
-        return Math.sqrt(matches)/ Math.sqrt(10); //cosine
+    // const prefScoreD=this.calculatePreferenceScore(candidate.PartnerPreference.religion, currentUser.PartnerPreference.religion);//pref and pref
 
-        /* 
+    const interestSimilarity = this.calculateInterestSimilarity(
+      currentUser.Interest,
+      candidate.Interest,
+    );
+
+    return ((prefScoreAB + prefScoreBA) / 2) * 0.7 + interestSimilarity * 0.3; //weighted average
+  }
+  private calculatePreferenceScore(preferences: any, profile: any) {
+    const attributes = [
+      {
+        pref: preferences.maritalStatus,
+        profile: profile.DemographicDetails.maritalStatus,
+      },
+      {
+        pref: preferences.dietPreferences,
+        profile: profile.DemographicDetails.dietPreferences,
+      },
+
+      {
+        pref: preferences.familyValues,
+        profile: profile.FamilyDetails.familyValues,
+      },
+      { pref: preferences.ethnicity, profile: profile.FamilyDetails.ethnicity },
+      {
+        pref: preferences.familyclass,
+        profile: profile.FamilyDetails.familyclass,
+      },
+      {
+        pref: preferences.residantalstatus,
+        profile: profile.DemographicDetails.residantalstatus,
+      },
+      {
+        pref: preferences.employmentstatus,
+        profile: profile.DemographicDetails.employmentstatus,
+      },
+      {
+        pref: preferences.educationlevel,
+        profile: profile.DemographicDetails.educationlevel,
+      },
+      // {pref: preferences.religion, profile: preferences.religion},
+
+      { ageMatch: this.checkAgeMatch(preferences.ageRange, profile.dob) }, //age
+    ];
+
+    const matches = attributes.filter((attr) =>
+      attr.ageMatch ? attr.ageMatch : attr.pref === attr.profile,
+    ).length;
+    return Math.sqrt(matches) / Math.sqrt(10); //cosine
+
+    /* 
         ethnicity family
         familyclass family
         residantalstatus demo
         employmentstatus demo
         educationlevel demo */
-    }
-    //for age calculation
+  }
+  //for age calculation
 
-    private checkAgeMatch(preferredAge: number, dob:string){
-        const age=this.calculateAge(dob);
-        return Math.abs(age - preferredAge) <=5;
-    }
+  private checkAgeMatch(preferredAge: number, dob: string) {
+    const age = this.calculateAge(dob);
+    return Math.abs(age - preferredAge) <= 5;
+  }
 
-    private calculateAge(dob:string){
-        const birthDate= new Date(dob);
-        const today= new Date();
+  private calculateAge(dob: string) {
+    const birthDate = new Date(dob);
+    const today = new Date();
 
-        let age= today.getFullYear()- birthDate.getFullYear();
-        const monthDiff= today.getMonth()- birthDate.getMonth();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
 
-        if(monthDiff<0 || (monthDiff===0 && today.getDate()<birthDate.getDate())) age--;
-        return age;
+    if (
+      monthDiff < 0 ||
+      (monthDiff === 0 && today.getDate() < birthDate.getDate())
+    )
+      age--;
+    return age;
+  }
 
-    }
+  //for interest
 
-    //for interest
+  private calculateInterestSimilarity(interestA: any[], interestB: any[]) {
+    const a = interestA.map((i) => i.interest);
+    const b = interestB.map((i) => i.interest);
 
-    private calculateInterestSimilarity( interestA:any[], interestB: any[]){
-        const a= interestA.map(i=>i.interest);
-        const b= interestB.map(i=>i.interest);
+    const allInterests = [...new Set([...a, ...b])];
 
-        const allInterests= [...new Set([...a, ...b])];
+    const vectorA = allInterests.map((i) => (a.includes(i) ? 1 : 0));
+    const vectorB = allInterests.map((i) => (b.includes(i) ? 1 : 0));
 
-        const vectorA= allInterests.map(i=> a.includes(i)? 1:0);
-        const vectorB= allInterests.map(i=>b.includes(i)? 1:0);
+    const dotProduct = vectorA.reduce(
+      (sum, val, i) => sum + val * vectorB[i],
+      0,
+    );
+    const magnitudeA = Math.sqrt(
+      vectorA.reduce((sum, val) => sum + val * val, 0),
+    );
+    const magnitudeB = Math.sqrt(
+      vectorB.reduce((sum, val) => sum + val * val, 0),
+    );
 
+    const matchFeed =
+      magnitudeA && magnitudeB ? dotProduct / (magnitudeA * magnitudeB) : 0;
 
-        const dotProduct= vectorA.reduce((sum,val,i)=> sum+val* vectorB [i],0);
-        const magnitudeA= Math.sqrt(vectorA.reduce((sum,val)=>sum+val*val,0));
-        const magnitudeB= Math.sqrt(vectorB.reduce((sum,val)=>sum+val*val,0));
+    return matchFeed;
 
-        const matchFeed = magnitudeA && magnitudeB? dotProduct/(magnitudeA* magnitudeB):0;
-
-        return matchFeed;
-
-        // return magnitudeA && magnitudeB? dotProduct/(magnitudeA* magnitudeB):0
-    }
-
-
-
-
+    // return magnitudeA && magnitudeB? dotProduct/(magnitudeA* magnitudeB):0
+  }
 }

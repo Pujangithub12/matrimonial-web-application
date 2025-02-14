@@ -46,7 +46,7 @@
 // }
 
 import React, { useState } from "react";
-import wedding from "../assets/wedding.jpeg";
+import wedding from "../assets/weddingTwo.png";
 import mainLogo from "../assets/main-logo.png";
 import { BsExclamationTriangleFill } from "react-icons/bs";
 import EmptyPhotoComp from "./EmptyPhotoComp";
@@ -55,32 +55,32 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 const Otp = () => {
   const [otp, setOtp] = useState("");
-  const location= useLocation();
+  const location = useLocation();
   const navigate = useNavigate();
   const email = location.state?.email;
 
-    const handleVerify = async () => {
-      try {
-        const response = await fetch("http://localhost:3000/auth/verify-otp", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email, otp }),
-        });
+  const handleVerify = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/auth/verify-otp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, otp }),
+      });
 
-        const data = await response.json();
+      const data = await response.json();
 
-        if (data.success) {
-          alert("OTP verified successfully!");
-          navigate("/register/step1"); // Redirect to a success page
-        } else {
-          alert(data.message || "Invalid OTP!");
-        }
-      } catch (error) {
-        console.error("Error:", error);
+      if (data.success) {
+        alert("OTP verified successfully!");
+        navigate("/register/step1"); // Redirect to a success page
+      } else {
+        alert(data.message || "Invalid OTP!");
       }
-    };
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
 
   return (
     <div

@@ -1,13 +1,14 @@
-// src/match/match.module.ts
 import { Module } from '@nestjs/common';
 import { MatchesService } from './matches.service';
 import { MatchesController } from './matches.controller';
 import { PrismaService } from '../prisma/prisma.service';
-import { NotificationsModule } from '../notifications/notifications.module'; // Import the NotificationsModule
+import { NotificationsGateway } from '../notifications/notifications.gateway';
+import { NotificationsModule } from 'src/notifications/notifications.module';
 
 @Module({
-  imports: [NotificationsModule], // Import the module here
+  imports:[NotificationsModule],
   controllers: [MatchesController],
-  providers: [MatchesService, PrismaService],
+  providers: [MatchesService, PrismaService, NotificationsGateway],
 })
-export class MatchModule {}
+export class MatchesModule {}
+

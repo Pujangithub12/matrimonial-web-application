@@ -1,18 +1,19 @@
 import React from "react";
-import wedding from "../assets/wedding.jpeg";
+// import wedding from "../assets/wedding.jpeg";
+import weddingok from "../assets/weddingTwo.png"
 import { useNavigate } from "react-router-dom";
 import group from '../assets/Group 72.png'
 
 const Hero = () => {
-  const navigate= useNavigate()
-  const handleRegister=()=>{
+  const navigate = useNavigate()
+  const handleRegister = () => {
     navigate('/register')
   }
 
   //bg-[#FF6347]
   return (
     <div className="relative ">
-      <img src={wedding} className="w-full h-[700px] object-cover" alt="wed" />
+      <img src={weddingok} className="w-full h-[700px] object-cover" alt="wed" />
       <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-red-500 to-orange-400 opacity-70"></div>
       <div className="absolute top-24 left-[65%] w-80">
         <img src={group} alt="" />
@@ -27,8 +28,8 @@ const Hero = () => {
         </span>
       </h2>
       <p className="absolute top-[40%] left-[5%] font-outfit font-[400] text-[28px] text-white">
-        Your perfect platform in finding the perfect match. <br />We offer a fun and personalized matchmaking 
-       <br/> experience for those ready to find perfect partner.
+        Your perfect platform in finding the perfect match. <br />We offer a fun and personalized matchmaking
+        <br /> experience for those ready to find perfect partner.
       </p>
 
       <button

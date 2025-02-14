@@ -1,6 +1,6 @@
 import { IsInt } from 'class-validator';
 
-export class CreateLikeDto {
+export class LikeDto {
   @IsInt()
   userId: number;
 

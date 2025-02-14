@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import mainLogo from "../assets/main-logo.png";
-import wedding from "../assets/wedding.jpeg";
+import wedding from "../assets/weddingTwo.png";
 import { RiHeartsFill } from "react-icons/ri";
 import { FaBell, FaLocationDot, FaUserGroup } from "react-icons/fa6";
 import { BiMessageRoundedDetail } from "react-icons/bi";
@@ -19,6 +19,7 @@ import ReportPopup from "./popupBoxes/ReportPopup";
 import axios from "axios";
 import { GoDotFill } from "react-icons/go";
 import { useNavigate } from "react-router";
+import { useChat } from "../context/chatContext";
 
 const UserDashboard = () => {
   const [activeComponent, setActiveComponent] = useState(null); // Tracks the active component
@@ -27,6 +28,7 @@ const UserDashboard = () => {
   const [currentMatchIndex, setCurrentMatchIndex] = useState(0); // Current match index
   const [loadingMatches, setLoadingMatches] = useState(false); // Loading state for matches
   const navigate = useNavigate();
+  const { onlineUsers, setSelectedMatch } = useChat();
 
 
 
@@ -49,7 +51,7 @@ const UserDashboard = () => {
         const response = await axios.get(`http://localhost:3000/auth/profile`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-        
+
         setUserData(response.data);
       } catch (error) {
         console.log(error);
@@ -112,25 +114,29 @@ const UserDashboard = () => {
   return (
     <div className="flex flex-col h-screen font-outfit" id="dashboard">
       <nav className="z-10 bg-white w-full flex items-center justify-center h-[12%]">
-        <img src={mainLogo} className="w-20 pl-3 cursor-pointer" alt="logo" 
-        onClick={() => (window.location.href = "/dashboard")}/>
+        <img src={mainLogo} className="w-20 pl-3 cursor-pointer" alt="logo"
+          onClick={() => (window.location.href = "/dashboard")} />
 
         <div className="flex items-center justify-end pr-8 gap-x-12 w-[85%]">
           <div className="relative">
             <BiMessageRoundedDetail
-              className={`text-2xl ${
-                activeComponent === "message" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "message" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("message")}
             />
-            {activeComponent === "message" && <PopupChatbox />}
+            {activeComponent === "message" && (
+              <PopupChatbox
+                // currentUserId={userData?.id}
+                matches={matches}
+                onSelectMatch={setSelectedMatch}
+              // onlineUsers={onlineUsers}
+              />)}
           </div>
 
           <div className="relative">
             <FaUserGroup
-              className={`text-2xl ${
-                activeComponent === "group" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "group" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("group")}
             />
             {activeComponent === "group" && <PopupMatchbox />}
@@ -138,9 +144,8 @@ const UserDashboard = () => {
 
           <div className="relative">
             <RiHeartsFill
-              className={`text-2xl ${
-                activeComponent === "hearts" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "hearts" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("hearts")}
             />
             {activeComponent === "hearts" && <PopupLikes />}
@@ -148,9 +153,8 @@ const UserDashboard = () => {
 
           <div className="relative">
             <FaBell
-              className={`text-2xl ${
-                activeComponent === "bell" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "bell" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("bell")}
             />
             {activeComponent === "bell" && <Notification />}
@@ -214,7 +218,7 @@ const UserDashboard = () => {
                   </div>
                 </>
               ) : (
-                <div className="text-center">No more matches to show.</div>
+                <div className="text-center mt-28">No more matches to show.</div>
               )}
             </div>
 
@@ -238,29 +242,29 @@ const UserDashboard = () => {
             <div className="absolute flex justify-center text-gray-700 gap-x-6 bottom-10 left-36">
               <PersonalIdentity
                 icon=<FaLocationDot />
-                name={currentMatch?.DemographicDetails?.[0]?.district?.name || "N/A"}
+                name={currentMatch?.DemographicDetails?.[0]?.district?.name || "No Data"}
               />
               <PersonalIdentity
                 icon=<GoDotFill />
                 name={
                   currentMatch?.DemographicDetails?.[0]?.employmentStatus ||
-                  "N/A"
+                  "No Data"
                 }
               />
               <PersonalIdentity
                 icon=<GoDotFill />
                 name={
-                  currentMatch?.DemographicDetails?.[0]?.maritalStatus || "N/A"
+                  currentMatch?.DemographicDetails?.[0]?.maritalStatus || "No Data"
                 }
               />
               <PersonalIdentity
                 icon=<GoDotFill />
-                name={currentMatch?.FamilyDetails?.[0]?.religion || "N/A"}
+                name={currentMatch?.FamilyDetails?.[0]?.religion || "No Data"}
               />
               <PersonalIdentity
                 icon=<GoDotFill />
                 name={
-                  currentMatch?.DemographicDetails?.[0]?.dietPreference || "N/A"
+                  currentMatch?.DemographicDetails?.[0]?.dietPreference || "No Data"
                 }
               />
             </div>

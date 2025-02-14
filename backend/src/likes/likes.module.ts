@@ -1,13 +1,13 @@
-// src/likes/likes.module.ts
 import { Module } from '@nestjs/common';
 import { LikesService } from './likes.service';
 import { LikesController } from './likes.controller';
 import { PrismaService } from '../prisma/prisma.service';
-import { NotificationsModule } from '../notifications/notifications.module'; // Import the NotificationsModule
+import { NotificationsGateway } from '../notifications/notifications.gateway';
+import { NotificationsModule } from 'src/notifications/notifications.module';
 
 @Module({
-  imports: [NotificationsModule], // Import the module here
+  imports:[NotificationsModule],
   controllers: [LikesController],
-  providers: [LikesService, PrismaService],
+  providers: [LikesService, PrismaService, NotificationsGateway],
 })
 export class LikesModule {}

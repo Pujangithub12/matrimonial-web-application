@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import wedding from "../assets/wedding.jpeg";
+import wedding from "../assets/weddingTwo.png";
 import mainLogo from "../assets/main-logo.png";
 import Select from "react-select";
 import { useNavigate } from "react-router-dom";
@@ -9,7 +9,7 @@ import { optionsEthnicity, optionsFamily, optionsFamilyClass, optionsFamilyValue
 
 const Step2 = () => {
   const navigate = useNavigate();
-  const userId = localStorage.getItem("userId"); 
+  const userId = localStorage.getItem("userId");
 
   const [formData, setFormData] = useState({
     userId: userId ? parseInt(userId) : null, // Include userId in formData
@@ -42,7 +42,7 @@ const Step2 = () => {
     try {
       // Send form data to the backend
       const response = await axios.post(
-        "http://localhost:3000/familydetails", 
+        "http://localhost:3000/familydetails",
         formData,
       );
 
@@ -112,7 +112,7 @@ const Step2 = () => {
             className="w-60"
             placeholder="Family Type"
             options={optionsFamily}
-            onChange={(value)=> handleSelectChange(value,"familyType")}
+            onChange={(value) => handleSelectChange(value, "familyType")}
           />
           <Select
             className="w-60"
