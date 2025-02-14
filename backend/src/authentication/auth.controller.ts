@@ -54,7 +54,6 @@ export class AuthController {
     return this.authService.getProfile(userId);
   }
 
-
   @Get('google/login')
   @UseGuards(GoogleAuthGuard)
   googleLogin() {}

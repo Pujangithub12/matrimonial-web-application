@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import wedding from "../assets/wedding.jpeg";
+import wedding from "../assets/weddingTwo.png";
 import mainLogo from "../assets/main-logo.png";
 import { BsExclamationTriangleFill } from "react-icons/bs";
 import EmptyPhotoComp from "./EmptyPhotoComp";
@@ -16,27 +16,27 @@ const Step5 = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-  
+
     if (!imageBase64) {
       alert("Please upload an image!");
       return;
     }
-  
+
     const userId = localStorage.getItem("userId");
     if (!userId) {
       alert("User ID not found. Please login again.");
       navigate("/login");
       return;
     }
-  
+
     setIsLoading(true);
-  
+
     try {
       const payload = {
         userId: parseInt(userId, 10),
         image_url: imageBase64, // Send single image
       };
-  
+
       const response = await fetch("http://localhost:3000/upload-photos", {
         method: "POST",
         headers: {
@@ -44,12 +44,12 @@ const Step5 = () => {
         },
         body: JSON.stringify(payload),
       });
-  
+
       if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.message || "Upload failed");
       }
-  
+
       const data = await response.json();
       console.log("Server Response:", data); // Debugging
       console.log("hello")

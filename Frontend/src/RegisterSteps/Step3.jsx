@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import wedding from "../assets/wedding.jpeg";
+import wedding from "../assets/weddingTwo.png";
 import mainLogo from "../assets/main-logo.png";
 import Select from "react-select";
 import { useNavigate } from "react-router-dom";
@@ -63,10 +63,13 @@ const Step3 = () => {
   ];
 
   const optionsAge = [
-    { value: 25, label: "20-28" },
-    { value: 38, label: "29-44" },
-    { value: 55, label: "45-60" },
-    { value: 65, label: "60 above" },
+    { value: 22, label: "20-25" },
+    { value: 26, label: "25-30" },
+    { value: 32, label: "30-35" },
+    { value: 36, label: "35-40" },
+    { value: 42, label: "40-45" },
+    { value: 46, label: "45-50" },
+    { value: 52, label: "50 above" },
     { value: 0, label: "No Preference" },
   ];
   // const optionsAge = [
@@ -76,7 +79,7 @@ const Step3 = () => {
   //   { value: [61, 100], label: "60 above" },
   //   { value: [18, 100], label: "No Preference" },
   // ];
-  
+
 
   const optionsResidential = [
     { value: "NepaliCitizen", label: "NepaliCitizen" },

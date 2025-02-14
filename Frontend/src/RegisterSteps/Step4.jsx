@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import wedding from "../assets/wedding.jpeg";
+import wedding from "../assets/weddingTwo.png";
 import mainLogo from "../assets/main-logo.png";
 import SelectOptionStep4 from "./SelectOptionStep4";
 import { useNavigate } from "react-router-dom";

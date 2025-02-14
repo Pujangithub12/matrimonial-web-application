@@ -19,6 +19,7 @@ import ReportPopup from "./popupBoxes/ReportPopup";
 import axios from "axios";
 import { GoDotFill } from "react-icons/go";
 import { useNavigate } from "react-router";
+import { useChat } from "../context/chatContext";
 
 const UserDashboard = () => {
   const [activeComponent, setActiveComponent] = useState(null); // Tracks the active component
@@ -27,6 +28,7 @@ const UserDashboard = () => {
   const [currentMatchIndex, setCurrentMatchIndex] = useState(0); // Current match index
   const [loadingMatches, setLoadingMatches] = useState(false); // Loading state for matches
   const navigate = useNavigate();
+  const { onlineUsers, setSelectedMatch } = useChat();
 
 
 
@@ -49,7 +51,7 @@ const UserDashboard = () => {
         const response = await axios.get(`http://localhost:3000/auth/profile`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-        
+
         setUserData(response.data);
       } catch (error) {
         console.log(error);
@@ -112,14 +114,14 @@ const UserDashboard = () => {
   return (
     <div className="flex flex-col h-screen font-outfit" id="dashboard">
       <nav className="z-10 bg-white w-full flex items-center justify-center h-[12%]">
-        <img src={mainLogo} className="w-20 pl-3 cursor-pointer" alt="logo" 
+        <img src={mainLogo} className="w-20 pl-3 cursor-pointer" alt="logo"
           onClick={() => (window.location.href = "/dashboard")} />
 
         <div className="flex items-center justify-end pr-8 gap-x-12 w-[85%]">
           <div className="relative">
             <BiMessageRoundedDetail
               className={`text-2xl ${activeComponent === "message" ? "text-black" : "text-[#F24822]"
-              }`}
+                }`}
               onClick={() => handleClick("message")}
             />
             {activeComponent === "message" && (
@@ -133,9 +135,8 @@ const UserDashboard = () => {
 
           <div className="relative">
             <FaUserGroup
-              className={`text-2xl ${
-                activeComponent === "group" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "group" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("group")}
             />
             {activeComponent === "group" && <PopupMatchbox />}
@@ -143,9 +144,8 @@ const UserDashboard = () => {
 
           <div className="relative">
             <RiHeartsFill
-              className={`text-2xl ${
-                activeComponent === "hearts" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "hearts" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("hearts")}
             />
             {activeComponent === "hearts" && <PopupLikes />}
@@ -153,9 +153,8 @@ const UserDashboard = () => {
 
           <div className="relative">
             <FaBell
-              className={`text-2xl ${
-                activeComponent === "bell" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "bell" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("bell")}
             />
             {activeComponent === "bell" && <Notification />}
