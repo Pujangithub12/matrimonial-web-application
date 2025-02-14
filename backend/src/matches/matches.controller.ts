@@ -1,12 +1,14 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Body, Controller, Post, UsePipes, ValidationPipe } from '@nestjs/common';
 import { MatchesService } from './matches.service';
+import { MatchDto } from './dto/create-match.dto';
 
 @Controller('matches')
 export class MatchesController {
-  constructor(private matchService: MatchesService) {}
+  constructor(private readonly matchesService: MatchesService) {}
 
   @Post()
-  async createMatch(@Body('user1Id') user1Id: number, @Body('user2Id') user2Id: number) {
-    return this.matchService.createMatch(user1Id, user2Id);
+  @UsePipes(new ValidationPipe({ transform: true }))
+  async createMatch(@Body() matchDto: MatchDto) {
+    return this.matchesService.createMatch(matchDto.user1Id, matchDto.user2Id);
   }
 }

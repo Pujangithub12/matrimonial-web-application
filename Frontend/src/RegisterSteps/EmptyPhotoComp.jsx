@@ -1,11 +1,12 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { FaPlus } from "react-icons/fa6";
 
 const EmptyPhotoComp = ({ onImageUpload }) => {
   const fileInputRef = useRef(null);
+  const [preview, setPreview] = useState(null);
 
   const handleFileClick = () => {
-    fileInputRef.current.click(); // Triggers file selection
+    fileInputRef.current.click();
   };
 
   const handleFileChange = (event) => {
@@ -14,8 +15,9 @@ const EmptyPhotoComp = ({ onImageUpload }) => {
       const reader = new FileReader();
       reader.readAsDataURL(file);
       reader.onloadend = () => {
-        const base64String = reader.result; // Full base64 string with prefix
-        console.log("Base64 String:", base64String); // Debugging
+        const base64String = reader.result;
+        setPreview(base64String);
+        console.log("Base64 String:", base64String);
         onImageUpload(base64String);
       };
     }
@@ -26,7 +28,15 @@ const EmptyPhotoComp = ({ onImageUpload }) => {
       onClick={handleFileClick}
       className="flex items-center justify-center w-24 bg-gray-300 rounded-lg h-28"
     >
-      <FaPlus className="text-2xl font-extrabold text-white " />
+      {preview ? (
+        <img
+          src={preview}
+          alt="Preview"
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <FaPlus className="text-2xl font-extrabold text-white" />
+      )}
       <input
         type="file"
         ref={fileInputRef}
@@ -39,38 +49,3 @@ const EmptyPhotoComp = ({ onImageUpload }) => {
 };
 
 export default EmptyPhotoComp;
-
-// import React, { useRef } from 'react'
-// import { FaPlus } from 'react-icons/fa6';
-
-// const EmptyPhotoComp = () => {
-//   const fileInputRef = useRef(null);
-
-//   const handleFileClick = () => {
-//     fileInputRef.current.click(); // Triggers file selection
-//   };
-
-//   const handleFileChange = (event) => {
-//     const selectedFile = event.target.files[0]; // Get the selected file
-//     if (selectedFile) {
-//       console.log("File selected:", selectedFile.name);
-//     }
-//   };
-//   return (
-//     <div
-//       onClick={handleFileClick}
-//       className="flex items-center justify-center w-24 bg-gray-300 rounded-lg h-28"
-//     >
-//       <FaPlus className="text-2xl font-extrabold text-white " />
-//       <input
-//         type="file"
-//         ref={fileInputRef}
-//         className="hidden"
-//         onChange={handleFileChange}
-//         accept="image/*"
-//       />
-//     </div>
-//   );
-// }
-
-// export default EmptyPhotoComp

@@ -1,4 +1,3 @@
-// src/match/matches.service.ts
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -6,27 +5,25 @@ import { NotificationsService } from '../notifications/notifications.service';
 @Injectable()
 export class MatchesService {
   constructor(
-    private prisma: PrismaService,
-    private notificationsService: NotificationsService, // Inject the service
+    private readonly prisma: PrismaService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async createMatch(user1Id: number, user2Id: number) {
     const match = await this.prisma.match.create({
-      data: {
-        user1Id,
-        user2Id,
-      },
+      data: { user1Id, user2Id },
     });
 
-    // Trigger notifications for both users
-    await this.notificationsService.createNotifications(
-      user1Id,
-      `You matched with user ${user2Id}!`,
-    );
-    await this.notificationsService.createNotifications(
-      user2Id,
-      `You matched with user ${user1Id}!`,
-    );
+    // Send real-time notifications to both users
+    await this.notificationsService.sendNotification({
+      userId: user1Id,
+      message: `You matched with User ${user2Id}!`,
+    });
+
+    await this.notificationsService.sendNotification({
+      userId: user2Id,
+      message: `You matched with User ${user1Id}!`,
+    });
 
     return match;
   }

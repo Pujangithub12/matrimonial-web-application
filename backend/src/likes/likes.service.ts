@@ -5,23 +5,20 @@ import { NotificationsService } from '../notifications/notifications.service';
 @Injectable()
 export class LikesService {
   constructor(
-    private prisma: PrismaService,
-    private notificationService: NotificationsService,
+    private readonly prisma: PrismaService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async likeUser(userId: number, likedId: number) {
     const like = await this.prisma.like.create({
-      data: {
-        userId,
-        likedId,
-      },
+      data: { userId, likedId },
     });
 
-    // Trigger notification for the liked user
-    await this.notificationService.createNotifications(
-      likedId,
-      `Someone liked you!`,
-    );
+    // Send a real-time notification to the liked user
+    await this.notificationsService.sendNotification({
+      userId: likedId,
+      message: `User ${userId} liked you!`,
+    });
 
     return like;
   }
