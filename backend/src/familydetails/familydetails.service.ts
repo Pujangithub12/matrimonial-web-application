@@ -95,13 +95,24 @@ export class FamilyDetailsService {
       return await this.prismaService.familyDetails.update({
         where: { id },
         data: {
-          ethnicity: { set: data.ethnicity },
-          familyValues: { set: data.familyValues },
-          familyClass: { set: data.familyClass },
-          religion: { set: data.religion },
-          gotra: { set: data.gotra },
+          ethnicity: data.ethnicity, 
+          familyValues: data.familyValues,
+          familyClass: data.familyClass,
+          religion: data.religion,
+          gotra: data.gotra,
         },
       });
+
+      // return await this.prismaService.familyDetails.update({
+      //   where: { id },
+      //   data: {
+      //     ethnicity: { set: data.ethnicity },
+      //     familyValues: { set: data.familyValues },
+      //     familyClass: { set: data.familyClass },
+      //     religion: { set: data.religion },
+      //     gotra: { set: data.gotra },
+      //   },
+      // });
     } catch (error) {
       throw new BadRequestException(error.message || `Failed to update family details with ID ${id}.`);
     }

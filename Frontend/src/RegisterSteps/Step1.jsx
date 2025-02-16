@@ -1,10 +1,19 @@
-
 import React, { useEffect, useState } from "react";
 import wedding from "../assets/weddingTwo.png";
 import mainLogo from "../assets/main-logo.png";
 import Select from "react-select";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import {
+  optionsDiet,
+  optionsEducational,
+  optionsEmployment,
+  optionsHeight,
+  optionsIncome,
+  optionsMarital,
+  optionsMotherTongue,
+  optionsResidential,
+} from "./options/option";
 
 const Step1 = () => {
   const navigate = useNavigate();
@@ -34,8 +43,8 @@ const Step1 = () => {
   useEffect(() => {
     const fetchProvinces = async () => {
       try {
-        const response = await axios.get('http://localhost:3000/provinces');
-        console.log('Provinces response:', response);
+        const response = await axios.get("http://localhost:3000/provinces");
+        console.log("Provinces response:", response);
         const provinceOptions = response.data.map((province) => ({
           value: province.id,
           label: province.provinceName,
@@ -51,17 +60,19 @@ const Step1 = () => {
   // Fetch districts based on selected province
   const handleProvinceChange = async (selectedOption) => {
     setSelectedProvince(selectedOption);
-    setSelectedDistrict(null); 
+    setSelectedDistrict(null);
 
     // Update formData directly
     setFormData((prevData) => ({
       ...prevData,
       province: selectedOption ? selectedOption.value : null,
-      district: null, 
+      district: null,
     }));
 
     try {
-      const response = await axios.get(`http://localhost:3000/provinces/${selectedOption.value}/districts`);
+      const response = await axios.get(
+        `http://localhost:3000/provinces/${selectedOption.value}/districts`
+      );
       const districtOptions = response.data.map((district) => ({
         value: district.id,
         label: district.name,
@@ -94,20 +105,20 @@ const Step1 = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Form data on submit:", formData);
-  
+
     // Ensure that both province and district IDs are valid
     if (!formData.province || !formData.district) {
       alert("Please select both province and district.");
       return;
     }
-  
+
     // Prepare the data to be sent to the backend
     const payload = {
       ...formData,
-      provinceId: formData.province, 
-      districtId: formData.district, 
+      provinceId: formData.province,
+      districtId: formData.district,
     };
-  
+
     // Send the form data to the backend
     fetch("http://localhost:3000/demographic-details", {
       method: "POST",
@@ -125,80 +136,6 @@ const Step1 = () => {
         console.error("Error:", error);
       });
   };
-
-  // Dropdown options
-  const optionsMarital = [
-    { value: "Single", label: "Single" },
-    { value: "Divorced", label: "Divorced" },
-    { value: "Widowed", label: "Widowed" },
-  ];
-
-  const optionsResidential = [
-    { value: "NepaliCitizen", label: "Nepali Citizen" },
-    { value: "PRHolder", label: "PR Holder" },
-    { value: "NRN", label: "NRN" },
-  ];
-
-  const optionsEducational = [
-    { value: "PrimaryLevel", label: "Primary" },
-    { value: "SecondaryLevel", label: "Secondary" },
-    { value: "HigherSecondaryLevel", label: "Higher Secondary" },
-    { value: "Bachelor", label: "Bachelor's Degree" },
-    { value: "Masters", label: "Master's Degree" },
-    { value: "PhD", label: "PhD" },
-    { value: "Diploma", label: "Diploma" },
-  ];
-
-  const optionsDiet = [
-    { value: "Veg", label: "Veg" },
-    { value: "NonVeg", label: "Non-Veg" },
-    { value: "Eggiterian", label: "Eggiterian" },
-    { value: "Vegan", label: "Vegan" },
-    { value: "NoPreference", label: "No Preference" },
-  ];
-
-  const optionsEmployment = [
-    { value: "Employed", label: "Employed" },
-    { value: "SelfEmployed", label: "Self-Employed" },
-    { value: "Student", label: "Student" },
-    { value: "Unemployed", label: "Unemployed" },
-    { value: "Retired", label: "Retired" },
-  ];
-
-  const optionsIncome = [
-    { value: "very_low", label: "Less than 20,000" },
-    { value: "low", label: "20,000 to 40,000" },
-    { value: "medium", label: "40,000 to 60,000" },
-    { value: "high", label: "60,000 to 1,00,000" },
-    { value: "very_high", label: "Above 1,00,000" },
-    { value: "unemployed", label: "Unemployed" },
-  ];
-
-  const optionsMotherTongue = [
-    { value: "Nepali", label: "Nepali" },
-    { value: "Newari", label: "Newari" },
-    { value: "Maithili", label: "Maithili" },
-    { value: "Bhojpuri", label: "Bhojpuri" },
-    { value: "Tharu", label: "Tharu" },
-    { value: "Tamang", label: "Tamang" },
-    { value: "Sherpa", label: "Sherpa" },
-    { value: "Gurung", label: "Gurung" },
-    { value: "Magar", label: "Magar" },
-    { value: "Rai", label: "Rai" },
-    { value: "Limbu", label: "Limbu" },
-    { value: "Others", label: "Others" },
-  ];
-
-  const optionsHeight = [
-    { value: "Below 5'4", label: "Below 5'4" },
-    { value: "5'5", label: "5'5" },
-    { value: "5'6", label: "5'6" },
-    { value: "5'7", label: "5'7" },
-    { value: "5'8", label: "5'8" },
-    { value: "5'9", label: "5'9" },
-    { value: "5'10", label: "5'10" },
-    { value: "5'11 Above", label: "5'11 Above" },
-  ];
 
   return (
     <div
@@ -301,8 +238,6 @@ const Step1 = () => {
 
 export default Step1;
 
-
-
 // import React, { useEffect, useState } from "react";
 // import wedding from "../assets/wedding.jpeg";
 // import mainLogo from "../assets/main-logo.png";
@@ -316,7 +251,6 @@ export default Step1;
 //   const [districts, setDistricts] = useState([]);
 //   const [selectedProvince, setSelectedProvince] = useState(null);
 //   const [selectedDistrict, setSelectedDistrict] = useState(null);
-
 
 //   // Get userId from localStorage
 //   const userId = localStorage.getItem("userId");
@@ -517,7 +451,6 @@ export default Step1;
 //             onChange={handleProvinceChange}
 //             value={selectedProvince}
 
-         
 //           />
 //           <Select
 //             className="w-60"
@@ -526,7 +459,7 @@ export default Step1;
 //             value={selectedDistrict}
 //             onChange={setSelectedDistrict}
 //             isDisabled={!selectedProvince} // Disable until province is selected
-         
+
 //           />
 //           {/* <Select
 //             className="w-60"
@@ -535,7 +468,7 @@ export default Step1;
 //             value={districts.find((option) => option.value === formData.district) || null}
 //             onChange={(value) => handleSelectChange(value, "district")}
 //             isDisabled={!formData.province} // Disable until province is selected
-         
+
 //           /> */}
 
 //           <Select
