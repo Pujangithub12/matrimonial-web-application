@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Get, Post, UsePipes, ValidationPipe } from '@nestjs/common';
 import { LikesService } from './likes.service';
 import { LikeDto } from './dto/create-like.dto';
 
@@ -11,4 +11,9 @@ export class LikesController {
   async likeUser(@Body() likeDto: LikeDto) {
     return this.likesService.likeUser(likeDto.userId, likeDto.likedId);
   }
+  @Get()
+  async getAllLikes(){
+    return this.likesService.getAllLikes();
+  }
 }
+

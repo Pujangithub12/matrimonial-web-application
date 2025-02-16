@@ -36,10 +36,13 @@ const LoginPage = () => {
 
     try {
       const response = await axios.post("http://localhost:3000/auth/login", { email, password });
-      const { token, user } = response.data;
+      const { token, user,userId } = response.data;
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("userId", userId);
 
+      console.log('Login successful. User ID:', userId);
+      console.log('Stored userId in localStorage:', localStorage.getItem('userId'));
       console.log(response);
 
       login(token);

@@ -26,13 +26,20 @@ export class NotificationsService {
   }
 
   // Get past notifications for a user
-  async getUserNotifications(userId: number) {
+  async getNotificationsForUser(userId: number) {
     return this.prisma.notification.findMany({
-      where: { userId: Number(userId) }, 
-      orderBy: { createdAt: 'desc' },
+      where: { userId: Number(userId) },
+      include:{
+        user:true,
+      },
+      orderBy: { createdAt: 'desc' }, // Fetch latest notifications first
     });
   }
-  
+  async getAllNotificationsForUser() {
+    return this.prisma.notification.findMany({
+      // orderBy: { createdAt: 'desc' }, // Optional: Order by latest notifications
+    });
+  }
 
   // Mark a notification as read
   async markAsRead(notificationId: number) {

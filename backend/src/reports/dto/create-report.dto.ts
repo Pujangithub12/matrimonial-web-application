@@ -7,10 +7,11 @@ export class CreateReportDto {
 
   @IsInt()
   @IsNotEmpty()
-  reportId: number;
+  reportedUserId: number; // ID of the user being reported
 
   @IsString()
   @IsNotEmpty()
-  reportContent: string; 
+  reportContent: string; // The report message
 }
+
 
