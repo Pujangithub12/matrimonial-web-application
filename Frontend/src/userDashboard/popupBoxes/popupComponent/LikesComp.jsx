@@ -3,6 +3,7 @@ import profilePic from "../../../assets/Chat photo.png";
 import { IoMdHeart } from 'react-icons/io';
 
 const LikesComp = ({name}) => {
+  
   return (
     <div className="flex gap-x-1 ">
       <img className="w-12 h-12" src={profilePic} alt="profilepic" />

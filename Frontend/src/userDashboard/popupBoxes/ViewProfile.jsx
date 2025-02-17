@@ -1,12 +1,9 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import ReportPopup from './ReportPopup'
-import { IoMdHeart, IoMdOptions } from 'react-icons/io'
-import { HiMiniXMark } from 'react-icons/hi2'
 import InterestComponent from '../InterestComponent'
 import PersonalIdentity from '../PersonalIdentity'
 import { FaBell, FaSmoking, FaUser, FaUserGraduate } from 'react-icons/fa'
 import { PiBowlFoodFill } from 'react-icons/pi'
-import json from '../../data.json'
 import photo from "../../assets/Rectangle 100.png";
 import { BiMessageRoundedDetail } from 'react-icons/bi'
 import PopupChatbox from './PopupChatbox'
@@ -19,13 +16,31 @@ import mainLogo from "../../assets/main-logo.png";
 import wedding from "../../assets/wedding.jpeg";
 import MySection from '../MySection'
 import { MdKeyboardArrowLeft } from "react-icons/md";
+import axios from 'axios'
+import { GoDotFill } from 'react-icons/go'
 
 const ViewProfile = () => {
     const [activeComponent, setActiveComponent] = useState(null); // Tracks the active component
 
     const [isBoxVisible, setIsBoxVisible] = useState(false);
 
-    const user = json.find((user) => user.id === 1);
+    const [userData, setUserData]= useState()
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    const calculateAge = (dob) => {
+      const birthDate = new Date(dob);
+      const today = new Date();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      if (
+        monthDiff < 0 ||
+        (monthDiff === 0 && today.getDate() < birthDate.getDate())
+      ) {
+        age--;
+      }
+      return age;
+    };
 
     const toggleBox = () => {
       setIsBoxVisible(!isBoxVisible);
@@ -34,7 +49,38 @@ const ViewProfile = () => {
     const handleClick = (component) => {
       setActiveComponent((prev) => (prev === component ? null : component)); // Toggle the same component or activate a new one
     };
-    
+    useEffect(() => {
+      const fetchProfileData = async () => {
+        const token = localStorage.getItem("token")
+        try {
+          const response = await axios.get(
+            "http://localhost:3000/auth/profile", {
+          headers: {
+            Authorization: `Bearer ${token}`, // Include the token in the request headers
+          },
+        });
+          setUserData(response.data); // Set the user data in state
+          console.log(response.data); // Log the data to the console
+        } catch (err) {
+          setError(err); // Set error state if the request fails
+          console.error("Error fetching profile data:", err);
+        } finally {
+          setLoading(false); // Set loading to false after the request completes
+        }
+      };
+
+      fetchProfileData();
+    }, []);
+
+    if (loading) {
+      return <div>Loading...</div>; 
+    }
+
+    if (error) {
+      return <div>Error: {error.message}</div>; 
+    }
+   
+
   return (
     <div className="flex flex-col h-screen font-outfit" id="dashboard">
       <nav className="z-10 bg-white w-full flex items-center justify-center h-[12%]">
@@ -95,9 +141,9 @@ const ViewProfile = () => {
       {/* main Section to view  */}
 
       <div className="absolute flex justify-around items-center bg-transparent left-44 top-[16%] w-[80%] h-[32em]  ">
-        <div className=" bg-white w-[25%] rounded-3xl h-full">
+        {/* <div className=" bg-white w-[25%] rounded-3xl h-full">
           <MySection />
-        </div>
+        </div> */}
         {/* Dashboard with picture  */}
 
         <div className="relative bg-white w-[50em] rounded-3xl h-full">
@@ -108,14 +154,20 @@ const ViewProfile = () => {
           <ReportPopup />
           <div className="flex pt-16 ml-16">
             <div id="photo">
-              <img src={photo} alt="" className="w-28" />
+              <img
+                src={userData?.[0]?.UploadPhoto?.[0]?.image_url}
+                alt=""
+                className="w-28"
+              />
             </div>
             <div className="ml-6">
               <h1 className="text-3xl font-semibold text-[#FF6347]">
-                Sampanna Sapkota
+                {userData?.[0]?.fullname}
               </h1>
               <div className="flex items-center mt-3">
-                <p className="mr-10 text-2xl font-semibold">25 yrs</p>
+                <p className="mr-10 text-2xl font-semibold">
+                  {userData?.[0]?.dob ? calculateAge(userData?.[0]?.dob) : "-"} yrs
+                </p>
                 <button className="bg-[#FF3D00] text-white mr-5 px-8 py-2 rounded-xl  hover:bg-white hover:text-rose-950 hover:border-[1px] hover:border-rose-950">
                   Like Back
                 </button>
@@ -123,22 +175,19 @@ const ViewProfile = () => {
                   Message
                 </button>
               </div>
-              <div className="flex flex-wrap w-[32em] mt-4 gap-x-20 gap-y-4">
-                <InterestComponent name="Animal" />
-                <InterestComponent name="Travel" />
-                <InterestComponent name="Dance" />
-                <InterestComponent name="Music" />
-                <InterestComponent name="Singing" />
-                <InterestComponent name="Reading" />
+              <div className="flex w-[32em] mt-4 gap-x-2 gap-y-4">
+                {userData?.[0]?.Interest?.slice(0, 5).map((interest, index) => (
+                  <InterestComponent key={index} name={interest.interest} />
+                ))}
               </div>
             </div>
           </div>
           <div className="flex justify-center mt-48 text-gray-700 gap-x-6">
-            <PersonalIdentity icon=<FaUserGraduate /> name="Student" />
-            <PersonalIdentity icon=<FaUser /> name="Single" />
-            <PersonalIdentity icon="ॐ " name="Hindu" />
-            <PersonalIdentity icon=<PiBowlFoodFill /> name="Non-Veg" />
-            <PersonalIdentity icon=<FaSmoking /> name="Smoker" />
+            <PersonalIdentity icon=<GoDotFill /> name="Student" />
+            <PersonalIdentity icon=<GoDotFill /> name="Single" />
+            <PersonalIdentity icon=<GoDotFill /> name="Hindu" />
+            <PersonalIdentity icon=<GoDotFill /> name="Non-Veg" />
+            <PersonalIdentity icon=<GoDotFill /> name="Smoker" />
           </div>
         </div>
       </div>

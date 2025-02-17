@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 
@@ -24,6 +24,21 @@ export class MatchesService {
       userId: user2Id,
       message: `You matched with User ${user1Id}!`,
     });
+
+    return match;
+  }
+  async getAllMatches() {
+    return this.prisma.match.findMany();
+  }
+
+  async getMatchById(id: number) {
+    const match = await this.prisma.match.findUnique({
+      where: { id },
+    });
+
+    if (!match) {
+      throw new NotFoundException(`Match with ID ${id} not found`);
+    }
 
     return match;
   }

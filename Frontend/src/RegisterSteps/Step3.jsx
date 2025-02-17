@@ -4,6 +4,7 @@ import mainLogo from "../assets/main-logo.png";
 import Select from "react-select";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { optionsAgeP, optionsDietP, optionsEducationalP, optionsEmploymentP, optionsEthnicityP, optionsFamilyClassP, optionsFamilyValuesP, optionsMaritalP, optionsReligionP, optionsResidentialP } from "./options/option";
 
 const Step3 = () => {
   const navigate = useNavigate();
@@ -30,106 +31,7 @@ const Step3 = () => {
     }));
   };
 
-  const optionsMarital = [
-    { value: "Single", label: "Single" },
-    { value: "Divorced", label: "Divorced" },
-    { value: "Widowed", label: "Widowed" },
-  ];
 
-  const optionsReligion = [
-    { value: "Hinduism", label: "Hindu" },
-    { value: "Islam", label: "Muslim" },
-    { value: "Buddhism", label: "Buddhist" },
-    { value: "Christianity", label: "Christain" },
-    { value: "Others", label: "Others" },
-    { value: "NoPreference", label: "No Preference" },
-  ];
-
-  const optionsEmployment = [
-    { value: "Employed", label: "Employed" },
-    { value: "SelfEmployed", label: "Self-Employed" },
-    { value: "Student", label: "Student" },
-    { value: "Unemployed", label: "UnEmployed" },
-    { value: "Retired", label: "Retired" },
-    { value: "NoPreference", label: "No Preference" },
-  ];
-
-  const optionsDiet = [
-    { value: "Veg", label: "Veg" },
-    { value: "NonVeg", label: "Non-Veg" },
-    { value: "Eggiterian", label: "Eggiterian" },
-    { value: "Vegan", label: "Vegan" },
-    { value: "NoPreference", label: "No Preference" },
-  ];
-
-  const optionsAge = [
-    { value: 22, label: "20-25" },
-    { value: 26, label: "25-30" },
-    { value: 32, label: "30-35" },
-    { value: 36, label: "35-40" },
-    { value: 42, label: "40-45" },
-    { value: 46, label: "45-50" },
-    { value: 52, label: "50 above" },
-    { value: 0, label: "No Preference" },
-  ];
-  // const optionsAge = [
-  //   { value: [18, 28], label: "18-28" },
-  //   { value: [29, 44], label: "29-44" },
-  //   { value: [45, 60], label: "45-60" },
-  //   { value: [61, 100], label: "60 above" },
-  //   { value: [18, 100], label: "No Preference" },
-  // ];
-
-
-  const optionsResidential = [
-    { value: "NepaliCitizen", label: "NepaliCitizen" },
-    { value: "PRHolder", label: "PRHolder" },
-    { value: "NRN", label: "NRN" },
-    { value: "NoPreference", label: "No Preference" },
-  ];
-
-  const optionsEducational = [
-    { value: "PrimaryLevel", label: "Primary " },
-    { value: "SecondaryLevel", label: "Secondary" },
-    { value: "HigherSecondaryLevel", label: "Higher Secondary" },
-    { value: "Bachelor", label: "Bachelor's Degree" },
-    { value: "Masters", label: "Master's Degree" },
-    { value: "PhD", label: "PhD" },
-    { value: "Diploma", label: "Diploma" },
-    { value: "NoPreference", label: "No Preference" },
-  ];
-
-  const optionsFamilyClass = [
-    { value: "MiddleClass", label: "Middle Class" },
-    { value: "UpperClass", label: "Upper Class" },
-    { value: "LowerClass", label: "Lower Class" },
-    { value: "NoPreference", label: "No Preference" },
-  ];
-
-  const optionsEthnicity = [
-    { value: "Brahmin", label: "Brahmin" },
-    { value: "Chhetri", label: "Chhetri" },
-    { value: "Newar", label: "Newar" },
-    { value: "Gurung", label: "Gurung" },
-    { value: "Magar", label: "Magar" },
-    { value: "Rai", label: "Rai" },
-    { value: "Limbu", label: "Limbu" },
-    { value: "Tamang", label: "Tamang" },
-    { value: "Sherpa", label: "Sherpa" },
-    { value: "Thakuri", label: "Thakuri" },
-    { value: "Dalit", label: "Dalit" },
-    { value: "Madhesi", label: "Madhesi" },
-    { value: "Janajati", label: "Janajati" },
-    { value: "Others", label: "Others" },
-    { value: "NoPreference", label: "No Preference" },
-  ];
-
-  const optionsFamilyValues = [
-    { value: "Traditional", label: "Traditional" },
-    { value: "Modern", label: "Modern" },
-    { value: "Liberal", label: "Liberal" },
-    { value: "NoPreference", label: "No Preference" },
-  ];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -177,61 +79,61 @@ const Step3 = () => {
           <Select
             className="w-60"
             placeholder="Marital Status"
-            options={optionsMarital}
+            options={optionsMaritalP}
             onChange={(value) => handleSelectChange(value, "maritalStatus")}
           />
           <Select
             className="w-60"
             placeholder="Age Range"
-            options={optionsAge}
+            options={optionsAgeP}
             onChange={(value) => handleSelectChange(value, "ageRange")}
           />
           <Select
             className="w-60"
             placeholder="Diet Preferences"
-            options={optionsDiet}
+            options={optionsDietP}
             onChange={(value) => handleSelectChange(value, "dietPreference")}
           />
           <Select
             className="w-60"
             placeholder="Religion"
-            options={optionsReligion}
+            options={optionsReligionP}
             onChange={(value) => handleSelectChange(value, "religion")}
           />
           <Select
             className="w-60"
             placeholder="Ethnicity"
-            options={optionsEthnicity}
+            options={optionsEthnicityP}
             onChange={(value) => handleSelectChange(value, "ethnicity")}
           />
           <Select
             className="w-60"
             placeholder="Family Class"
-            options={optionsFamilyClass}
+            options={optionsFamilyClassP}
             onChange={(value) => handleSelectChange(value, "familyClass")}
           />
           <Select
             className="w-60"
             placeholder="Education Level"
-            options={optionsEducational}
+            options={optionsEducationalP}
             onChange={(value) => handleSelectChange(value, "educationLevel")}
           />
           <Select
             className="w-60"
             placeholder="Employment Status"
-            options={optionsEmployment}
+            options={optionsEmploymentP}
             onChange={(value) => handleSelectChange(value, "employmentStatus")}
           />
           <Select
             className="w-60"
             placeholder="Residential Status"
-            options={optionsResidential}
+            options={optionsResidentialP}
             onChange={(value) => handleSelectChange(value, "residentialStatus")}
           />
           <Select
             className="w-60"
             placeholder="Family Values"
-            options={optionsFamilyValues}
+            options={optionsFamilyValuesP}
             onChange={(value) => handleSelectChange(value, "familyValues")}
           />
         </div>

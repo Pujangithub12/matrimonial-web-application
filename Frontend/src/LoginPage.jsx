@@ -39,6 +39,7 @@ const LoginPage = () => {
       const { token, user } = response.data;
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
+      // localStorage.setItem("userId", JSON.stringify(userId));
 
       console.log(response);
 

@@ -45,7 +45,7 @@ const EditDashboard = () => {
   const renderComponent = () => {
     switch (selectedCategory) {
       case "personalInfo":
-        return <Personal />;
+        return <Personal profileData={profileData} />;
       case "demographicDetails":
         return <Demographic profileData={profileData} />;
       case "matchmakingDetails":
@@ -89,7 +89,7 @@ const EditDashboard = () => {
               <SelectComponent name="Demographic Details" />
             </button>
             <button onClick={() => setSelectedCategory("matchmakingDetails")}>
-              <SelectComponent name="Matchmaking Details" />
+              <SelectComponent name="Family Details" />
             </button>
             <button onClick={() => setSelectedCategory("preferences")}>
               <SelectComponent name="Preferences" />
@@ -101,7 +101,7 @@ const EditDashboard = () => {
               <SelectComponent name="Account Setting" />
             </button>
             <div>
-              <button className="border-2 border-[#F24822] px-8 py-2 rounded-lg text-[#F24822] font-extrabold mt-6">
+              <button onClick={()=>{navigate('/dashboard')}} className="border-2 border-[#F24822] px-8 py-2 rounded-lg text-[#F24822] font-extrabold mt-6">
                 Back
               </button>
             </div>

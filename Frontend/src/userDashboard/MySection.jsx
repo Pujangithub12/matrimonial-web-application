@@ -4,11 +4,7 @@ import PersonalIdentity from "./PersonalIdentity";
 import { GiBodyHeight } from "react-icons/gi";
 import {
   FaLocationDot,
-  FaSmoking,
-  FaUser,
-  FaUserGraduate,
 } from "react-icons/fa6";
-import { PiBowlFoodFill } from "react-icons/pi";
 import { useNavigate } from "react-router-dom";
 import { GoDotFill } from "react-icons/go";
 
@@ -50,7 +46,7 @@ const MySection = ({ data }) => {
               Age - {data?.dob ? calculateAge(data?.dob) : ""}
             </div>
           </div>
-          <p className="text-[#F24822] font-semibold border-b-2 border-gray-400 pb-2">
+          <p onClick={()=>{navigate('/profile/edit')}} className="text-[#F24822] font-semibold border-b-2 border-gray-400 pb-2 cursor-pointer">
             Edit Profile
           </p>
         </div>
