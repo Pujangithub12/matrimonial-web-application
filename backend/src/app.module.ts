@@ -23,6 +23,7 @@ import { DistrictsModule } from './districts/districts.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { MatchingModule } from './matching/matching.module';
 import { BlocksModule } from './blocks/blocks.module';
+import { ChatModule } from './chat/chat.module';
 
 
 
@@ -53,6 +54,7 @@ import { BlocksModule } from './blocks/blocks.module';
     NotificationsModule,
     MatchingModule,
     BlocksModule,
+    ChatModule,
    
   
   ],

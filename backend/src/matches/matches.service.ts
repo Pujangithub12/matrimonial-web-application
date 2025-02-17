@@ -30,10 +30,11 @@ export class MatchesService {
   async getAllMatches() {
     return this.prisma.match.findMany();
   }
-
   async getMatchById(id: number) {
     const match = await this.prisma.match.findUnique({
-      where: { id },
+      where: {
+        id: Number(id),
+      },
     });
 
     if (!match) {

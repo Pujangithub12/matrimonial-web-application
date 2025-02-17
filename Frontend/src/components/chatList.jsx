@@ -7,7 +7,7 @@ const ChatList = () => {
     return (
         <div className="chat-list">
             {matches.map(match => {
-                const otherUser = match.userOne.id === user.id ? match.userTwo : match.userOne;
+                const otherUser = match.user1.id === user.id ? match.user2 : match.user1;
                 return (
                     <div key={match.id} className="chat-item">
                         <img src={otherUser.profilePicture} alt={otherUser.name} />

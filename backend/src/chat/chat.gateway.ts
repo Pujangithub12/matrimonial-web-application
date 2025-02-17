@@ -4,6 +4,8 @@ import {
   OnGatewayConnection,
   OnGatewayDisconnect,
   SubscribeMessage,
+  ConnectedSocket,
+  MessageBody,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { JwtService } from '@nestjs/jwt';
@@ -15,7 +17,7 @@ import { PrismaService } from '../prisma/prisma.service';
     credentials: true,
   },
 })
-export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
+export class ChatGateway {
   @WebSocketServer() server: Server;
   private onlineUsers = new Map<number, string>();
 
@@ -25,42 +27,32 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   ) {}
 
   async handleConnection(client: Socket) {
-    try {
-      const token = client.handshake.auth.token;
-      const payload = this.jwtService.verify(token);
-      const userId = payload.sub;
-
-      this.onlineUsers.set(userId, client.id);
-      this.server.emit('onlineUsers', Array.from(this.onlineUsers.keys()));
-    } catch (error) {
-      client.disconnect();
-    }
+    console.log(`client connected: `, client.id);
   }
 
   handleDisconnect(client: Socket) {
-    const userId = this.getUserIdFromSocket(client);
-    if (userId) {
-      this.onlineUsers.delete(userId);
-      this.server.emit('onlineUsers', Array.from(this.onlineUsers.keys()));
-    }
+    console.log(`client disconnected: `, client.id);
   }
 
   @SubscribeMessage('sendMessage')
   async handleMessage(
-    client: Socket,
-    payload: { receiverId: number; content: string },
+    @ConnectedSocket() client: Socket,
+    @MessageBody()
+    data: { receiverId: number; content: string; senderId: number },
   ) {
-    const senderId = this.getUserIdFromSocket(client);
+    console.log('here');
+    // const senderId = this.getUserIdFromSocket(client);
 
-    // Check match using your schema's relation names
     const match = await this.prismaService.match.findFirst({
       where: {
         OR: [
-          { user1Id: senderId, user2Id: payload.receiverId },
-          { user1Id: payload.receiverId, user2Id: senderId },
+          { user1Id: data.senderId, user2Id: data.receiverId },
+          { user1Id: data.receiverId, user2Id: data.senderId },
         ],
       },
     });
+
+    console.log(match);
 
     if (!match) {
       return { error: 'You can only message matched users' };
@@ -69,9 +61,9 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     // Save message
     const message = await this.prismaService.message.create({
       data: {
-        sender: { connect: { id: senderId } },
-        receiver: { connect: { id: payload.receiverId } },
-        messageContent: payload.content,
+        senderId: data.senderId,
+        receiverId: data.receiverId,
+        messageContent: data.content,
         sentAt: new Date(),
       },
       include: {
@@ -80,8 +72,14 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       },
     });
 
+    console.log(message);
+    const senderSocketId = this.onlineUsers.get(data.senderId);
+    if (senderSocketId) {
+      this.server.to(senderSocketId).emit('newMessage', message);
+    }
+
     // Send to receiver if online
-    const receiverSocketId = this.onlineUsers.get(payload.receiverId);
+    const receiverSocketId = this.onlineUsers.get(data.receiverId);
     if (receiverSocketId) {
       this.server.to(receiverSocketId).emit('newMessage', message);
     }

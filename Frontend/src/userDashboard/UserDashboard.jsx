@@ -30,8 +30,6 @@ const UserDashboard = () => {
   const navigate = useNavigate();
   const { onlineUsers, setSelectedMatch } = useChat();
 
-
-
   // Fetch user profile and matches
   useEffect(() => {
     const fetchProfile = async () => {
@@ -73,7 +71,8 @@ const UserDashboard = () => {
           `http://localhost:3000/matching/${userData.id}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
-        console.log(response.data)
+
+        console.log(response.data);
         setMatches(response.data);
       } catch (error) {
         console.error("Error fetching matches:", error);
@@ -82,12 +81,64 @@ const UserDashboard = () => {
       }
     };
 
+
+
     fetchMatches();
   }, [userData?.id]);
+
+  const fetchLikes = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const response = await axios.get(`http://localhost:3000/likes`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setLikes(response.data); // Update the state with the fetched likes
+      if (response.data.length > 0) {
+        setCurrentMatch(response.data[currentMatchIndex]); // Set the first match
+      }
+    } catch (error) {
+      console.error("Error fetching likes:", error);
+    }
+  };
 
   // Handle swipe (next match)
   const handleSwipe = () => {
     setCurrentMatchIndex((prev) => prev + 1);
+  };
+  //handle like
+  const handleLike = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const likedId = matches[currentMatchIndex]?.id; // ID of the user being liked
+      const userId = userData?.id; // ID of the logged-in user
+
+      if (!likedId || !userId) {
+        console.error("Invalid user ID or liked ID");
+        return;
+      }
+
+      // Send a POST request to the backend to like the user
+      const likeResponse = await axios.post(
+        `http://localhost:3000/likes`,
+        { userId, likedId },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
+      console.log("Like successful:", likeResponse.data);
+
+      // Fetch the notification sent to the liked user
+      const notificationResponse = await axios.get(
+        `http://localhost:3000/notifications/${likedId}`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
+      console.log("Notification sent:", notificationResponse.data);
+
+      // Move to the next match after liking
+      handleSwipe();
+    } catch (error) {
+      console.error("Error liking user or fetching notification:", error);
+    }
   };
 
   // Calculate age from DOB
@@ -104,6 +155,7 @@ const UserDashboard = () => {
   };
 
   // Toggle popup components
+
   const handleClick = (component) => {
     setActiveComponent((prev) => (prev === component ? null : component));
   };
@@ -114,8 +166,12 @@ const UserDashboard = () => {
   return (
     <div className="flex flex-col h-screen font-outfit" id="dashboard">
       <nav className="z-10 bg-white w-full flex items-center justify-center h-[12%]">
-        <img src={mainLogo} className="w-20 pl-3 cursor-pointer" alt="logo"
-          onClick={() => (window.location.href = "/dashboard")} />
+        <img
+          src={mainLogo}
+          className="w-20 pl-3 cursor-pointer"
+          alt="logo"
+          onClick={() => (window.location.href = "/dashboard")}
+        />
 
         <div className="flex items-center justify-end pr-8 gap-x-12 w-[85%]">
           <div className="relative">
@@ -130,7 +186,8 @@ const UserDashboard = () => {
                 matches={matches}
                 onSelectMatch={setSelectedMatch}
               // onlineUsers={onlineUsers}
-              />)}
+              />
+            )}
           </div>
 
           <div className="relative">
@@ -178,7 +235,8 @@ const UserDashboard = () => {
         {/* Dashboard with Picture */}
         <div className="relative bg-white w-[50em] rounded-3xl h-full">
           <IoMdOptions className="absolute left-[5%] top-5 text-4xl text-[#F24822]" />
-          <ReportPopup />
+          <ReportPopup currentUserId={currentMatch?.id}
+            onReportSubmit={handleSwipe} />
 
           <div className="flex flex-col gap-y-4">
             {/* Profile Photo and Buttons */}
@@ -187,9 +245,9 @@ const UserDashboard = () => {
                 <div className="text-center">Loading matches...</div>
               ) : currentMatch ? (
                 <>
-                  <div className="flex items-center justify-center w-24 h-24 rounded-full shadow-xl">
+                  <div className="flex items-center justify-center w-24 h-24 rounded-full shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-lg group">
                     <HiMiniXMark
-                      className="text-gray-500 cursor-pointer text-7xl"
+                      className="text-gray-500 cursor-pointer text-7xl transition-all duration-300 hover:text-red-500 hover:scale-110"
                       onClick={handleSwipe}
                     />
                   </div>
@@ -210,15 +268,17 @@ const UserDashboard = () => {
                       className="w-44"
                     />
                   </div> */}
-                  <div className="flex items-center justify-center w-24 h-24 rounded-full shadow-xl">
+                  <div className="flex items-center justify-center w-24 h-24 rounded-full shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-lg group">
                     <IoMdHeart
                       className="text-7xl text-[#F24822] cursor-pointer"
-                      onClick={handleSwipe}
+                      onClick={handleLike}
                     />
                   </div>
                 </>
               ) : (
-                <div className="text-center mt-28">No more matches to show.</div>
+                <div className="text-center mt-28">
+                  No more matches to show.
+                </div>
               )}
             </div>
 
@@ -242,7 +302,10 @@ const UserDashboard = () => {
             <div className="absolute flex justify-center text-gray-700 gap-x-6 bottom-10 left-36">
               <PersonalIdentity
                 icon=<FaLocationDot />
-                name={currentMatch?.DemographicDetails?.[0]?.district?.name || "No Data"}
+                name={
+                  currentMatch?.DemographicDetails?.[0]?.district?.name ||
+                  "No Data"
+                }
               />
               <PersonalIdentity
                 icon=<GoDotFill />
@@ -254,7 +317,8 @@ const UserDashboard = () => {
               <PersonalIdentity
                 icon=<GoDotFill />
                 name={
-                  currentMatch?.DemographicDetails?.[0]?.maritalStatus || "No Data"
+                  currentMatch?.DemographicDetails?.[0]?.maritalStatus ||
+                  "No Data"
                 }
               />
               <PersonalIdentity
@@ -264,7 +328,8 @@ const UserDashboard = () => {
               <PersonalIdentity
                 icon=<GoDotFill />
                 name={
-                  currentMatch?.DemographicDetails?.[0]?.dietPreference || "No Data"
+                  currentMatch?.DemographicDetails?.[0]?.dietPreference ||
+                  "No Data"
                 }
               />
             </div>
@@ -276,5 +341,3 @@ const UserDashboard = () => {
 };
 
 export default UserDashboard;
-
-

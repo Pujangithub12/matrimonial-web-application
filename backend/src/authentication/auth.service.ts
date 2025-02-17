@@ -90,8 +90,9 @@ export class AuthService {
     const payload = { id: user.id, email: user.email };
     const token = await this.jwtService.signAsync(user);
     return {
-      token,
-      user,
+     userId:user.id,
+     token,
+     user
     };
   }
   private async comparePasswords(

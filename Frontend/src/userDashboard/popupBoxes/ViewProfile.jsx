@@ -20,9 +20,9 @@ import axios from 'axios'
 import { GoDotFill } from 'react-icons/go'
 
 const ViewProfile = () => {
-    const [activeComponent, setActiveComponent] = useState(null); // Tracks the active component
+  const [activeComponent, setActiveComponent] = useState(null); // Tracks the active component
 
-    const [isBoxVisible, setIsBoxVisible] = useState(false);
+  const [isBoxVisible, setIsBoxVisible] = useState(false);
 
     const [userData, setUserData]= useState()
     const [loading, setLoading] = useState(true);
@@ -42,9 +42,9 @@ const ViewProfile = () => {
       return age;
     };
 
-    const toggleBox = () => {
-      setIsBoxVisible(!isBoxVisible);
-    };
+  const toggleBox = () => {
+    setIsBoxVisible(!isBoxVisible);
+  };
 
     const handleClick = (component) => {
       setActiveComponent((prev) => (prev === component ? null : component)); // Toggle the same component or activate a new one
@@ -90,9 +90,8 @@ const ViewProfile = () => {
           {/* BiMessageRoundedDetail */}
           <div className="relative">
             <BiMessageRoundedDetail
-              className={`text-2xl ${
-                activeComponent === "message" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "message" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("message")}
             />
             {activeComponent === "message" && <PopupChatbox />}
@@ -101,9 +100,8 @@ const ViewProfile = () => {
           {/* FaUserGroup */}
           <div className="relative">
             <FaUserGroup
-              className={`text-2xl ${
-                activeComponent === "group" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "group" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("group")}
             />
             {activeComponent === "group" && <PopupMatchbox />}
@@ -112,9 +110,8 @@ const ViewProfile = () => {
           {/* RiHeartsFill */}
           <div className="relative">
             <RiHeartsFill
-              className={`text-2xl ${
-                activeComponent === "hearts" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "hearts" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("hearts")}
             />
             {activeComponent === "hearts" && <PopupLikes />}
@@ -123,9 +120,8 @@ const ViewProfile = () => {
           {/* FaBell */}
           <div className="relative">
             <FaBell
-              className={`text-2xl ${
-                activeComponent === "bell" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "bell" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("bell")}
             />
             {activeComponent === "bell" && <Notification />}

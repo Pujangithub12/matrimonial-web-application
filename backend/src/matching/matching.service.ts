@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Religion } from '@prisma/client';
+import { single } from 'rxjs';
+import { DemographicDetail } from 'src/demographic-details/entities/demographic-detail.entity';
 import { PrismaService } from 'src/prisma/prisma.service';
 
 @Injectable()
@@ -26,6 +28,7 @@ export class MatchingService {
     const PartnerPreference = currentUser.PartnerPreference[0];
 
     const genderFilter = this.getGenderFilter(currentUser.gender);
+    const maritalStatusFilter = PartnerPreference?.maritalStatus;
     const religionFilter =
       PartnerPreference?.religion !== 'NoPreference'
         ? PartnerPreference?.religion
@@ -35,6 +38,11 @@ export class MatchingService {
       where: {
         id: { not: userId },
         gender: genderFilter,
+        DemographicDetails: {
+          some: {
+            maritalStatus: maritalStatusFilter,
+          },
+        },
         FamilyDetails: {
           some: {
             religion: religionFilter,
@@ -83,14 +91,10 @@ export class MatchingService {
       candidate,
     );
 
-    // const prefScoreC= this.calculatePreferenceScore(currentUser.PartnerPreference.religion, candidate.PartnerPreference.religion);  //pref and pre
-
     const prefScoreBA = this.calculatePreferenceScore(
       candidate.PartnerPreference[0],
       currentUser,
     );
-
-    // const prefScoreD=this.calculatePreferenceScore(candidate.PartnerPreference.religion, currentUser.PartnerPreference.religion);//pref and pref
 
     const interestSimilarity = this.calculateInterestSimilarity(
       currentUser.Interest,
@@ -101,10 +105,6 @@ export class MatchingService {
   }
   private calculatePreferenceScore(preferences: any, profile: any) {
     const attributes = [
-      {
-        pref: preferences.maritalStatus,
-        profile: profile.DemographicDetails.maritalStatus,
-      },
       {
         pref: preferences.dietPreferences,
         profile: profile.DemographicDetails.dietPreferences,
@@ -131,7 +131,6 @@ export class MatchingService {
         pref: preferences.educationlevel,
         profile: profile.DemographicDetails.educationlevel,
       },
-      // {pref: preferences.religion, profile: preferences.religion},
 
       { ageMatch: this.checkAgeMatch(preferences.ageRange, profile.dob) }, //age
     ];
@@ -140,13 +139,6 @@ export class MatchingService {
       attr.ageMatch ? attr.ageMatch : attr.pref === attr.profile,
     ).length;
     return Math.sqrt(matches) / Math.sqrt(10); //cosine
-
-    /* 
-        ethnicity family
-        familyclass family
-        residantalstatus demo
-        employmentstatus demo
-        educationlevel demo */
   }
   //for age calculation
 
@@ -196,7 +188,5 @@ export class MatchingService {
       magnitudeA && magnitudeB ? dotProduct / (magnitudeA * magnitudeB) : 0;
 
     return matchFeed;
-
-    // return magnitudeA && magnitudeB? dotProduct/(magnitudeA* magnitudeB):0
   }
 }

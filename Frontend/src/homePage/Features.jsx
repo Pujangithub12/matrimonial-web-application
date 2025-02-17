@@ -17,17 +17,17 @@ const Features = () => {
         platform that empowers you in your journey toward marriage.
       </p>
       <div className="flex justify-evenly mt-[5%]">
-        <div className="w-[18%] shadow-xl shadow-gray-300 rounded-3xl h-96">
-          <img className="w-[30%] mx-auto mt-16" src={simple} alt="" />
+        <div className="w-[22%] shadow-xl shadow-gray-300 rounded-3xl h-96">
+          <img className="w-[30%] mx-auto mt-16 mb-4" src={simple} alt="" />
           <h3 className="text-[#FF6347] font-semibold text-2xl text-center">
             Simple User Interface
           </h3>
           <p className="p-5 text-center text-[#333333]">
-           Designed to be user-friendly and easy to navigate and browse profiles, connect, and interact effortlessly
-           for a smooth experience.
+            Designed to be user-friendly and easy to navigate and browse profiles, connect, and interact effortlessly
+            for a smooth experience.
           </p>
         </div>
-        <div className="w-[18%] shadow-xl shadow-gray-300 rounded-3xl h-96">
+        <div className="w-[22%] shadow-xl shadow-gray-300 rounded-3xl h-96">
           <img className="w-[45%] mx-auto mt-8" src={component} alt="" />
           <h3 className="text-[#FF6347] font-semibold text-2xl text-center">
             Personalized Matches
@@ -38,7 +38,7 @@ const Features = () => {
             partner.
           </p>
         </div>
-        <div className="w-[18%] shadow-xl shadow-gray-300 rounded-3xl h-96">
+        <div className="w-[22%] shadow-xl shadow-gray-300 rounded-3xl h-96">
           <img className="w-[45%] mx-auto mt-8" src={chat} alt="" />
           <h3 className="text-[#FF6347] font-semibold text-2xl text-center">
             Real Time Chatting
