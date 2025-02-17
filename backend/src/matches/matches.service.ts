@@ -35,6 +35,18 @@ export class MatchesService {
       where: {
         id: Number(id),
       },
+      include: {
+        user1: {
+          include: {
+            UploadPhoto: true,
+          },
+        }, // Include full user1 object
+        user2: {
+          include: {
+            UploadPhoto: true,
+          },
+        },
+      },
     });
 
     if (!match) {
