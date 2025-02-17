@@ -20,7 +20,7 @@ export class NotificationsService {
     });
 
     // Emit notification via WebSockets
-    this.notificationsGateway.sendNotification(userId, message);
+    // this.notificationsGateway.sendNotification(userId, message);
 
     return notification;
   }
@@ -28,11 +28,10 @@ export class NotificationsService {
   // Get past notifications for a user
   async getUserNotifications(userId: number) {
     return this.prisma.notification.findMany({
-      where: { userId: Number(userId) }, 
+      where: { userId: Number(userId) },
       orderBy: { createdAt: 'desc' },
     });
   }
-  
 
   // Mark a notification as read
   async markAsRead(notificationId: number) {

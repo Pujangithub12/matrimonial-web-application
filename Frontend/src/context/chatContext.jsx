@@ -13,18 +13,7 @@ export const ChatProvider = ({ children }) => {
     const { user, token } = useAuth();
     const [selectcetdMatch, setSelectedMatch] = useState(null);
 
-    const contextValue = {
-        socket,
-        messages,
-        onlineUsers,
-        matches,
-        selectcetdMatch,
-        setSelectedMatch,
-        currentUserId: user?.id,
-        sendMessage: (receiverId, content) => {
-            socket?.emit('sendMessage', { receiverId, content })
-        }
-    }
+
 
     useEffect(() => {
         if (!user || !token) return;
@@ -50,6 +39,8 @@ export const ChatProvider = ({ children }) => {
         };
         fetchMatches();
 
+
+
         // Socket listeners
         newSocket.on('newMessage', (message) => {
             setMessages(prev => [...prev, message]);
@@ -63,11 +54,20 @@ export const ChatProvider = ({ children }) => {
     }, [user, token]);
 
     const sendMessage = (receiverId, content) => {
+        const tempId = Date.now();
+        setMessages(prev => [...prev, {
+            id: tempId,
+            senderId: user.id,
+            receiverId,
+            messageContent: content,
+            sentAt: new Date(),
+            temp: true
+        }]);
         socket?.emit('sendMessage', { receiverId, content });
     };
 
     return (
-        <ChatContext.Provider value={{ socket, messages, sendMessage, onlineUsers, matches }}>
+        <ChatContext.Provider value={{ socket, messages, sendMessage, onlineUsers, matches, selectcetdMatch, setSelectedMatch, currentUserId: user?.id }}>
             {children}
         </ChatContext.Provider>
     );

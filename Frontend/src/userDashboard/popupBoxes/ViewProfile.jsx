@@ -6,7 +6,6 @@ import InterestComponent from '../InterestComponent'
 import PersonalIdentity from '../PersonalIdentity'
 import { FaBell, FaSmoking, FaUser, FaUserGraduate } from 'react-icons/fa'
 import { PiBowlFoodFill } from 'react-icons/pi'
-import json from '../../data.json'
 import photo from "../../assets/Rectangle 100.png";
 import { BiMessageRoundedDetail } from 'react-icons/bi'
 import PopupChatbox from './PopupChatbox'
@@ -21,20 +20,19 @@ import MySection from '../MySection'
 import { MdKeyboardArrowLeft } from "react-icons/md";
 
 const ViewProfile = () => {
-    const [activeComponent, setActiveComponent] = useState(null); // Tracks the active component
+  const [activeComponent, setActiveComponent] = useState(null); // Tracks the active component
 
-    const [isBoxVisible, setIsBoxVisible] = useState(false);
+  const [isBoxVisible, setIsBoxVisible] = useState(false);
 
-    const user = json.find((user) => user.id === 1);
 
-    const toggleBox = () => {
-      setIsBoxVisible(!isBoxVisible);
-    };
+  const toggleBox = () => {
+    setIsBoxVisible(!isBoxVisible);
+  };
 
-    const handleClick = (component) => {
-      setActiveComponent((prev) => (prev === component ? null : component)); // Toggle the same component or activate a new one
-    };
-    
+  const handleClick = (component) => {
+    setActiveComponent((prev) => (prev === component ? null : component)); // Toggle the same component or activate a new one
+  };
+
   return (
     <div className="flex flex-col h-screen font-outfit" id="dashboard">
       <nav className="z-10 bg-white w-full flex items-center justify-center h-[12%]">
@@ -44,9 +42,8 @@ const ViewProfile = () => {
           {/* BiMessageRoundedDetail */}
           <div className="relative">
             <BiMessageRoundedDetail
-              className={`text-2xl ${
-                activeComponent === "message" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "message" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("message")}
             />
             {activeComponent === "message" && <PopupChatbox />}
@@ -55,9 +52,8 @@ const ViewProfile = () => {
           {/* FaUserGroup */}
           <div className="relative">
             <FaUserGroup
-              className={`text-2xl ${
-                activeComponent === "group" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "group" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("group")}
             />
             {activeComponent === "group" && <PopupMatchbox />}
@@ -66,9 +62,8 @@ const ViewProfile = () => {
           {/* RiHeartsFill */}
           <div className="relative">
             <RiHeartsFill
-              className={`text-2xl ${
-                activeComponent === "hearts" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "hearts" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("hearts")}
             />
             {activeComponent === "hearts" && <PopupLikes />}
@@ -77,9 +72,8 @@ const ViewProfile = () => {
           {/* FaBell */}
           <div className="relative">
             <FaBell
-              className={`text-2xl ${
-                activeComponent === "bell" ? "text-black" : "text-[#F24822]"
-              }`}
+              className={`text-2xl ${activeComponent === "bell" ? "text-black" : "text-[#F24822]"
+                }`}
               onClick={() => handleClick("bell")}
             />
             {activeComponent === "bell" && <Notification />}

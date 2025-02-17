@@ -3,8 +3,8 @@ import { useChat } from "../../context/chatContext";
 import ChatWindow from "../../components/chatWindow";
 
 const PopupChatbox = () => {
-  const { currentUserId, matches, onlineUsers, messages } = useChat();
-  const [selectedMatch, setSelectedMatch] = useState(null);
+  const { currentUserId, matches, onlineUsers, messages, selectedMatch, setSelectedMatch } = useChat();
+
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredMatches = matches.filter(match => {

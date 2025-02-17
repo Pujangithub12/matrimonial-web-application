@@ -27,10 +27,11 @@ import BlockedUser from "./components/adminDashboard/pages/BlockedUser";
 // import PrivacyPolicy from "./policy/PrivacyPolicy.jsx";
 import TermsandConditions from "./policy/TermsandConditions";
 import EditDashboard from "./editProfile/EditDashboard";
+import ViewProfile from "../src/userDashboard/popupBoxes/ViewProfile"
 
 const ProtectedRoutes = () => {
-  const token  = localStorage.getItem("token")
-  console.log( token );
+  const token = localStorage.getItem("token")
+  console.log(token);
   return token ? <Outlet /> : <Navigate to="/login" />;
 };
 
@@ -49,9 +50,10 @@ function App() {
       <Route path="/register/step3" element={<Step3 />} />
       <Route path="/register/step4" element={<Step4 />} />
       <Route path="/register/step5" element={<Step5 />} />
+      <Route path="/profile/view" element={<ViewProfile></ViewProfile>}></Route>
       {/* <Route path="/privacypolicy" element={<PrivacyPolicy />} /> */}
       <Route path="/termsandconditions" element={<TermsandConditions />} />
-      <Route path="/profile/edit" element={<EditDashboard/>}/>
+      <Route path="/profile/edit" element={<EditDashboard />} />
       <Route path="/" element={<ProtectedRoutes />}>
         <Route path="/dashboard" element={<UserDashboard />} />
       </Route>

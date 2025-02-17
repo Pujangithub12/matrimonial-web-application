@@ -29,6 +29,8 @@ const UserDashboard = () => {
   const [loadingMatches, setLoadingMatches] = useState(false); // Loading state for matches
   const navigate = useNavigate();
   const { onlineUsers, setSelectedMatch } = useChat();
+  const [likes, setLikes] = useState([])
+  const [currentLikeIndex, setCurrentLikeIndex] = useState(0);
 
 
 
@@ -82,12 +84,47 @@ const UserDashboard = () => {
       }
     };
 
+
+
     fetchMatches();
   }, [userData?.id]);
+
+  const fetchLikes = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const response = await axios.get(`http://localhost:3000/likes`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setLikes(response.data); // Update the state with the fetched likes
+      if (response.data.length > 0) {
+        setCurrentMatch(response.data[currentMatchIndex]); // Set the first match
+      }
+    } catch (error) {
+      console.error("Error fetching likes:", error);
+    }
+  };
 
   // Handle swipe (next match)
   const handleSwipe = () => {
     setCurrentMatchIndex((prev) => prev + 1);
+  };
+  const handleLike = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      await axios.post(
+        `http://localhost:3000/likes`,
+        {
+          userId: userData.id,
+          likedId: currentMatch.id
+        },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      await fetchLikes(); // Refresh like list
+
+      handleSwipe(); // Move to next profile
+    } catch (error) {
+      console.error("Error creating match:", error);
+    }
   };
 
   // Calculate age from DOB
@@ -104,6 +141,7 @@ const UserDashboard = () => {
   };
 
   // Toggle popup components
+
   const handleClick = (component) => {
     setActiveComponent((prev) => (prev === component ? null : component));
   };
@@ -187,9 +225,9 @@ const UserDashboard = () => {
                 <div className="text-center">Loading matches...</div>
               ) : currentMatch ? (
                 <>
-                  <div className="flex items-center justify-center w-24 h-24 rounded-full shadow-xl">
+                  <div className="flex items-center justify-center w-24 h-24 rounded-full shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-lg group">
                     <HiMiniXMark
-                      className="text-gray-500 cursor-pointer text-7xl"
+                      className="text-gray-500 cursor-pointer text-7xl transition-all duration-300 hover:text-red-500 hover:scale-110"
                       onClick={handleSwipe}
                     />
                   </div>
@@ -210,15 +248,16 @@ const UserDashboard = () => {
                       className="w-44"
                     />
                   </div> */}
-                  <div className="flex items-center justify-center w-24 h-24 rounded-full shadow-xl">
+                  <div className="flex items-center justify-center w-24 h-24 rounded-full shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-lg group">
                     <IoMdHeart
-                      className="text-7xl text-[#F24822] cursor-pointer"
-                      onClick={handleSwipe}
+                      className="text-7xl text-[#F24822] cursor-pointer transition-all duration-300 hover:scale-110 hover:text-[#F24822]/90 group-hover:rotate-12"
+                      onClick={handleLike}
                     />
                   </div>
                 </>
               ) : (
                 <div className="text-center mt-28">No more matches to show.</div>
+
               )}
             </div>
 
