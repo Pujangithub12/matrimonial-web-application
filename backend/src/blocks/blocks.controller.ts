@@ -1,19 +1,23 @@
 import { Controller, Post, Body, Get, Param, Delete } from '@nestjs/common';
 import { BlockService } from './blocks.service';
-import { CreateBlockDto } from './dto/create-block.dto';
 
-@Controller('block')
+@Controller('blocks')
 export class BlockController {
   constructor(private readonly blockService: BlockService) {}
 
   @Post()
-  async blockUser(@Body() dto: CreateBlockDto) {
-    return this.blockService.blockUser(dto);
+  async blockUser(@Body('blockedId') blockedId: number) {
+    return this.blockService.blockUser(Number(blockedId));
   }
 
   @Get(':userId')
   async getBlockedUsers(@Param('userId') userId: number) {
     return this.blockService.getBlockedUsers(Number(userId));
+  }
+
+  @Get()
+  async getAllBlockedUsers() {
+    return this.blockService.getAllBlockedUsers();
   }
 
   @Delete(':id')

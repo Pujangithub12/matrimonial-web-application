@@ -33,7 +33,7 @@ export class DemographicDetailsService {
         height: createDemographicDetailsDto.height,
         incomeRange: createDemographicDetailsDto.incomeRange,
         motherTongue: createDemographicDetailsDto.motherTongue,
-        user:{
+        user: {
           connect: { id: createDemographicDetailsDto.userId },
         },
         province: {
@@ -42,7 +42,6 @@ export class DemographicDetailsService {
         district: {
           connect: { id: createDemographicDetailsDto.districtId },
         },
-        
       },
     });
   }
@@ -85,6 +84,8 @@ export class DemographicDetailsService {
     }
 
     // Ensure user relationship integrity
+    const updateData: any = { ...updateDemographicDetailsDto };
+
     if (updateDemographicDetailsDto.userId) {
       const user = await this.prismaService.user.findUnique({
         where: { id: updateDemographicDetailsDto.userId },
@@ -95,26 +96,77 @@ export class DemographicDetailsService {
           `User with ID ${updateDemographicDetailsDto.userId} does not exist`,
         );
       }
+
+      updateData.user = { connect: { id: updateDemographicDetailsDto.userId } };
+      delete updateData.userId;
     }
 
-    // Update demographic details
+    if (updateDemographicDetailsDto.districtId) {
+      updateData.district = {
+        connect: { id: updateDemographicDetailsDto.districtId },
+      };
+      delete updateData.districtId;
+    }
+
+    if (updateDemographicDetailsDto.provinceId) {
+      updateData.province = {
+        connect: { id: updateDemographicDetailsDto.provinceId },
+      };
+      delete updateData.provinceId;
+    }
+
     return this.prismaService.demographicDetails.update({
       where: { id },
-      data: {
-        userId: updateDemographicDetailsDto.userId,
-        maritalStatus: updateDemographicDetailsDto.maritalStatus,
-        residentialStatus: updateDemographicDetailsDto.residentialStatus,
-        districtId: updateDemographicDetailsDto.districtId,
-        provinceId: updateDemographicDetailsDto.provinceId,
-        educationLevel: updateDemographicDetailsDto.educationLevel,
-        employmentStatus: updateDemographicDetailsDto.employmentStatus,
-        dietPreference: updateDemographicDetailsDto.dietPreference,
-        height: updateDemographicDetailsDto.height,
-        incomeRange: updateDemographicDetailsDto.incomeRange,
-        motherTongue: updateDemographicDetailsDto.motherTongue,
-      },
+      data: updateData,
     });
   }
+
+  // async update(
+  //   id: number,
+  //   updateDemographicDetailsDto: UpdateDemographicDetailsDto,
+  // ) {
+  //   const existingDetails =
+  //     await this.prismaService.demographicDetails.findUnique({
+  //       where: { id },
+  //     });
+
+  //   if (!existingDetails) {
+  //     throw new NotFoundException(
+  //       `DemographicDetails with ID ${id} does not exist`,
+  //     );
+  //   }
+
+  //   // Ensure user relationship integrity
+  //   if (updateDemographicDetailsDto.userId) {
+  //     const user = await this.prismaService.user.findUnique({
+  //       where: { id: updateDemographicDetailsDto.userId },
+  //     });
+
+  //     if (!user) {
+  //       throw new NotFoundException(
+  //         `User with ID ${updateDemographicDetailsDto.userId} does not exist`,
+  //       );
+  //     }
+  //   }
+
+  //   // Update demographic details
+  //   return this.prismaService.demographicDetails.update({
+  //     where: { id },
+  //     data: {
+  //       userId: updateDemographicDetailsDto.userId,
+  //       maritalStatus: updateDemographicDetailsDto.maritalStatus,
+  //       residentialStatus: updateDemographicDetailsDto.residentialStatus,
+  //       districtId: updateDemographicDetailsDto.districtId,
+  //       provinceId: updateDemographicDetailsDto.provinceId,
+  //       educationLevel: updateDemographicDetailsDto.educationLevel,
+  //       employmentStatus: updateDemographicDetailsDto.employmentStatus,
+  //       dietPreference: updateDemographicDetailsDto.dietPreference,
+  //       height: updateDemographicDetailsDto.height,
+  //       incomeRange: updateDemographicDetailsDto.incomeRange,
+  //       motherTongue: updateDemographicDetailsDto.motherTongue,
+  //     },
+  //   });
+  // }
 
   async remove(id: number) {
     const demographicDetails =

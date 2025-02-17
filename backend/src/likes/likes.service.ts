@@ -23,6 +23,10 @@ export class LikesService {
     return like;
   }
   async getAllLikes() {
-    return this.prisma.match.findMany();
+    return this.prisma.like.findMany({
+      include: {
+        user: true,
+      },
+    });
   }
 }

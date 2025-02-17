@@ -2,8 +2,8 @@ import { IsInt } from 'class-validator';
 
 export class CreateBlockDto {
   @IsInt()
-  blockerId: number;
+  blockedId: number;
 
   @IsInt()
-  blockedId: number;
+  blockerId:number;
 }

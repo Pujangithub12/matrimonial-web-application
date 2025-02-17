@@ -1,77 +1,73 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service'; // Import PrismaService
+import { Report } from '@prisma/client'; // Import the Prisma-generated Report type
+import { CreateReportDto } from './dto/create-report.dto'; // Import the DTO
 
 @Injectable()
 export class ReportsService {
-  constructor(private readonly prismaService: PrismaService) {}
+  constructor(private prisma: PrismaService) {}
 
-  // Create a new report
-  async create(userId: number, reportContent: string) {
-    if (!reportContent || reportContent.trim() === '') {
-      throw new BadRequestException('Report content cannot be empty.');
+  async createReport(createReportDto: CreateReportDto): Promise<Report> {
+    const { userId, reportedUserId, reportContent } = createReportDto;
+    const reporter = await this.prisma.user.findUnique({
+      where: { id: userId },
+    });
+    const reportedUser = await this.prisma.user.findUnique({
+      where: { id: reportedUserId },
+    });
+
+    if (!reporter) {
+      throw new NotFoundException(`Reporter with ID ${userId} not found.`);
     }
-
-    return this.prismaService.report.create({
+    if (!reportedUser) {
+      throw new NotFoundException(
+        `Reported user with ID ${reportedUserId} not found.`,
+      );
+    }
+    const report = await this.prisma.report.create({
       data: {
         userId,
+        reportedUserId,
         reportContent,
-        reportDate: new Date(),
+      },
+    });
+
+    return report;
+  }
+  async getAllReports(): Promise<Report[]> {
+    return this.prisma.report.findMany({
+      include: {
+        user: true,
+        reportedUser: true,
       },
     });
   }
-
-  // Retrieve all reports
-  async findAll() {
-    return this.prismaService.report.findMany({
-      include: {
-        user: true, // Include user details
-      },
-    });
-  }
-
-  // Retrieve a single report by ID
-  async findOne(id: number) {
-    return this.getReportById(id);
-    
-  }
-
-  // Update a report
-  async update(id: number, reportContent: string) {
-    if (!reportContent || reportContent.trim() === '') {
-      throw new BadRequestException('Report content cannot be empty.');
-    }
-
-    const report = await this.getReportById(id);
-
-    return this.prismaService.report.update({
-      where: { id },
-      data: { reportContent },
-    });
-  }
-
-  // Delete a report
-  async remove(id: number) {
-    await this.getReportById(id);
-    return this.prismaService.report.delete({ where: { id } });
-  }
-
-  // Private helper method to retrieve a report by ID with validation
-  private async getReportById(id: number) {
-    const report = await this.prismaService.report.findUnique({
+  async getReportById(id: number): Promise<Report> {
+    const report = await this.prisma.report.findUnique({
       where: { id },
       include: {
-        user: true, // Include user details
+        user: true,
+        reportedUser: true,
       },
     });
 
     if (!report) {
-      throw new NotFoundException(`Report with ID ${id} does not exist.`);
+      throw new NotFoundException(`Report with ID ${id} not found.`);
     }
 
     return report;
+  }
+  async deleteReport(id: number): Promise<Report> {
+    const report = await this.prisma.report.findUnique({
+      where: { id },
+    });
+
+    if (!report) {
+      throw new NotFoundException(`Report with ID ${id} not found.`);
+    }
+
+    return this.prisma.report.delete({
+      where: { id },
+    });
   }
 }
