@@ -1,7 +1,9 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
+  Param,
   Post,
   Req,
   Res,
@@ -52,6 +54,16 @@ export class AuthController {
   async getProfile(@Req() request: AuthRequest) {
     const userId = request.payload?.id;
     return this.authService.getProfile(userId);
+  }
+
+  @Get('/profile/:userId')
+  @UseGuards(AuthGuard)
+  async getUserProfile(@Param('userId') userId: string) {
+    const parsedUserId = parseInt(userId, 10); // Convert userId to a number
+    if (isNaN(parsedUserId)) {
+      throw new BadRequestException('Invalid user ID');
+    }
+    return this.authService.getProfile(parsedUserId);
   }
 
   @Get('google/login')

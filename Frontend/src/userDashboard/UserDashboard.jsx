@@ -275,7 +275,7 @@ const UserDashboard = () => {
 
         {/* Dashboard with Picture */}
         <div className="relative bg-white w-[50em] rounded-3xl h-full">
-          <IoMdOptions className="absolute left-[5%] top-5 text-4xl text-[#F24822]" />
+          <IoMdOptions onClick={()=>navigate('/profile/edit')} className="absolute left-[5%] top-5 text-4xl text-[#F24822]" />
           <ReportPopup currentUserId={currentMatch?.id}
             onReportSubmit={handleSwipe} />
 
