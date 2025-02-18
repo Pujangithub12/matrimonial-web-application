@@ -4,6 +4,7 @@ import mainLogo from "../assets/main-logo.png";
 import { BsExclamationTriangleFill } from "react-icons/bs";
 import EmptyPhotoComp from "./EmptyPhotoComp";
 import { useNavigate } from "react-router-dom";
+import load from '../assets/Group 56 (4).png'
 
 const Step5 = () => {
   const [imageBase64, setImageBase64] = useState();
@@ -73,11 +74,12 @@ const Step5 = () => {
         onSubmit={handleSubmit}
       >
         <img className="absolute w-16 top-5 left-16" src={mainLogo} alt="" />
+        <img className="absolute top-10 left-[42.8%]" src={load} alt="step1" />
         <p className="mb-2 text-lg font-light text-center text-gray-600 mt-14">
           The final step...
         </p>
         <h2 className="text-[#FF6347] font-semibold text-center text-2xl">
-          Step 5: Please upload at least 3 pictures
+          Step 5: Please upload your photo
         </h2>
         <p className="flex items-center justify-center text-sm text-gray-500 gap-x-1">
           <span>
@@ -87,14 +89,11 @@ const Step5 = () => {
         </p>
 
         <div className="flex flex-col items-center justify-center px-5 mt-5 gap-y-4">
-          <div className="flex gap-x-24">
+          
+          
+            
             <EmptyPhotoComp onImageUpload={handleImageUpload} />
-            <EmptyPhotoComp onImageUpload={handleImageUpload} />
-          </div>
-          <div className="flex gap-x-24">
-            <EmptyPhotoComp onImageUpload={handleImageUpload} />
-            <EmptyPhotoComp onImageUpload={handleImageUpload} />
-          </div>
+          
         </div>
 
         <div className="flex justify-around mt-10">

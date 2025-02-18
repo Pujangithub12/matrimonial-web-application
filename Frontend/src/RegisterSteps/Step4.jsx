@@ -3,6 +3,7 @@ import wedding from "../assets/weddingTwo.png";
 import mainLogo from "../assets/main-logo.png";
 import SelectOptionStep4 from "./SelectOptionStep4";
 import { useNavigate } from "react-router-dom";
+import load from '../assets/Group 56 (3).png'
 
 const Step4 = () => {
   const [selectedItems, setSelectedItems] = useState([]);
@@ -104,6 +105,7 @@ const Step4 = () => {
         onSubmit={handleSubmit}
       >
         <img className="absolute w-16 top-5 left-16" src={mainLogo} alt="" />
+        <img className="absolute top-10 left-[42.8%]" src={load} alt="step1" />
         <p className="mt-16 mb-2 text-lg font-light text-center text-gray-600">
           You are one step closer...
         </p>

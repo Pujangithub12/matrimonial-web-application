@@ -14,6 +14,7 @@ import {
   optionsMotherTongue,
   optionsResidential,
 } from "./options/option";
+import load from '../assets/Group 56.png'
 
 const Step1 = () => {
   const navigate = useNavigate();
@@ -152,6 +153,7 @@ const Step1 = () => {
           src={mainLogo}
           alt="Logo"
         />
+        <img className="absolute top-10 left-[42.8%]" src={load} alt="step1" />
         <p className="mt-16 mb-2 text-lg font-light text-center text-gray-600">
           Setting up your profile
         </p>

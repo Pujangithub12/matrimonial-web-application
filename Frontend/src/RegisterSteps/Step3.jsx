@@ -5,6 +5,7 @@ import Select from "react-select";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { optionsAgeP, optionsDietP, optionsEducationalP, optionsEmploymentP, optionsEthnicityP, optionsFamilyClassP, optionsFamilyValuesP, optionsMaritalP, optionsReligionP, optionsResidentialP } from "./options/option";
+import load from '../assets/Group 56 (2).png'
 
 const Step3 = () => {
   const navigate = useNavigate();
@@ -69,6 +70,7 @@ const Step3 = () => {
         onSubmit={handleSubmit}
       >
         <img className="absolute w-16 top-5 left-16" src={mainLogo} alt="" />
+        <img className="absolute top-10 left-[42.8%]" src={load} alt="step1" />
         <p className="mt-16 mb-2 text-lg font-light text-center text-gray-600">
           You’re now few steps closer..
         </p>

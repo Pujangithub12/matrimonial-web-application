@@ -24,7 +24,15 @@ export class MatchingService {
       },
     });
     if (!currentUser) throw new Error('User not found');
-
+    const likedProfiles= await this.prismaService.like.findMany({
+      where:{
+        userId: userId,
+      },
+      select:{
+        likedId: true,
+      }
+    });
+    const likedProfileIds = likedProfiles.map((like) => like.likedId);
     const PartnerPreference = currentUser.PartnerPreference[0];
 
     const genderFilter = this.getGenderFilter(currentUser.gender);
@@ -36,7 +44,7 @@ export class MatchingService {
 
     const candidates = await this.prismaService.user.findMany({
       where: {
-        id: { not: userId },
+        id: { not: userId, notIn: likedProfileIds },
         gender: genderFilter,
         DemographicDetails: {
           some: {

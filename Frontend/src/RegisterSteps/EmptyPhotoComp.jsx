@@ -26,7 +26,7 @@ const EmptyPhotoComp = ({ onImageUpload }) => {
   return (
     <div
       onClick={handleFileClick}
-      className="flex items-center justify-center w-24 bg-gray-300 rounded-lg h-28"
+      className="flex items-center justify-center w-52 bg-gray-300 border-[1px] border-gray-700 rounded-lg h-60"
     >
       {preview ? (
         <img
@@ -35,7 +35,7 @@ const EmptyPhotoComp = ({ onImageUpload }) => {
           className="w-full h-full object-cover"
         />
       ) : (
-        <FaPlus className="text-2xl font-extrabold text-white" />
+        <FaPlus className="text-6xl font-extrabold text-white" />
       )}
       <input
         type="file"

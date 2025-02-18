@@ -177,7 +177,7 @@ model User {
   matches          Match[]   @relation("user1")
   matchesBy        Match[]   @relation("user2")
 
-  likes Like[] @relation("likedBy")
+  likes Like[] @relation("likedUsers")
 
   reportsSubmitted Report[] @relation("SubmittedReports") // Reports submitted by this user
   reportsReceived  Report[] @relation("ReceivedReports")  // Reports received by this user
@@ -194,7 +194,7 @@ model User {
 
   Notification Notification[]
 
-  likedBy Like[] @relation("liked")
+  likedBy Like[] @relation("likedBy")
 
   blockedUsers Block[] @relation("Blocker")
 
@@ -276,7 +276,7 @@ model Like {
   userId  Int
   likedId Int
   user    User @relation("likedBy", fields: [userId], references: [id])
-  liked   User @relation("liked", fields: [likedId], references: [id])
+  liked   User @relation("likedUsers", fields: [likedId], references: [id])
 }
 
 model Report {

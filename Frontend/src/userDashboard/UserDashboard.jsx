@@ -12,7 +12,7 @@ import PersonalIdentity from "./PersonalIdentity";
 import { PiBowlFoodFill } from "react-icons/pi";
 import MySection from "./MySection";
 import PopupChatbox from "../userDashboard/popupBoxes/PopupChatbox";
-import PopupMatchbox from "./popupBoxes/popupMatchbox";
+import PopupMatchbox from "./popupBoxes/PopupMatchbox";
 import PopupLikes from "./popupBoxes/PopupLikes";
 import Notification from "./popupBoxes/Notification";
 import ReportPopup from "./popupBoxes/ReportPopup";
@@ -22,15 +22,15 @@ import { useNavigate } from "react-router";
 import { useChat } from "../context/chatContext";
 
 const UserDashboard = () => {
-  const [activeComponent, setActiveComponent] = useState(null); // Tracks the active component
-  const [userData, setUserData] = useState(null); // Logged-in user data
-  const [matches, setMatches] = useState([]); // Matches fetched from the API
-  const [currentMatchIndex, setCurrentMatchIndex] = useState(0); // Current match index
-  const [loadingMatches, setLoadingMatches] = useState(false); // Loading state for matches
+  const [activeComponent, setActiveComponent] = useState(null);
+  const [userData, setUserData] = useState(null); 
+  const [matches, setMatches] = useState([]); 
+  const [currentMatchIndex, setCurrentMatchIndex] = useState(0); 
+  const [loadingMatches, setLoadingMatches] = useState(false); 
   const navigate = useNavigate();
   const { onlineUsers, setSelectedMatch } = useChat();
 
-  // Fetch user profile and matches
+
   useEffect(() => {
     const fetchProfile = async () => {
       try {
@@ -196,7 +196,7 @@ const UserDashboard = () => {
                 }`}
               onClick={() => handleClick("group")}
             />
-            {activeComponent === "group" && <PopupMatchbox />}
+            {activeComponent === "group" && <PopupMatchbox userId={userData?.id} />}
           </div>
 
           <div className="relative">
