@@ -5,6 +5,6 @@ import { PrismaService } from 'src/prisma/prisma.service';
 
 @Module({
   controllers: [MessagesController],
-  providers: [MessagesService,PrismaService],
+  providers: [MessagesService, PrismaService],
 })
 export class MessagesModule {}
