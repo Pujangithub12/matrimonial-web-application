@@ -29,8 +29,62 @@ const UserDashboard = () => {
   const [loadingMatches, setLoadingMatches] = useState(false); 
   const navigate = useNavigate();
   const { onlineUsers, setSelectedMatch } = useChat();
+  const [popupMatches, setPopupMatches] = useState([]);
+  const [likes, setLikes] = useState([]);
 
+  const fetchLikes = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const userId = userData?.id;
+  
+      if (!userId) {
+        console.error("User ID is not available");
+        return;
+      }
+  
+      const response = await axios.get(`http://localhost:3000/likes/${userId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      console.log("Likes",likes)
+  
+      setLikes(response.data); // Update the state with the fetched likes
+    } catch (error) {
+      console.error("Error fetching likes:", error);
+    }
+  };
+  
+  const handleHeartsClick = () => {
+    fetchLikes(); // Fetch likes data
+    handleClick("hearts"); // Toggle the PopupLikes component
+  };
 
+  const fetchPopupMatches = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const userId = userData?.id;
+
+      if (!userId) {
+        console.error("User ID is not available");
+        return;
+      }
+
+      const response = await axios.get(`http://localhost:3000/matches/${userId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      console.log("Popup matches:", response.data);
+      setPopupMatches(response.data);
+    } catch (error) {
+      console.error("Error fetching popup matches:", error);
+    }
+  };
+
+  const handleGroupClick = () => {
+    fetchPopupMatches();
+    handleClick("group");
+  };
+
+  // Fetch user profile and matches
   useEffect(() => {
     const fetchProfile = async () => {
       try {
@@ -86,21 +140,7 @@ const UserDashboard = () => {
     fetchMatches();
   }, [userData?.id]);
 
-  const fetchLikes = async () => {
-    try {
-      const token = localStorage.getItem("token");
-      const response = await axios.get(`http://localhost:3000/likes`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      setLikes(response.data); // Update the state with the fetched likes
-      if (response.data.length > 0) {
-        setCurrentMatch(response.data[currentMatchIndex]); // Set the first match
-      }
-    } catch (error) {
-      console.error("Error fetching likes:", error);
-    }
-  };
-
+  
   // Handle swipe (next match)
   const handleSwipe = () => {
     setCurrentMatchIndex((prev) => prev + 1);
@@ -194,18 +234,19 @@ const UserDashboard = () => {
             <FaUserGroup
               className={`text-2xl ${activeComponent === "group" ? "text-black" : "text-[#F24822]"
                 }`}
-              onClick={() => handleClick("group")}
+              onClick={handleGroupClick}
+
             />
-            {activeComponent === "group" && <PopupMatchbox userId={userData?.id} />}
+            {activeComponent === "group" && <PopupMatchbox matches={popupMatches} />}
           </div>
 
           <div className="relative">
             <RiHeartsFill
               className={`text-2xl ${activeComponent === "hearts" ? "text-black" : "text-[#F24822]"
                 }`}
-              onClick={() => handleClick("hearts")}
+                onClick={handleHeartsClick}
             />
-            {activeComponent === "hearts" && <PopupLikes />}
+            {activeComponent === "hearts" && <PopupLikes likes={likes} />}
           </div>
 
           <div className="relative">
@@ -245,9 +286,9 @@ const UserDashboard = () => {
                 <div className="text-center">Loading matches...</div>
               ) : currentMatch ? (
                 <>
-                  <div className="flex items-center justify-center w-24 h-24 rounded-full shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-lg group">
+                  <div className="flex items-center justify-center w-24 h-24 transition-all duration-300 rounded-full shadow-xl hover:scale-105 hover:shadow-lg group">
                     <HiMiniXMark
-                      className="text-gray-500 cursor-pointer text-7xl transition-all duration-300 hover:text-red-500 hover:scale-110"
+                      className="text-gray-500 transition-all duration-300 cursor-pointer text-7xl hover:text-red-500 hover:scale-110"
                       onClick={handleSwipe}
                     />
                   </div>
@@ -268,7 +309,7 @@ const UserDashboard = () => {
                       className="w-44"
                     />
                   </div> */}
-                  <div className="flex items-center justify-center w-24 h-24 rounded-full shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-lg group">
+                  <div className="flex items-center justify-center w-24 h-24 transition-all duration-300 rounded-full shadow-xl hover:scale-105 hover:shadow-lg group">
                     <IoMdHeart
                       className="text-7xl text-[#F24822] cursor-pointer"
                       onClick={handleLike}

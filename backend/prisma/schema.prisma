@@ -180,7 +180,7 @@ model User {
   likes Like[] @relation("likedUsers")
 
   reportsSubmitted Report[] @relation("SubmittedReports") // Reports submitted by this user
-  reportsReceived  Report[] @relation("ReceivedReports")  // Reports received by this user
+  reportsReceived  Report[] @relation("ReceivedReports") // Reports received by this user
 
   FamilyDetails FamilyDetails[]
 
@@ -280,13 +280,13 @@ model Like {
 }
 
 model Report {
-  id              Int      @id @default(autoincrement())
-  userId          Int      // ID of the user who is submitting the report
-  user            User     @relation("SubmittedReports", fields: [userId], references: [id])
-  reportedUserId  Int      // ID of the user being reported
-  reportedUser    User     @relation("ReceivedReports", fields: [reportedUserId], references: [id])
-  reportContent   String
-  reportDate      DateTime @default(now())
+  id             Int      @id @default(autoincrement())
+  userId         Int // ID of the user who is submitting the report
+  user           User     @relation("SubmittedReports", fields: [userId], references: [id])
+  reportedUserId Int // ID of the user being reported
+  reportedUser   User     @relation("ReceivedReports", fields: [reportedUserId], references: [id])
+  reportContent  String
+  reportDate     DateTime @default(now())
 }
 
 model UploadPhoto {

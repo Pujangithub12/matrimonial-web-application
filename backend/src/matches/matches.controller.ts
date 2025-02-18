@@ -4,11 +4,13 @@ import {
   Get,
   Param,
   Post,
+  UseGuards,
   UsePipes,
   ValidationPipe,
 } from '@nestjs/common';
 import { MatchesService } from './matches.service';
 import { MatchDto } from './dto/create-match.dto';
+import { AuthGuard } from 'src/authentication/auth.guard';
 
 @Controller('matches')
 export class MatchesController {
@@ -25,8 +27,13 @@ export class MatchesController {
     return this.matchesService.getAllMatches();
   }
 
-  @Get(':id')
-  async getMatchById(@Param('id') id: number) {
-    return this.matchesService.getMatchById(id);
+  // @Get(':id')
+  // async getMatchById(@Param('id') id: number) {
+  //   return this.matchesService.getMatchById(id);
+  // }
+  @Get(':userId')
+  @UseGuards(AuthGuard)
+  async getMatch(@Param('userId') userId: number) {
+    return this.matchesService.getMatchForUser(userId);
   }
 }

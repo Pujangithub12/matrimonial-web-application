@@ -30,30 +30,26 @@ export class MatchesService {
   async getAllMatches() {
     return this.prisma.match.findMany();
   }
-  async getMatchById(id: number) {
-    const match = await this.prisma.match.findUnique({
+  async getMatchForUser(userId: number) {
+    const matches = await this.prisma.match.findMany({
       where: {
-        id: Number(id),
+        OR: [{ user1Id: Number(userId) }, { user2Id: Number(userId) }],
       },
       include: {
         user1: {
-          include: {
+          include:{
             UploadPhoto: true,
-          },
-        }, // Include full user1 object
-        user2: {
-          include: {
-            UploadPhoto: true,
-          },
+          }
         },
+        user2: true,
       },
     });
 
-    if (!match) {
-      throw new NotFoundException(`Match with ID ${id} not found`);
+    if (matches.length === 0) {
+      throw new NotFoundException(`Matches for user ID ${userId} not found`);
     }
 
-    return match;
+    return matches;
   }
 }
 // import { Injectable, NotFoundException } from '@nestjs/common';

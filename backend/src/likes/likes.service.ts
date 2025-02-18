@@ -32,10 +32,10 @@ export class LikesService {
   }
 
   // New method to get likes by userId
-  async getLikesByUserId(userId: number) {
+  async getLikesByUserId(likedId: number) {
     return this.prisma.like.findMany({
       where: {
-        userId: userId,
+        likedId: likedId,
       },
       include: {
         user: true,
@@ -43,7 +43,6 @@ export class LikesService {
     });
   }
 }
-
 // import { Injectable } from '@nestjs/common';
 // import { PrismaService } from '../prisma/prisma.service';
 // import { NotificationsService } from '../notifications/notifications.service';
@@ -70,16 +69,6 @@ export class LikesService {
 //   }
 //   async getAllLikes() {
 //     return this.prisma.like.findMany({
-//       include: {
-//         user: true,
-//       },
-//     });
-//   }
-//   async getLikesByUserId(userId: number) {
-//     return this.prisma.like.findMany({
-//       where: {
-//         userId: userId,
-//       },
 //       include: {
 //         user: true,
 //       },

@@ -13,6 +13,11 @@ export const ChatProvider = ({ children }) => {
   const { user, token } = useAuth();
   const [selectcetdMatch, setSelectedMatch] = useState(null);
 
+  const sendMessage = (receiverId, content) => {
+    // Only send receiverId and messageContent
+    socket?.emit("sendMessage", { receiverId, messageContent: content });
+  };
+
   const contextValue = {
     socket,
     messages,
@@ -21,9 +26,10 @@ export const ChatProvider = ({ children }) => {
     selectcetdMatch,
     setSelectedMatch,
     currentUserId: user?.id,
-    sendMessage: (receiverId, content) => {
-      socket?.emit("sendMessage", { receiverId, content });
-    },
+    sendMessage,
+    // (receiverId, content) => {
+    //   socket?.emit("sendMessage", { receiverId, content, senderId: user?.id });
+    // },
   };
 
   useEffect(() => {
@@ -65,13 +71,11 @@ export const ChatProvider = ({ children }) => {
     return () => newSocket.disconnect();
   }, [user, token]);
 
-  const sendMessage = (receiverId, content) => {
-    socket?.emit("sendMessage", { receiverId, content });
-  };
+
 
   return (
     <ChatContext.Provider
-      value={{ socket, messages, sendMessage, onlineUsers, matches }}
+      value={{ contextValue }}
     >
       {children}
     </ChatContext.Provider>

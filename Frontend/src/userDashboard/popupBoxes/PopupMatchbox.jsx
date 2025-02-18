@@ -1,34 +1,18 @@
 import React, { useEffect, useState } from 'react'
 import MatchComp from './popupComponent/MatchComp';
 
-const PopupMatchbox = ({ userId }) => {
-  const [matches, setMatches] = useState([]);
-
-  useEffect(() => {
-    // Fetch matches data when the component mounts
-    const fetchMatches = async () => {
-      try {
-        const response = await fetch(`http://localhost:3000/matches/${userId}`);
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-        // const data = await response.json();
-        console.log(response.data);
-        setMatches(response.data);
-      } catch (error) {
-        console.error("Error fetching matches:", error);
-      }
-    };
-
-    fetchMatches();
-  }, [userId]); 
-
+const PopupMatchbox = ({ matches }) => {
+  console.log("Small one", matches)
   return (
-    <div className="absolute -left-32 mt-2 p-4 h-[520px] w-80 bg-white border border-gray-300 rounded">
+    <div className="absolute -left-44 mt-2 p-4 h-[520px] w-[25em] bg-white border border-gray-300 rounded overflow-y-auto">
       <h1 className="text-[#F24822] font-bold text-xl ml-1">Matches</h1>
-
-      <ul className="flex flex-col font-semibold text-lg mt-5 w-full">
-        {matches.map((match, index) => (
+      <input
+        type="search"
+        placeholder="Search matches"
+        className="w-full px-4 mt-2 border-2 border-gray-500 rounded-full h-9"
+      />
+      <ul className="flex flex-col w-full pl-4 mt-5 text-lg font-semibold gap-y-4">
+      {matches.map((match, index) => (
           <li key={index}>
             <MatchComp match={match} />
           </li>
