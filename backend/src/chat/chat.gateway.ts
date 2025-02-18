@@ -38,12 +38,15 @@ export class ChatGateway {
   async handleMessage(
     @ConnectedSocket() client: Socket,
     @MessageBody()
-    data: { receiverId: number; content: string; senderId: number },
+    data: { receiverId: number; messageContent: string; senderId: number },
   ) {
     console.log('here');
-    // const senderId = this.getUserIdFromSocket(client);
+    const senderId = this.getUserIdFromSocket(client);
+    if (!senderId) {
+      return { error: 'Unauthorized' };
+    }
 
-    const match = await this.prismaService.match.findFirst({
+    const match = await this.prismaService.match.findMany({
       where: {
         OR: [
           { user1Id: data.senderId, user2Id: data.receiverId },
@@ -54,16 +57,18 @@ export class ChatGateway {
 
     console.log(match);
 
-    if (!match) {
+    if (match.length === 0) {
+      // Check if no matches found
       return { error: 'You can only message matched users' };
     }
+    console.log('Received message data', data);
 
     // Save message
     const message = await this.prismaService.message.create({
       data: {
         senderId: data.senderId,
         receiverId: data.receiverId,
-        messageContent: data.content,
+        messageContent: data.messageContent,
         sentAt: new Date(),
       },
       include: {

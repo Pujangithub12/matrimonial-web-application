@@ -4,14 +4,14 @@ import { optionsAgeP, optionsDietP, optionsEmploymentP, optionsEthnicity, option
 import Select from 'react-select'
 import axios from 'axios'
 
-const Peference = ({profileData}) => {
+const Peference = ({ profileData }) => {
   const [preferenceData, setPreferenceData] = useState({
     maritalStatus: profileData?.PartnerPreference?.[0]?.maritalStatus || "",
     ageRange: profileData?.PartnerPreference?.[0]?.ageRange || "",
     religion: profileData?.PartnerPreference?.[0]?.religion || "",
     ethnicity: profileData?.PartnerPreference?.[0]?.ethnicity || "",
     dietPreference: profileData?.PartnerPreference?.[0]?.dietPreference || "",
-    
+
     employmentStatus:
       profileData?.PartnerPreference?.[0]?.employmentStatus || "",
 

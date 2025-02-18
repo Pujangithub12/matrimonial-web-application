@@ -3,7 +3,7 @@ import { useChat } from "../../context/chatContext";
 import ChatWindow from "../../components/chatWindow";
 
 const PopupChatbox = () => {
-  const { currentUserId, matches, onlineUsers, messages, selectedMatch, setSelectedMatch } = useChat();
+  const { currentUserId, matches=[], onlineUsers, messages, selectedMatch, setSelectedMatch } = useChat();
 
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -13,7 +13,7 @@ const PopupChatbox = () => {
   });
 
   return (
-    <div className="absolute -left-32 mt-2 p-4 h-[520px] w-80 bg-white border border-gray-300 rounded">
+    <div className="absolute -left-32 mt-2 p-4 h-[520px] w-80 bg-white border border-gray-300 rounded overflow-y-auto">
       <h1 className="text-[#F24822] font-bold text-xl ml-1">Chats</h1>
       <input
         type="search"

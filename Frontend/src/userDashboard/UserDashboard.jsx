@@ -29,6 +29,60 @@ const UserDashboard = () => {
   const [loadingMatches, setLoadingMatches] = useState(false); // Loading state for matches
   const navigate = useNavigate();
   const { onlineUsers, setSelectedMatch } = useChat();
+  const [popupMatches, setPopupMatches] = useState([]);
+  const [likes, setLikes] = useState([]);
+
+  const fetchLikes = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const userId = userData?.id;
+  
+      if (!userId) {
+        console.error("User ID is not available");
+        return;
+      }
+  
+      const response = await axios.get(`http://localhost:3000/likes/${userId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      console.log("Likes",likes)
+  
+      setLikes(response.data); // Update the state with the fetched likes
+    } catch (error) {
+      console.error("Error fetching likes:", error);
+    }
+  };
+  
+  const handleHeartsClick = () => {
+    fetchLikes(); // Fetch likes data
+    handleClick("hearts"); // Toggle the PopupLikes component
+  };
+
+  const fetchPopupMatches = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const userId = userData?.id;
+
+      if (!userId) {
+        console.error("User ID is not available");
+        return;
+      }
+
+      const response = await axios.get(`http://localhost:3000/matches/${userId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      console.log("Popup matches:", response.data);
+      setPopupMatches(response.data);
+    } catch (error) {
+      console.error("Error fetching popup matches:", error);
+    }
+  };
+
+  const handleGroupClick = () => {
+    fetchPopupMatches();
+    handleClick("group");
+  };
 
   // Fetch user profile and matches
   useEffect(() => {
@@ -86,21 +140,7 @@ const UserDashboard = () => {
     fetchMatches();
   }, [userData?.id]);
 
-  const fetchLikes = async () => {
-    try {
-      const token = localStorage.getItem("token");
-      const response = await axios.get(`http://localhost:3000/likes`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      setLikes(response.data); // Update the state with the fetched likes
-      if (response.data.length > 0) {
-        setCurrentMatch(response.data[currentMatchIndex]); // Set the first match
-      }
-    } catch (error) {
-      console.error("Error fetching likes:", error);
-    }
-  };
-
+  
   // Handle swipe (next match)
   const handleSwipe = () => {
     setCurrentMatchIndex((prev) => prev + 1);
@@ -194,18 +234,19 @@ const UserDashboard = () => {
             <FaUserGroup
               className={`text-2xl ${activeComponent === "group" ? "text-black" : "text-[#F24822]"
                 }`}
-              onClick={() => handleClick("group")}
+              onClick={handleGroupClick}
+
             />
-            {activeComponent === "group" && <PopupMatchbox />}
+            {activeComponent === "group" && <PopupMatchbox matches={popupMatches} />}
           </div>
 
           <div className="relative">
             <RiHeartsFill
               className={`text-2xl ${activeComponent === "hearts" ? "text-black" : "text-[#F24822]"
                 }`}
-              onClick={() => handleClick("hearts")}
+                onClick={handleHeartsClick}
             />
-            {activeComponent === "hearts" && <PopupLikes />}
+            {activeComponent === "hearts" && <PopupLikes likes={likes} />}
           </div>
 
           <div className="relative">

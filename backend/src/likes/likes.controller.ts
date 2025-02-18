@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Param,
   Post,
   UsePipes,
   ValidationPipe,
@@ -22,5 +23,12 @@ export class LikesController {
   @Get()
   async getAllLikes() {
     return this.likesService.getAllLikes();
+  }
+
+  // New endpoint to get likes by userId
+  @Get(':userId')
+  async getLikesByUserId(@Param('userId') userId: string) {
+    // Convert userId to a number
+    return this.likesService.getLikesByUserId(+userId);
   }
 }
