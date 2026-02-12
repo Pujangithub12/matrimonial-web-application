@@ -13,7 +13,6 @@ A web application developed to modernize and simplify the matchmaking process by
 - **User Registration and Profiles**: Users can register, set up profiles, and specify personal preferences.
 - **Match Recommendations**: Tailored match suggestions based on user preferences and lifestyle.
 - **Real-Time Messaging**: Allows matched users to chat in real-time, fostering better connections.
-- **Privacy Protection**: Ensures user privacy through secure data handling.
 - **User Control**: Users have control over matches and interactions.
 
 ---
@@ -31,8 +30,8 @@ A web application developed to modernize and simplify the matchmaking process by
 
 1. **Clone the repository**:
    #
-   git  clone https://github.com/Sampannasapkota/matrimonial-webApp.git
-   cd matrimonial-webApp
+   git  clone https://github.com/pujangithub12/matrimonial-web-app.git
+   cd matrimonial-web-app
 
    ##
 
